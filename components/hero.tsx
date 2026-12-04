@@ -1,64 +1,56 @@
-import { SystemDiagram } from "./system-diagram";
+import { RaftelTownCanvas } from "./raftel-town-canvas";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-svh items-center overflow-hidden px-6 pt-32 pb-20 sm:px-10 lg:pt-24"
+      className="relative px-4 pt-18 pb-12 sm:px-8 sm:pt-20 lg:px-10 lg:pt-6 lg:pb-16"
     >
-      <div className="glow pointer-events-none absolute inset-0" aria-hidden />
+      <div className="mx-auto max-w-5xl">
+        {/* Top Studio Intro Strip */}
+        <div id="about" className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <div className="mb-2 inline-flex items-center gap-2.5">
+              <span className="raftel-frame-wood inline-flex px-1 py-0.5">
+                <span className="raftel-wood-plate font-pixel px-2 py-0.5 text-[8px] sm:text-[9px]">
+                  INDEPENDENT ENGINEERING STUDIO
+                </span>
+              </span>
+              <span className="font-mono text-xs text-[#9ec2aa]">
+                Cagayan de Oro, PH
+              </span>
+            </div>
 
-      <div className="relative grid w-full max-w-5xl gap-16 lg:grid-cols-12 lg:items-center lg:gap-10">
-        <div className="lg:col-span-7">
-          <p className="eyebrow animate-rise text-muted">
-            Independent engineering studio
-          </p>
+            <h1 className="display text-[1.7rem] text-[#f8f5ec] sm:text-[2.25rem]">
+              Web apps, agentic systems, and automation
+              <span className="text-[#f0c048]"> — engineered to ship.</span>
+            </h1>
 
-          <h1
-            className="display animate-rise mt-7 text-[2.5rem] sm:text-[3.75rem]"
-            style={{ animationDelay: "80ms" }}
-          >
-            Web apps, agentic systems, and automation
-            <span className="text-accent"> — engineered to ship.</span>
-          </h1>
+            <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-[#c6d8cc]">
+              Welcome to <strong className="text-[#f8f5ec]">Raftel Town</strong> — my
+              interactive studio overworld. Walk around to inspect what I build,
+              or scroll below for the full engineering dossier.
+            </p>
+          </div>
 
-          <p
-            className="animate-rise mt-8 max-w-lg text-base leading-relaxed text-muted"
-            style={{ animationDelay: "160ms" }}
-          >
-            We design, build, and run production software for teams that need it
-            working — not prototyped. Full-stack products, AI agents that do real
-            work, and the automation that holds it together.
-          </p>
-
-          <div
-            className="animate-rise mt-11 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: "240ms" }}
-          >
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="#contact"
-              className="rounded-full bg-accent px-7 py-3 font-mono text-xs uppercase tracking-[0.18em] text-background transition-opacity hover:opacity-90"
+              className="raftel-btn bg-[#f0c048] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#242028] hover:bg-[#f7cf68]"
             >
               Start a project
             </a>
             <a
               href="#work"
-              className="rounded-full border border-border px-7 py-3 font-mono text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:border-foreground/40 hover:text-foreground"
+              className="raftel-btn bg-[#f5efe0] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#242028] hover:bg-white"
             >
-              See the work
+              Client Hall ↓
             </a>
           </div>
         </div>
 
-        <div
-          className="animate-rise lg:col-span-5 lg:-mr-24"
-          style={{ animationDelay: "340ms" }}
-        >
-          <SystemDiagram className="w-full max-w-md" />
-          <p className="eyebrow mt-6 text-muted/70">
-            How the pieces connect
-          </p>
-        </div>
+        {/* Playable Raftel Town GBA Overworld */}
+        <RaftelTownCanvas />
       </div>
     </section>
   );

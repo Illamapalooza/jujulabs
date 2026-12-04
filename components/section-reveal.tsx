@@ -23,7 +23,7 @@ export function SectionReveal({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 120px 0px" }
     );
 
     observer.observe(el);
@@ -33,10 +33,10 @@ export function SectionReveal({
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
+      className={`transition-all duration-300 ease-out ${
         isVisible
           ? "translate-y-0 opacity-100"
-          : "translate-y-6 opacity-0"
+          : "translate-y-3 opacity-0"
       } ${className ?? ""}`}
     >
       {children}

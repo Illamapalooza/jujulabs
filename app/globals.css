@@ -1,41 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  /* Low-light studio palette: deep neutral base, warm brass for anything
-     you can act on. */
-  --color-background: #0c0e11;
-  --color-surface: #14171c;
-  --color-surface-hi: #191d23;
-  --color-foreground: #eceee9;
-  --color-muted: #949aa3;
-  --color-border: #242830;
-  --color-accent: #d9b26b;
+  /* Raftel Town Pokémon Emerald Palette */
+  --color-background: #17271f;
+  --color-surface: #21362b;
+  --color-surface-hi: #294235;
+  --color-foreground: #f8f5ec;
+  --color-muted: #b7c9bd;
+  --color-border: #3a5646;
+  --color-accent: #f0c048;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, sans-serif;
+  /* Raftel Canonical Tokens */
+  --color-raftel-ink: #242028;
+  --color-raftel-grass: #60a850;
+  --color-raftel-emerald: #58b080;
+  --color-raftel-parchment: #f5efe0;
+  --color-raftel-parchment-ink: #1c1917;
+  --color-raftel-parchment-muted: #6b5e4c;
+  --color-raftel-parchment-border: #3b2d1f;
+  --color-raftel-wood-border: #3a2010;
+  --color-raftel-tech-red: #d32f2f;
+  --color-raftel-tech-header: #1e2736;
+  --color-raftel-cyan: #38bdf8;
+
+  --font-pixel: var(--font-pixel), "Press Start 2P", ui-monospace, monospace;
+  --font-display: var(--font-silkscreen), "Silkscreen", ui-monospace, monospace;
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Signals moving through the system diagram. */
-@keyframes flow {
-  from {
-    stroke-dashoffset: 240;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes gba-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes float-sprite {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes led-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   }
 }
 
@@ -45,6 +75,11 @@ html {
 
 body {
   background-color: var(--color-background);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(112, 184, 88, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 40%),
+    radial-gradient(rgba(168, 224, 184, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 16px 16px;
   color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -52,75 +87,170 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-accent);
-  color: #0c0e11;
+  background-color: #f0c048;
+  color: #242028;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid #f0c048;
   outline-offset: 3px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
 }
 
 .display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-/* Ambient light sources — the only atmosphere on the page. */
-.glow {
-  background:
-    radial-gradient(52% 46% at 18% 8%, rgba(217, 178, 107, 0.14), transparent 72%),
-    radial-gradient(46% 42% at 88% 22%, rgba(94, 137, 158, 0.16), transparent 74%);
-}
+/* ─── 4 CANONICAL RAFTEL TOWN UI CHROME ARCHETYPES (from CABIN office.css) ─── */
 
-/* Panels catch a hairline of light along the top edge. */
-.panel {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  position: relative;
-}
-
-.panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 1px auto 1px;
-  height: 1px;
-  border-radius: 1rem 1rem 0 0;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(255, 255, 255, 0.14),
-    transparent
+/* 1. Emerald Wood Sign Frame (area sign, notice boards, section banners) */
+.raftel-frame-wood {
+  background: repeating-linear-gradient(
+    180deg,
+    #b86a32 0 5px,
+    #a65c2a 5px 6px,
+    #c27840 6px 11px,
+    #a65c2a 11px 12px
   );
+  border: 3px solid #3a2010;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 2px #e09a58,
+    0 3px 0 #2a160a,
+    4px 4px 0 rgba(0, 0, 0, 0.28);
+  color: #f8f0d8;
 }
 
-.signal {
-  stroke-dasharray: 10 230;
-  animation: flow 3.2s linear infinite;
+.raftel-wood-plate {
+  background: #f8f0d8;
+  color: #3a2010;
+  border: 2px solid #6e421c;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* Panels lift toward the light on hover. */
-.panel-lift {
+/* 2. PokéNav / Rotom Tech Frame (PokéNav bar, AI Lab, Contact terminal, HUD) */
+.raftel-frame-tech {
+  background: linear-gradient(180deg, #d32f2f 0%, #b71c1c 100%);
+  border: 3px solid #3a0808;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    0 6px 0 rgba(18, 22, 28, 0.45),
+    0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.raftel-tech-header {
+  background: #1e2736;
+  color: #f8f6f0;
+  border-bottom: 2px solid #0f1622;
+}
+
+.raftel-tech-screen {
+  background: #f8f6f0;
+  color: #1c1917;
+  border: 2px solid #1e2736;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 6px rgba(18, 22, 28, 0.14);
+}
+
+.raftel-led-cyan {
+  background: radial-gradient(circle at 35% 35%, #e0f7ff, #38bdf8 55%, #0284c7 100%);
+  border: 2px solid #e0f2fe;
+  animation: led-pulse 2.6s ease-in-out infinite;
+}
+
+/* 3. Field Note Parchment Frame (service cards, client dossiers, past work) */
+.raftel-frame-parchment {
+  background: linear-gradient(180deg, #fdfaf2 0%, #f5efe0 100%);
+  color: #1c1917;
+  border: 2.5px solid #3b2d1f;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 0 rgba(154, 128, 92, 0.22),
+    4px 4px 0 rgba(18, 22, 28, 0.42);
+}
+
+/* 4. GBA Standard Dialogue Window (bottom town dialogue, intros, alerts) */
+.raftel-frame-dialogue {
+  background: #f8f8f8;
+  color: #282828;
+  border: 3px solid #283030;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px #6888a8,
+    inset 0 0 0 5px #d8e0e8,
+    0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.raftel-lift {
   transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s ease,
-    background-color 0.4s ease;
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s ease;
 }
 
-.panel-lift:hover {
-  transform: translateY(-3px);
-  border-color: rgba(217, 178, 107, 0.35);
-  background-color: var(--color-surface-hi);
+.raftel-lift:hover {
+  transform: translate(-1px, -3px);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(154, 128, 92, 0.22),
+    6px 7px 0 rgba(18, 22, 28, 0.48);
+}
+
+.raftel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid #242028;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #242028;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.raftel-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #242028;
+}
+
+.raftel-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #242028;
+}
+
+.gba-caret {
+  animation: gba-bounce 0.85s ease-in-out infinite;
+}
+
+.sprite-float {
+  animation: float-sprite 2.6s ease-in-out infinite;
+}
+
+/* Legacy compatibility for /feed */
+.panel {
+  background: linear-gradient(180deg, #fdfaf2 0%, #f5efe0 100%);
+  color: #1c1917;
+  border: 2.5px solid #3b2d1f;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 rgba(18, 22, 28, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {

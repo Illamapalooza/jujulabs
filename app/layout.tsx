@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  Instrument_Sans,
+  Press_Start_2P,
+  Silkscreen,
+} from "next/font/google";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const pressStart = Press_Start_2P({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: "400",
+  variable: "--font-pixel",
+  display: "swap",
+});
+
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-silkscreen",
   display: "swap",
 });
 
@@ -16,20 +29,20 @@ const instrumentSans = Instrument_Sans({
 
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "jujulabs — Engineering Studio",
+  title: "RAFTEL TOWN · jujulabs — Engineering Studio",
   description:
-    "Independent engineering studio building web applications, agentic AI systems, and workflow automation. Based in the Philippines.",
+    "Explore Raftel Town — Julius Baliling's interactive Pokémon Emerald-themed engineering studio. Web applications, agentic AI systems, and workflow automation from Cagayan de Oro, Philippines.",
   metadataBase: new URL("https://jujulabs.co"),
   openGraph: {
-    title: "jujulabs — Engineering Studio",
+    title: "RAFTEL TOWN · jujulabs — Engineering Studio",
     description:
-      "Web apps, agentic systems, and automation — engineered to ship.",
+      "Web apps, agentic systems, and automation — engineered to ship from Raftel Town.",
     url: "https://jujulabs.co",
     siteName: "jujulabs",
     locale: "en_US",
@@ -38,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "jujulabs — Engineering Studio",
+    title: "RAFTEL TOWN · jujulabs — Engineering Studio",
     description:
-      "Web apps, agentic systems, and automation — engineered to ship.",
+      "Web apps, agentic systems, and automation — engineered to ship from Raftel Town.",
   },
   robots: {
     index: true,
@@ -59,7 +72,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrumentSans.variable} ${plexMono.variable}`}>
+    <html
+      lang="en"
+      className={`${pressStart.variable} ${silkscreen.variable} ${instrumentSans.variable} ${plexMono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

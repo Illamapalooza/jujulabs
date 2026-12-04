@@ -1,18 +1,21 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LogoIcon } from "./logo";
 
-const links = [
-  { label: "Services", href: "/#services" },
-  { label: "Work", href: "/#work" },
+const NAV_LINKS = [
+  { href: "/#top", label: "Town" },
+  { href: "/#services", label: "Workshop" },
+  { href: "/#work", label: "Clients" },
+  { href: "/#lab", label: "AI Lab" },
+  { href: "/#contact", label: "Post" },
 ];
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -20,37 +23,34 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-colors duration-300 lg:hidden ${
-        scrolled ? "border-b border-border bg-background/80 backdrop-blur-md" : ""
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 lg:hidden ${
+        scrolled
+          ? "border-b-2 border-[#3a2010] bg-[#17271f]/95 shadow-lg backdrop-blur-md"
+          : "bg-[#17271f]/80 backdrop-blur-sm"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
-        <a href="/" className="flex items-center gap-2.5">
-          <LogoIcon className="h-6 w-6" />
-          <span className="font-mono text-sm font-medium tracking-tight">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <Link href="/#top" className="flex items-center gap-2.5">
+          <div className="raftel-frame-wood px-1.5 py-0.5">
+            <span className="raftel-wood-plate font-pixel block px-1.5 py-0.5 text-[8px]">
+              RAFTEL
+            </span>
+          </div>
+          <span className="display text-sm font-bold text-[#f8f5ec]">
             jujulabs
           </span>
-        </a>
+        </Link>
 
-        <div className="flex items-center gap-7">
-          <div className="hidden gap-7 sm:flex">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="font-mono text-xs text-muted transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <a
-            href="/#contact"
-            className="rounded-full border border-accent/40 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-accent transition-colors hover:border-accent"
-          >
-            Contact
-          </a>
+        <div className="flex items-center gap-3 sm:gap-5">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-mono text-[11px] uppercase tracking-wider text-[#c6d8cc] transition-colors hover:text-[#f0c048]"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>

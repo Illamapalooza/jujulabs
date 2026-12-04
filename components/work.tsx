@@ -1,101 +1,168 @@
 import Image from "next/image";
-
 import { clients, pastWork } from "@/lib/data";
+import { PROJECT_COLORS } from "@/lib/raftel-tokens";
 import { SectionHead } from "./section-head";
 import { SectionReveal } from "./section-reveal";
 
+const CLIENT_THEMES = [
+  {
+    code: "FTE",
+    color: PROJECT_COLORS.FTE,
+    sprite: "charizard",
+    logoBg: "bg-[#1e2736]",
+  },
+  {
+    code: "NYL",
+    color: PROJECT_COLORS.NYL,
+    sprite: "sylveon",
+    logoBg: "bg-[#1e2736]",
+  },
+] as const;
+
 export function Work() {
   return (
-    <section id="work" className="px-6 py-24 sm:px-10 sm:py-32">
+    <section id="work" className="px-4 py-16 sm:px-8 sm:py-24 lg:px-10">
       <SectionReveal className="mx-auto max-w-5xl">
         <SectionHead
-          label="Work"
+          label="Client Hall · Work"
           title="Who we work with."
-          lead="Platforms in daily production use, built and led end to end."
+          lead="Platforms in daily production use, architected and led end to end."
+          sprite="charizard"
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-12">
-          {clients.map((client, index) => (
-            <article
-              key={client.name}
-              className={`panel panel-lift grid gap-8 p-7 sm:grid-cols-12 sm:gap-10 sm:p-9 ${
-                index % 2 === 0 ? "lg:col-span-11" : "lg:col-span-11 lg:col-start-2"
-              }`}
-            >
-              <div className="sm:col-span-4">
-                <Image
-                  src={client.logo}
-                  alt={client.logoAlt}
-                  width={320}
-                  height={64}
-                  unoptimized
-                  className={`w-auto max-w-[200px] ${client.logoClassName}`}
-                />
-
-                <h3 className="display mt-7 text-[1.5rem]">{client.name}</h3>
-                <p className="eyebrow mt-2.5 text-muted">{client.role}</p>
-
-                <a
-                  href={client.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-opacity hover:opacity-75"
+        <div className="mt-10 space-y-7">
+          {clients.map((client, index) => {
+            const theme = CLIENT_THEMES[index] ?? CLIENT_THEMES[0];
+            return (
+              <article
+                key={client.name}
+                className="raftel-frame-parchment raftel-lift overflow-hidden"
+              >
+                {/* Devon Corp / Client Hall Project Header */}
+                <div
+                  className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#3b2d1f] px-5 py-2.5"
+                  style={{ backgroundColor: theme.color }}
                 >
-                  Visit site
-                  <span aria-hidden>↗</span>
-                </a>
-              </div>
-
-              <div className="sm:col-span-8">
-                <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
-                  {client.description}
-                </p>
-
-                <ul className="mt-7 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-                  {client.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-3">
-                      <span
-                        aria-hidden
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
-                      />
-                      <span className="text-[0.875rem] leading-relaxed text-foreground/85">
-                        {highlight}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {client.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted"
-                    >
-                      {tech}
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-pixel text-[9px] text-white drop-shadow-[1px_1px_0_rgba(0,0,0,0.45)] sm:text-[10px]">
+                      {theme.code} · ACTIVE ENGAGEMENT
                     </span>
-                  ))}
+                  </div>
+                  <span className="rounded border border-[#242028] bg-[#fdfaf2] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1c1917]">
+                    {client.role}
+                  </span>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="grid gap-7 p-6 sm:grid-cols-12 sm:gap-8 sm:p-8">
+                  <div className="flex flex-col justify-between sm:col-span-4">
+                    <div>
+                      <div
+                        className={`inline-flex items-center rounded border-2 border-[#3b2d1f] px-4 py-3 ${theme.logoBg}`}
+                      >
+                        <Image
+                          src={client.logo}
+                          alt={client.logoAlt}
+                          width={240}
+                          height={56}
+                          unoptimized
+                          className={`w-auto max-w-[170px] ${client.logoClassName}`}
+                        />
+                      </div>
+
+                      <div className="mt-5 flex items-center gap-2.5">
+                        <h3 className="display text-[1.45rem] font-bold text-[#1c1917]">
+                          {client.name}
+                        </h3>
+                      </div>
+
+                      <div className="mt-3 flex items-center gap-2">
+                        <img
+                          src={`/raftel/sprites/${theme.sprite}.png`}
+                          alt=""
+                          width={44}
+                          height={36}
+                          className="pixelated"
+                        />
+                        <a
+                          href={client.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="raftel-btn bg-[#f0c048] px-3 py-1.5 font-mono text-xs font-semibold text-[#242028] hover:bg-[#f7cf68]"
+                        >
+                          Visit site ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-8">
+                    <p className="text-[0.94rem] leading-relaxed text-[#3d342a]">
+                      {client.description}
+                    </p>
+
+                    <ul className="mt-5 grid gap-x-6 gap-y-3 border-t-2 border-dashed border-[#3b2d1f]/20 pt-5 sm:grid-cols-2">
+                      {client.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-2.5">
+                          <span
+                            aria-hidden
+                            className="mt-1.5 h-2 w-2 shrink-0 border border-[#242028]"
+                            style={{ backgroundColor: theme.color }}
+                          />
+                          <span className="text-[0.86rem] leading-relaxed text-[#241e18]">
+                            {highlight}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {client.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded border border-[#3b2d1f]/40 bg-[#efe6d2] px-2.5 py-1 font-mono text-[11px] font-medium text-[#3b2d1f]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        <div className="mt-16">
-          <div className="flex items-center gap-5">
-            <span className="eyebrow text-muted">Previous work</span>
-            <span className="h-px flex-1 bg-border" aria-hidden />
+        {/* Previous Work Field Notes */}
+        <div className="mt-14">
+          <div className="mb-6 flex items-center gap-4">
+            <span className="raftel-frame-wood inline-flex px-1 py-0.5">
+              <span className="raftel-wood-plate font-pixel px-2 py-0.5 text-[8px]">
+                PAST EXPEDITIONS
+              </span>
+            </span>
+            <span className="h-0.5 flex-1 bg-[#3a5646]" aria-hidden />
           </div>
 
-          <div className="mt-8 grid gap-10 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-3">
             {pastWork.map((work) => (
-              <div key={work.name}>
-                <h4 className="display text-[1.25rem]">{work.name}</h4>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {work.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
+              <div
+                key={work.name}
+                className="raftel-frame-parchment raftel-lift flex flex-col justify-between p-5"
+              >
+                <div>
+                  <h4 className="display text-[1.15rem] font-bold text-[#1c1917]">
+                    {work.name}
+                  </h4>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4f4438]">
+                    {work.description}
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-dashed border-[#3b2d1f]/20 pt-3">
                   {work.tech.map((tech) => (
-                    <span key={tech} className="font-mono text-[11px] text-muted/70">
+                    <span
+                      key={tech}
+                      className="rounded bg-[#ebe1cb] px-2 py-0.5 font-mono text-[10px] font-medium text-[#3b2d1f]"
+                    >
                       {tech}
                     </span>
                   ))}

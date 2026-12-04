@@ -1,80 +1,145 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LogoIcon } from "./logo";
+import { socials } from "@/lib/data";
 
-const sections = [
-  { id: "top", label: "Studio" },
-  { id: "services", label: "Services" },
-  { id: "work", label: "Work" },
-  { id: "contact", label: "Contact" },
-];
+const SECTIONS = [
+  { id: "top", index: "00", label: "Raftel Town", color: "#58b858" },
+  { id: "services", index: "01", label: "Workshop", color: "#68a848" },
+  { id: "work", index: "02", label: "Client Hall", color: "#f0a028" },
+  { id: "lab", index: "03", label: "AI Lab", color: "#9070e0" },
+  { id: "contact", index: "04", label: "Raftel Post", color: "#38b0d0" },
+] as const;
 
 export function Rail() {
-  const [active, setActive] = useState("top");
+  const [active, setActive] = useState<string>("top");
 
   useEffect(() => {
+    const elements = SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (!elements.length) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActive(visible.target.id);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActive(visible.target.id);
+        }
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
-    sections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
+    elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col justify-between border-r border-border px-8 py-9 lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r-2 border-[#2d4537] bg-[#13211a]/95 px-5 py-6 lg:flex">
       <div>
-        <a href="#top" className="flex items-center gap-2.5">
-          <LogoIcon className="h-6 w-6" />
-          <span className="font-mono text-sm font-medium tracking-tight">
-            jujulabs
-          </span>
-        </a>
+        {/* Brand Wood Sign */}
+        <Link href="/#top" className="block">
+          <div className="raftel-frame-wood p-1.5">
+            <div className="raftel-wood-plate flex items-center justify-between px-2.5 py-2">
+              <div>
+                <p className="font-pixel text-[9px] tracking-wider text-[#3a2010]">
+                  RAFTEL TOWN
+                </p>
+                <p className="mt-1 font-mono text-[11px] font-semibold text-[#6e421c]">
+                  jujulabs.co
+                </p>
+              </div>
+              <img
+                src="/raftel/sprites/mew.png"
+                alt="Mew companion"
+                width={34}
+                height={28}
+                className="pixelated sprite-float"
+              />
+            </div>
+          </div>
+        </Link>
 
-        <nav className="mt-14 flex flex-col gap-3.5">
-          {sections.map((section) => {
-            const isActive = active === section.id;
-            return (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                aria-current={isActive ? "true" : undefined}
-                className={`flex items-center gap-3 font-mono text-xs transition-colors ${
-                  isActive ? "text-foreground" : "text-muted hover:text-foreground"
-                }`}
-              >
-                <span
-                  aria-hidden
-                  className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                    isActive ? "bg-accent" : "bg-border"
-                  }`}
-                />
-                {section.label}
-              </a>
-            );
-          })}
+        {/* Trainer Card Mini-Status */}
+        <div className="mt-5 rounded border border-[#324d3d] bg-[#1b2e24] p-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+              Available for projects
+            </span>
+          </div>
+          <p className="mt-2 font-mono text-[11px] text-[#c6d8cc]">
+            Julius Baliling · Tech Lead &amp; AI Systems Engineer
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-[#8ca696]">
+            Cagayan de Oro, PH (UTC+8)
+          </p>
+        </div>
+
+        {/* PokéNav Waypoints */}
+        <nav className="mt-7" aria-label="Raftel Town districts">
+          <p className="font-pixel mb-3 text-[8px] tracking-widest text-[#8ca696] uppercase">
+            TOWN MAP
+          </p>
+          <ul className="space-y-1.5">
+            {SECTIONS.map((s) => {
+              const isActive = active === s.id;
+              return (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className={`group flex items-center justify-between rounded border px-3 py-2 font-mono text-xs transition-all ${
+                      isActive
+                        ? "border-[#f0c048] bg-[#243c2f] text-[#f8f5ec] shadow-[2px_2px_0_#0e1712]"
+                        : "border-transparent text-[#a8bfb1] hover:border-[#355241] hover:bg-[#1b2e24] hover:text-[#f8f5ec]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        className="h-2 w-2 rounded-full border border-[#13211a]"
+                        style={{ backgroundColor: s.color }}
+                        aria-hidden
+                      />
+                      <span>{s.label}</span>
+                    </span>
+                    <span className="text-[10px] opacity-60">{s.index}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
       </div>
 
-      <div>
-        <p className="eyebrow text-muted/70">Studio</p>
-        <p className="mt-3 font-mono text-xs leading-relaxed text-muted">
-          Cagayan de Oro, PH
-          <br />
-          Remote worldwide
-        </p>
-        <p className="mt-6 font-mono text-[11px] text-muted/60">
-          &copy; {new Date().getFullYear()}
-        </p>
+      {/* Bottom Socials */}
+      <div className="border-t border-[#2d4537] pt-4">
+        <div className="flex items-center gap-4 font-mono text-[11px] text-[#a8bfb1]">
+          <a
+            href={socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[#f0c048]"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[#f0c048]"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+        <a
+          href={`mailto:${socials.email}?subject=Project%20Inquiry`}
+          className="mt-2 block truncate font-mono text-[11px] text-[#f0c048] hover:underline"
+        >
+          {socials.email}
+        </a>
       </div>
     </aside>
   );
