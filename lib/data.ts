@@ -9,7 +9,7 @@ export type Client = {
   logo: string;
   logoAlt: string;
   logoClassName: string;
-  url: string;
+  url?: string;
   role: string;
   description: string;
   highlights: string[];
@@ -100,6 +100,39 @@ export const clients: Client[] = [
     ],
     tech: ["Next.js", "tRPC", "Prisma", "Supabase", "Stripe", "Tailwind CSS"],
   },
+  {
+    name: "Zeta Group",
+    logo: "/zeta-logo.png",
+    logoAlt: "Zeta Group logo",
+    logoClassName: "h-8 sm:h-10",
+    url: "https://zetagroup.ph",
+    role: "Lead Engineer · Platform Architect",
+    description:
+      "Multi-app real estate platform and brokerage operations monorepo — combining a Payload CMS 3 property portal with a dedicated Gross Commission Income (GCI), collections, and market comps engine.",
+    highlights: [
+      "Payload CMS 3 + Next.js property portal rebuild with automated CRM sync and parity testing",
+      "GCI & Collections commission engine tracking brokerage splits, payouts, and receivables",
+      "Market comps tooling and shared monorepo packages across client apps",
+      "End-to-end WordPress-to-Payload migration and automated integration test suite",
+    ],
+    tech: ["Next.js", "Payload CMS", "TypeScript", "PostgreSQL", "Supabase", "pnpm"],
+  },
+  {
+    name: "Kennko Coffee",
+    logo: "/kennko-wordmark.png",
+    logoAlt: "Kennko Coffee logo",
+    logoClassName: "h-8 sm:h-10",
+    role: "Full-Stack & Systems Engineer",
+    description:
+      "Complete cafe operating platform in one monorepo — powering the customer website, online ordering, admin console, in-store tablet POS till, and a live interactive projector wall.",
+    highlights: [
+      "Customer storefront, online ordering (/order), and shop admin dashboard on Next.js & Supabase",
+      "Dedicated tablet POS till with local sales persistence and shared pricing/discount engine",
+      "Hono backend API with automated PGlite database tests and Android APK packaging",
+      "Interactive cat-cafe projector wall synced in real time with incoming shop orders",
+    ],
+    tech: ["Next.js", "Hono", "TypeScript", "Supabase", "PostgreSQL", "Android"],
+  },
 ];
 
 export const pastWork: PastWork[] = [
@@ -139,10 +172,10 @@ export const posts: Post[] = [
     date: "2026-03",
   },
   {
-    title: "Shipping a Personal OS with Claude Code",
+    title: "Personal OS — how my daily operating system works",
     description:
-      "An Obsidian vault that runs my entire workflow — daily logging, billing sync, task management, and self-learning — all driven by Claude Code skills.",
-    tag: "Automation",
+      "A local-first personal operating system that runs my entire workflow end to end — unified daily logging, client task triage, billing sync, calendar automation, and a live interactive office driven by background agents.",
+    tag: "Personal OS",
     date: "2026-02",
   },
 ];

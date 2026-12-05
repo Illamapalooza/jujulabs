@@ -250,7 +250,7 @@ export const TOWN_BUILDINGS: TownBuilding[] = [
     title: "Agentic Systems Lab",
     subtitle: "OpenClaw · Personal OS · Multi-Agent Ops",
     dialogue:
-      "Rotom Dex is humming! Inside the Lab: persistent self-hosted AI agents, context engineering pipelines, and Obsidian-powered Personal OS workflows.",
+      "Rotom Dex is humming! Inside the Lab: persistent self-hosted AI agents, context engineering pipelines, and a local-first Personal OS that automates daily ops.",
     href: "#lab",
     accent: PROJECT_COLORS.AI,
     sprite: "rotom-dex",
@@ -284,9 +284,9 @@ export const TOWN_BUILDINGS: TownBuilding[] = [
     tile: "emerald_bldg_devon_office",
     label: "CLIENTS",
     title: "Client Hall (Devon Corp. Style)",
-    subtitle: "Flying Tigers Express · Nurture Your Leads",
+    subtitle: "FTE · NYL · Zeta Group · Kennko Coffee",
     dialogue:
-      "Production platforms led end-to-end: nationwide logistics & Shopify apps for Flying Tigers Express, and a ground-up SaaS CRM for Nurture Your Leads.",
+      "Production platforms led end-to-end: Flying Tigers Express logistics, Nurture Your Leads CRM, Zeta Group property & commission platform, and Kennko Coffee's full cafe OS.",
     href: "#work",
     accent: PROJECT_COLORS.FTE,
     sprite: "charizard",

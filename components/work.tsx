@@ -17,6 +17,18 @@ const CLIENT_THEMES = [
     sprite: "sylveon",
     logoBg: "bg-[#1e2736]",
   },
+  {
+    code: "ZETA",
+    color: PROJECT_COLORS.AI,
+    sprite: "lucario",
+    logoBg: "bg-[#1e2736]",
+  },
+  {
+    code: "KENNKO",
+    color: "#38a89d",
+    sprite: "eevee",
+    logoBg: "bg-[#1e2736]",
+  },
 ] as const;
 
 export function Work() {
@@ -83,14 +95,16 @@ export function Work() {
                           height={36}
                           className="pixelated"
                         />
-                        <a
-                          href={client.url}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="raftel-btn bg-[#f0c048] px-3 py-1.5 font-mono text-xs font-semibold text-[#242028] hover:bg-[#f7cf68]"
-                        >
-                          Visit site ↗
-                        </a>
+                        {client.url && (
+                          <a
+                            href={client.url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="raftel-btn bg-[#f0c048] px-3 py-1.5 font-mono text-xs font-semibold text-[#242028] hover:bg-[#f7cf68]"
+                          >
+                            Visit site ↗
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
