@@ -140,7 +140,7 @@ export function Work() {
                 PAST EXPEDITIONS
               </span>
             </span>
-            <span className="h-0.5 flex-1 bg-[#3a5646]" aria-hidden />
+            <span className="h-0.5 flex-1 bg-[#3b2d1f]/20" aria-hidden />
           </div>
 
           <div className="grid gap-5 sm:grid-cols-3">

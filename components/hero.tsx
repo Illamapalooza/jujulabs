@@ -16,18 +16,18 @@ export function Hero() {
                   INDEPENDENT ENGINEERING STUDIO
                 </span>
               </span>
-              <span className="font-mono text-xs text-[#9ec2aa]">
+              <span className="font-mono text-xs font-medium text-[#5c5042]">
                 Cagayan de Oro, PH
               </span>
             </div>
 
-            <h1 className="display text-[1.7rem] text-[#f8f5ec] sm:text-[2.25rem]">
+            <h1 className="display text-[1.7rem] text-[#1c1917] sm:text-[2.25rem]">
               Web apps, agentic systems, and automation
-              <span className="text-[#f0c048]"> — engineered to ship.</span>
+              <span className="text-[#2e7d47]"> — engineered to ship.</span>
             </h1>
 
-            <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-[#c6d8cc]">
-              Welcome to <strong className="text-[#f8f5ec]">Raftel Town</strong> — my
+            <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-[#4f4438]">
+              Welcome to <strong className="text-[#1c1917]">Raftel Town</strong> — my
               interactive studio overworld. Walk around to inspect what I build,
               or scroll below for the full engineering dossier.
             </p>

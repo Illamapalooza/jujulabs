@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  /* Raftel Town Pokémon Emerald Palette */
-  --color-background: #17271f;
-  --color-surface: #21362b;
-  --color-surface-hi: #294235;
-  --color-foreground: #f8f5ec;
-  --color-muted: #b7c9bd;
-  --color-border: #3a5646;
-  --color-accent: #f0c048;
+  /* Raftel Town Warm Parchment & Pokémon Emerald Daylight Palette */
+  --color-background: #f4eee0;
+  --color-surface: #fbf7ef;
+  --color-surface-hi: #ffffff;
+  --color-foreground: #1c1917;
+  --color-muted: #5c5042;
+  --color-border: #d6cab4;
+  --color-accent: #2e7d47;
 
   /* Raftel Canonical Tokens */
   --color-raftel-ink: #242028;
@@ -76,9 +76,9 @@ html {
 body {
   background-color: var(--color-background);
   background-image:
-    radial-gradient(circle at 20% 0%, rgba(112, 184, 88, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 40%),
-    radial-gradient(rgba(168, 224, 184, 0.08) 1px, transparent 1px);
+    radial-gradient(circle at 18% 0%, rgba(120, 208, 152, 0.20), transparent 44%),
+    radial-gradient(circle at 86% 12%, rgba(240, 192, 72, 0.14), transparent 38%),
+    radial-gradient(rgba(59, 45, 31, 0.08) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 16px 16px;
   color: var(--color-foreground);
   font-family: var(--font-sans);

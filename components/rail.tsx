@@ -38,7 +38,7 @@ export function Rail() {
   }, []);
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r-2 border-[#2d4537] bg-[#13211a]/95 px-5 py-6 lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r-2 border-[#3b2d1f]/20 bg-[#ede5d2]/95 px-5 py-6 lg:flex">
       <div>
         {/* Brand Wood Sign */}
         <Link href="/#top" className="block">
@@ -64,24 +64,24 @@ export function Rail() {
         </Link>
 
         {/* Trainer Card Mini-Status */}
-        <div className="mt-5 rounded border border-[#324d3d] bg-[#1b2e24] p-3">
+        <div className="mt-5 rounded border-2 border-[#3b2d1f]/25 bg-[#fbf7ef] p-3 shadow-[2px_2px_0_rgba(59,45,31,0.14)]">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-600 shadow-[0_0_6px_rgba(46,125,71,0.55)]" />
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#2e7d47]">
               Available for projects
             </span>
           </div>
-          <p className="mt-2 font-mono text-[11px] text-[#c6d8cc]">
+          <p className="mt-2 font-mono text-[11px] font-medium text-[#1c1917]">
             Julius Baliling · Tech Lead &amp; AI Systems Engineer
           </p>
-          <p className="mt-0.5 font-mono text-[10px] text-[#8ca696]">
+          <p className="mt-0.5 font-mono text-[10px] text-[#6b5e4c]">
             Cagayan de Oro, PH (UTC+8)
           </p>
         </div>
 
         {/* PokéNav Waypoints */}
         <nav className="mt-7" aria-label="Raftel Town districts">
-          <p className="font-pixel mb-3 text-[8px] tracking-widest text-[#8ca696] uppercase">
+          <p className="font-pixel mb-3 text-[8px] tracking-widest text-[#6b5e4c] uppercase">
             TOWN MAP
           </p>
           <ul className="space-y-1.5">
@@ -91,15 +91,15 @@ export function Rail() {
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className={`group flex items-center justify-between rounded border px-3 py-2 font-mono text-xs transition-all ${
+                    className={`group flex items-center justify-between rounded border-2 px-3 py-2 font-mono text-xs font-medium transition-all ${
                       isActive
-                        ? "border-[#f0c048] bg-[#243c2f] text-[#f8f5ec] shadow-[2px_2px_0_#0e1712]"
-                        : "border-transparent text-[#a8bfb1] hover:border-[#355241] hover:bg-[#1b2e24] hover:text-[#f8f5ec]"
+                        ? "border-[#3b2d1f] bg-[#fbf7ef] text-[#1c1917] shadow-[2px_2px_0_#3b2d1f]"
+                        : "border-transparent text-[#574b3d] hover:border-[#3b2d1f]/25 hover:bg-[#f6efe0] hover:text-[#1c1917]"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
                       <span
-                        className="h-2 w-2 rounded-full border border-[#13211a]"
+                        className="h-2 w-2 rounded-full border border-[#242028]"
                         style={{ backgroundColor: s.color }}
                         aria-hidden
                       />
@@ -115,13 +115,13 @@ export function Rail() {
       </div>
 
       {/* Bottom Socials */}
-      <div className="border-t border-[#2d4537] pt-4">
-        <div className="flex items-center gap-4 font-mono text-[11px] text-[#a8bfb1]">
+      <div className="border-t-2 border-dashed border-[#3b2d1f]/20 pt-4">
+        <div className="flex items-center gap-4 font-mono text-[11px] font-medium text-[#574b3d]">
           <a
             href={socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#f0c048]"
+            className="transition-colors hover:text-[#2e7d47]"
           >
             GitHub ↗
           </a>
@@ -129,14 +129,14 @@ export function Rail() {
             href={socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#f0c048]"
+            className="transition-colors hover:text-[#2e7d47]"
           >
             LinkedIn ↗
           </a>
         </div>
         <a
           href={`mailto:${socials.email}?subject=Project%20Inquiry`}
-          className="mt-2 block truncate font-mono text-[11px] text-[#f0c048] hover:underline"
+          className="mt-2 block truncate font-mono text-[11px] font-semibold text-[#b71c1c] hover:underline"
         >
           {socials.email}
         </a>

@@ -25,12 +25,12 @@ export function SectionHead({ label, title, lead, sprite }: SectionHeadProps) {
         )}
       </div>
 
-      <h2 className="display text-[1.85rem] text-[#f8f5ec] sm:text-[2.5rem]">
+      <h2 className="display text-[1.85rem] text-[#1c1917] sm:text-[2.5rem]">
         {title}
       </h2>
 
       {lead && (
-        <p className="max-w-2xl text-[0.95rem] leading-relaxed text-[#c6d8cc]">
+        <p className="max-w-2xl text-[0.95rem] leading-relaxed text-[#574b3d]">
           {lead}
         </p>
       )}
