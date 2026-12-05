@@ -21,7 +21,7 @@ const CLIENT_THEMES = [
     code: "ZETA",
     color: PROJECT_COLORS.AI,
     sprite: "lucario",
-    logoBg: "bg-[#1e2736]",
+    logoBg: "bg-white",
   },
   {
     code: "KENNKO",
