@@ -4,53 +4,38 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative px-4 pt-18 pb-12 sm:px-8 sm:pt-20 lg:px-10 lg:pt-6 lg:pb-16"
+      className="relative flex min-h-svh flex-col justify-center px-3 pt-16 pb-6 sm:px-6 lg:px-8 lg:py-5"
     >
-      <div className="mx-auto max-w-5xl">
-        {/* Top Studio Intro Strip */}
-        <div id="about" className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <div className="mb-2 inline-flex items-center gap-2.5">
-              <span className="raftel-frame-wood inline-flex px-1 py-0.5">
-                <span className="raftel-wood-plate font-pixel px-2 py-0.5 text-[8px] sm:text-[9px]">
-                  INDEPENDENT ENGINEERING STUDIO
-                </span>
+      <div id="about" className="mx-auto w-full max-w-5xl">
+        <RaftelTownCanvas />
+
+        {/* Subtle bottom scroll cue into the structured dossier */}
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
+          <p className="font-mono text-[11px] text-[#5c5042]">
+            <strong className="text-[#1c1917]">jujulabs</strong> · Web apps, agentic AI systems &amp; automation — Cagayan de Oro, PH
+          </p>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#services"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2e7d47] transition-colors hover:text-[#1c1917]"
+            >
+              <span>Scroll to Dossier</span>
+              <span aria-hidden className="gba-caret inline-block">
+                ↓
               </span>
-              <span className="font-mono text-xs font-medium text-[#5c5042]">
-                Cagayan de Oro, PH
-              </span>
-            </div>
-
-            <h1 className="display text-[1.7rem] text-[#1c1917] sm:text-[2.25rem]">
-              Web apps, agentic systems, and automation
-              <span className="text-[#2e7d47]"> — engineered to ship.</span>
-            </h1>
-
-            <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-[#4f4438]">
-              Welcome to <strong className="text-[#1c1917]">Raftel Town</strong> — my
-              interactive studio overworld. Walk around to inspect what I build,
-              or scroll below for the full engineering dossier.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
+            </a>
+            <span className="text-[#3b2d1f]/30" aria-hidden>
+              |
+            </span>
             <a
               href="#contact"
-              className="raftel-btn bg-[#f0c048] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#242028] hover:bg-[#f7cf68]"
+              className="font-mono text-xs font-semibold text-[#b71c1c] transition-colors hover:underline"
             >
-              Start a project
-            </a>
-            <a
-              href="#work"
-              className="raftel-btn bg-[#f5efe0] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#242028] hover:bg-white"
-            >
-              Client Hall ↓
+              Start a project →
             </a>
           </div>
         </div>
-
-        {/* Playable Raftel Town GBA Overworld */}
-        <RaftelTownCanvas />
       </div>
     </section>
   );

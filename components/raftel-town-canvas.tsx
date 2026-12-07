@@ -71,7 +71,6 @@ const SPRITES_TO_LOAD = [
   "dragonite",
 ] as const;
 
-// Tree positions framing the north & outer borders (kept cleanly out of walkways)
 const TOWN_TREES: Array<{ x: number; y: number }> = [
   { x: -6, y: -12 },
   { x: 16, y: -12 },
@@ -118,16 +117,27 @@ const LAMPS: Array<{ x: number; y: number }> = [
   { x: 64, y: 126 },
 ];
 
+const AMBIENT_PARTICLES = Array.from({ length: 14 }, (_, i) => ({
+  x: (i * 37 + 19) % W,
+  y: (i * 29 + 14) % H,
+  speedX: 0.08 + (i % 4) * 0.04,
+  phase: i * 1.1,
+}));
+
+const CLOUDS = [
+  { x: 18, y: 22, rx: 28, ry: 9, speed: 0.09 },
+  { x: 145, y: 84, rx: 34, ry: 11, speed: 0.06 },
+  { x: 78, y: 146, rx: 24, ry: 8, speed: 0.11 },
+];
+
 const BUILDING_COLLIDERS: Collider[] = [
   ...TOWN_BUILDINGS.map((b) => ({
     x: b.x + 2,
-    y: b.y + 8, // inset roof top so Julius can walk behind rooflines naturally
+    y: b.y + 8,
     w: b.w - 4,
     h: b.h - 10,
   })),
-  // Pond collider
   { x: 194, y: 76, w: 40, h: 26 },
-  // Notice board collider
   { x: 196, y: 30, w: 24, h: 18 },
 ];
 
@@ -145,8 +155,8 @@ const TOD_META: Record<TimeOfDay, { label: string; icon: string }> = {
 
 const DEFAULT_PROMPT: ActivePrompt = {
   id: "welcome",
-  speaker: "RAFTEL TOWN",
-  text: "Welcome to Julius's engineering town! Walk with WASD / Arrows (Shift to run), click any building to walk over, or scroll down for the full dossier.",
+  speaker: "JULIUS · RAFTEL TOWN",
+  text: "Welcome to Raftel Town! Walk around with WASD / Arrows (Shift to run) or click any building to explore my work, AI Lab, and studio.",
   sprite: "mew",
 };
 
@@ -164,31 +174,55 @@ export function RaftelTownCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  const [bannerVisible, setBannerVisible] = useState(true);
   const [todMode, setTodMode] = useState<TimeOfDayMode>("auto");
   const [resolvedTod, setResolvedTod] = useState<TimeOfDay>("day");
   const [phClock, setPhClock] = useState<string>("");
   const [bgmPlaying, setBgmPlaying] = useState(false);
   const [activePrompt, setActivePrompt] = useState<ActivePrompt>(DEFAULT_PROMPT);
+  const [typedText, setTypedText] = useState<string>(DEFAULT_PROMPT.text);
   const [nearbyLabel, setNearbyLabel] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  // Mutable simulation state inside ref for 60fps smooth GBA animation without React re-renders
   const simRef = useRef({
     frame: 0,
     player: {
       x: 101,
-      y: 132,
-      dir: "south" as Direction,
+      y: 168,
+      dir: "north" as Direction,
       moving: false,
       running: false,
-      target: null as { x: number; y: number; onArrive?: () => void } | null,
+      target: { x: 101, y: 132 } as { x: number; y: number; onArrive?: () => void } | null,
     },
-    mew: { x: 88, y: 132 },
+    mew: { x: 88, y: 170 },
     keys: new Set<string>(),
     lastGrassTrigger: 0,
     hoveredId: null as string | null,
     tod: "day" as TimeOfDay,
   });
+
+  // Auto-dismiss the GBA area-entry onboarding banner after ~1.6 seconds (no click needed)
+  useEffect(() => {
+    const id = window.setTimeout(() => setBannerVisible(false), 1650);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  // GBA Typewriter effect whenever activePrompt changes
+  useEffect(() => {
+    const full = activePrompt.text;
+    let i = 0;
+    setTypedText("");
+    const timer = window.setInterval(() => {
+      i += 3;
+      if (i >= full.length) {
+        setTypedText(full);
+        window.clearInterval(timer);
+      } else {
+        setTypedText(full.slice(0, i));
+      }
+    }, 18);
+    return () => window.clearInterval(timer);
+  }, [activePrompt]);
 
   // Sync Philippine clock & lighting mode
   useEffect(() => {
@@ -208,12 +242,23 @@ export function RaftelTownCanvas() {
     simRef.current.hoveredId = hoveredId;
   }, [hoveredId]);
 
-  const toggleBgm = useCallback(() => {
+  const startBgm = useCallback(() => {
     if (!audioRef.current) {
       const audio = new Audio("/raftel/bgm.mp3");
       audio.loop = true;
-      audio.volume = 0.3;
+      audio.volume = 0.28;
       audioRef.current = audio;
+    }
+    audioRef.current
+      .play()
+      .then(() => setBgmPlaying(true))
+      .catch(() => setBgmPlaying(false));
+  }, []);
+
+  const toggleBgm = useCallback(() => {
+    if (!audioRef.current) {
+      startBgm();
+      return;
     }
     const audio = audioRef.current;
     if (bgmPlaying) {
@@ -225,7 +270,7 @@ export function RaftelTownCanvas() {
         .then(() => setBgmPlaying(true))
         .catch(() => setBgmPlaying(false));
     }
-  }, [bgmPlaying]);
+  }, [bgmPlaying, startBgm]);
 
   useEffect(() => {
     return () => {
@@ -244,7 +289,6 @@ export function RaftelTownCanvas() {
   }, []);
 
   const findNearestInteractable = useCallback((px: number, py: number): ActivePrompt | null => {
-    // Check buildings by door proximity
     for (const b of TOWN_BUILDINGS) {
       const dist = Math.hypot(px - b.doorX, py - b.doorY);
       if (dist <= 20) {
@@ -258,7 +302,6 @@ export function RaftelTownCanvas() {
         };
       }
     }
-    // Check companion Pokémon
     for (const c of TOWN_COMPANIONS) {
       const dist = Math.hypot(px - c.x, py - c.y);
       if (dist <= 18) {
@@ -272,7 +315,6 @@ export function RaftelTownCanvas() {
         };
       }
     }
-    // Check landmarks
     for (const l of TOWN_LANDMARKS) {
       const cx = l.x + l.w / 2;
       const cy = l.y + l.h / 2;
@@ -292,6 +334,7 @@ export function RaftelTownCanvas() {
   }, []);
 
   const teleportToBuilding = useCallback((buildingId: string) => {
+    setBannerVisible(false);
     const b = TOWN_BUILDINGS.find((item) => item.id === buildingId);
     if (!b) return;
     const p = simRef.current.player;
@@ -312,7 +355,7 @@ export function RaftelTownCanvas() {
     };
   }, []);
 
-  // Keyboard controls (WASD / Arrow keys + Shift to run + Space/Enter to interact)
+  // Keyboard controls (also dismisses title overlay immediately on WASD/Arrows/Enter/Space)
   useEffect(() => {
     const isTypingTarget = (el: EventTarget | null) => {
       if (!(el instanceof HTMLElement)) return false;
@@ -324,10 +367,10 @@ export function RaftelTownCanvas() {
       if (isTypingTarget(e.target)) return;
       const k = e.key.toLowerCase();
       if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(k)) {
-        // Prevent arrow keys from scrolling the page while player is interacting in the hero viewport
         if (window.scrollY < 420 && k.startsWith("arrow")) {
           e.preventDefault();
         }
+        setBannerVisible(false);
         simRef.current.keys.add(k);
         simRef.current.player.target = null;
       }
@@ -357,7 +400,6 @@ export function RaftelTownCanvas() {
     };
   }, [findNearestInteractable]);
 
-  // Pointer hit-test helper (converts canvas client coords -> 240x184 logical coords)
   const getLogicalCoords = useCallback((clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
@@ -398,6 +440,7 @@ export function RaftelTownCanvas() {
 
   const handleCanvasClick = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
+      setBannerVisible(false);
       const pt = getLogicalCoords(e.clientX, e.clientY);
       if (!pt) return;
       const hit = hitTestEntity(pt.x, pt.y);
@@ -469,7 +512,6 @@ export function RaftelTownCanvas() {
         return;
       }
 
-      // Otherwise click-to-walk to clicked ground point
       const destX = Math.max(12, Math.min(W - 12, pt.x));
       const destY = Math.max(26, Math.min(H - 12, pt.y));
       p.target = { x: destX, y: destY };
@@ -484,7 +526,6 @@ export function RaftelTownCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Preload all Emerald tiles and PokéSprites
     const tiles: Record<string, HTMLImageElement> = {};
     for (const key of TILES_TO_LOAD) {
       const img = new Image();
@@ -507,14 +548,14 @@ export function RaftelTownCanvas() {
 
     const tick = (now: number) => {
       rafId = window.requestAnimationFrame(tick);
-      if (now - lastTime < 28) return; // ~33fps authentic GBA cadence
+      if (now - lastTime < 28) return;
       lastTime = now;
 
       const sim = simRef.current;
       sim.frame++;
       const p = sim.player;
 
-      // 1. Update player movement (Keyboard or click-to-walk target)
+      // 1. Update player movement
       let vx = 0;
       let vy = 0;
       if (sim.keys.has("arrowup") || sim.keys.has("w")) vy -= 1;
@@ -580,13 +621,12 @@ export function RaftelTownCanvas() {
         p.running = false;
       }
 
-      // 2. Smooth Mew companion follow behind Julius
+      // 2. Smooth Mew companion follow
       const offsetX = p.dir === "east" ? -14 : p.dir === "west" ? 14 : -12;
       const offsetY = p.dir === "south" ? -10 : p.dir === "north" ? 12 : -4;
       sim.mew.x += (p.x + offsetX - sim.mew.x) * 0.09;
       sim.mew.y += (p.y + offsetY - sim.mew.y) * 0.09;
 
-      // Tall grass surprise trigger
       const inTallGrass =
         p.x >= GRASS_ZONE.x &&
         p.x <= GRASS_ZONE.x + GRASS_ZONE.w &&
@@ -606,7 +646,6 @@ export function RaftelTownCanvas() {
         }
       }
 
-      // Check nearby station banner ~5x/sec
       if (now - lastNearCheck > 200) {
         lastNearCheck = now;
         const near = findNearestInteractable(p.x, p.y);
@@ -616,7 +655,6 @@ export function RaftelTownCanvas() {
       // ─── DRAW FRAME (240x184 crisp pixel art) ──────────────────────────
       ctx.imageSmoothingEnabled = false;
 
-      // Ground: Emerald grass tiled 16x16
       const grassTile = tiles.emerald_grass_0;
       if (ready(grassTile)) {
         for (let ty = 0; ty < H; ty += 16) {
@@ -629,7 +667,6 @@ export function RaftelTownCanvas() {
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Subtle grass tufts
       const tuftTile = tiles.emerald_grass_tuft;
       if (ready(tuftTile)) {
         const tufts = [
@@ -644,13 +681,11 @@ export function RaftelTownCanvas() {
         }
       }
 
-      // Town Paths (Main West-East promenade + North-South connectors)
       const drawRoadRect = (rx: number, ry: number, rw: number, rh: number) => {
         ctx.fillStyle = RAFTEL_PALETTE.road.dirtEdge;
         ctx.fillRect(rx - 1, ry - 1, rw + 2, rh + 2);
         ctx.fillStyle = RAFTEL_PALETTE.road.dirtBase;
         ctx.fillRect(rx, ry, rw, rh);
-        // Subtle pixel pebble speckles
         ctx.fillStyle = RAFTEL_PALETTE.road.dirtMid;
         for (let py = ry + 2; py < ry + rh - 2; py += 5) {
           for (let px = rx + 3; px < rx + rw - 3; px += 9) {
@@ -659,15 +694,10 @@ export function RaftelTownCanvas() {
         }
       };
 
-      // Main upper promenade (connects JULIUS, POST, AI LAB)
       drawRoadRect(20, 56, 174, 12);
-      // Lower promenade (connects WORKSHOP, CLIENT HALL, Tall Grass)
       drawRoadRect(24, 122, 122, 14);
-      // Central plaza vertical connector
       drawRoadRect(64, 58, 12, 76);
-      // Right vertical connector to Tall Grass & Pond
       drawRoadRect(134, 58, 12, 76);
-      // South welcome entry path
       drawRoadRect(94, 134, 16, 50);
 
       // Animated Emerald Flowers
@@ -680,10 +710,11 @@ export function RaftelTownCanvas() {
         }
       }
 
-      // Emerald Pond with animated water shimmer
+      // Emerald Pond
       ctx.fillStyle = RAFTEL_PALETTE.water.bank;
       ctx.fillRect(POND_ZONE.x - 2, POND_ZONE.y - 2, POND_ZONE.w + 4, POND_ZONE.h + 4);
-      const waterImg = Math.floor(sim.frame / 20) % 2 === 0 ? tiles.emerald_water : tiles.emerald_water_calm;
+      const waterImg =
+        Math.floor(sim.frame / 20) % 2 === 0 ? tiles.emerald_water : tiles.emerald_water_calm;
       if (ready(waterImg)) {
         ctx.save();
         ctx.beginPath();
@@ -699,7 +730,6 @@ export function RaftelTownCanvas() {
         ctx.fillStyle = RAFTEL_PALETTE.water.base;
         ctx.fillRect(POND_ZONE.x, POND_ZONE.y, POND_ZONE.w, POND_ZONE.h);
       }
-      // Animated water shimmer lines
       const shimShift = Math.floor(sim.frame / 10) % 6;
       ctx.fillStyle = RAFTEL_PALETTE.water.foam;
       ctx.fillRect(POND_ZONE.x + 6 + shimShift, POND_ZONE.y + 7, 5, 1);
@@ -716,7 +746,16 @@ export function RaftelTownCanvas() {
         }
       }
 
-      // Click target marker (soft pulsing ring)
+      // Soft drifting cloud shadows across the meadow
+      ctx.fillStyle = "rgba(18, 28, 42, 0.07)";
+      for (const cl of CLOUDS) {
+        const cx = ((cl.x + sim.frame * cl.speed) % (W + 80)) - 40;
+        ctx.beginPath();
+        ctx.ellipse(cx, cl.y, cl.rx, cl.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Click target marker
       if (p.target) {
         const pulse = (sim.frame % 16) / 16;
         ctx.strokeStyle = `rgba(240, 192, 72, ${1 - pulse * 0.7})`;
@@ -726,10 +765,9 @@ export function RaftelTownCanvas() {
         ctx.stroke();
       }
 
-      // ─── Y-SORTED RENDER QUEUE (Buildings, Trees, Props, Julius, Pokémon) ───
+      // ─── Y-SORTED RENDER QUEUE ─────────────────────────────────────────
       const drawables: Array<{ footY: number; draw: () => void }> = [];
 
-      // Trees
       for (const tree of TOWN_TREES) {
         drawables.push({
           footY: tree.y + 22,
@@ -741,7 +779,6 @@ export function RaftelTownCanvas() {
         });
       }
 
-      // Wooden Sign & Mailbox & Notice Board & Bench
       drawables.push({
         footY: 66,
         draw: () => {
@@ -775,7 +812,6 @@ export function RaftelTownCanvas() {
         },
       });
 
-      // Lampposts (glow at dusk/night)
       for (const lamp of LAMPS) {
         drawables.push({
           footY: lamp.y + 6,
@@ -791,12 +827,10 @@ export function RaftelTownCanvas() {
         });
       }
 
-      // Buildings
       for (const b of TOWN_BUILDINGS) {
         drawables.push({
           footY: b.y + b.h,
           draw: () => {
-            // Soft ground shadow
             ctx.fillStyle = "rgba(18, 22, 28, 0.22)";
             ctx.fillRect(b.x + 2, b.y + b.h - 2, b.w - 2, 4);
 
@@ -808,11 +842,20 @@ export function RaftelTownCanvas() {
               ctx.fillRect(b.x, b.y, b.w, b.h);
             }
 
-            // Highlight outline on hover or when player is near door
+            // Gentle chimney smoke rising from Julius's HQ
+            if (b.id === "home") {
+              for (let s = 0; s < 3; s++) {
+                const age = ((sim.frame + s * 22) % 66) / 66;
+                const sx = b.x + 39 + Math.sin(age * 4) * 2.5;
+                const sy = b.y + 6 - age * 14;
+                ctx.fillStyle = `rgba(248, 245, 236, ${(1 - age) * 0.55})`;
+                ctx.fillRect(Math.round(sx), Math.round(sy), 2 + Math.floor(age * 2), 2);
+              }
+            }
+
             const nearDoor = Math.hypot(p.x - b.doorX, p.y - b.doorY) <= 22;
             const isHot = sim.hoveredId === b.id || nearDoor;
 
-            // Crisp floating pixel nameplate above roof
             const tagW = b.label.length * 4 + 6;
             const tagX = Math.round(b.x + b.w / 2 - tagW / 2);
             const tagY = Math.max(2, b.y - 6);
@@ -827,11 +870,23 @@ export function RaftelTownCanvas() {
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.fillText(b.label, b.x + b.w / 2, tagY + 4.5);
+
+            // Bouncing "!" badge when Julius walks up to a door
+            if (nearDoor) {
+              const bounce = Math.round(Math.sin(sim.frame / 4) * 1.5);
+              ctx.fillStyle = "#f8f8f8";
+              ctx.fillRect(b.doorX - 3, b.doorY - 14 + bounce, 6, 7);
+              ctx.strokeStyle = "#242028";
+              ctx.lineWidth = 0.75;
+              ctx.strokeRect(b.doorX - 3, b.doorY - 14 + bounce, 6, 7);
+              ctx.fillStyle = "#d32f2f";
+              ctx.font = "bold 5px monospace";
+              ctx.fillText("!", b.doorX, b.doorY - 10 + bounce);
+            }
           },
         });
       }
 
-      // Companion Pokémon
       for (const c of TOWN_COMPANIONS) {
         drawables.push({
           footY: c.y,
@@ -841,7 +896,6 @@ export function RaftelTownCanvas() {
               : Math.floor(sim.frame / 18) % 2 === 0
                 ? 0
                 : -1;
-            // Shadow
             ctx.fillStyle = "rgba(18, 22, 28, 0.28)";
             ctx.beginPath();
             ctx.ellipse(c.x, c.y, 6, 2.2, 0, 0, Math.PI * 2);
@@ -849,7 +903,6 @@ export function RaftelTownCanvas() {
 
             const spImg = sprites[c.sprite];
             if (ready(spImg)) {
-              // PokéSprite gen8 regular sprites are 68x56; render crisp at 24x20
               ctx.drawImage(spImg, Math.round(c.x - 12), Math.round(c.y - 17 + bob), 24, 20);
             }
           },
@@ -878,7 +931,7 @@ export function RaftelTownCanvas() {
         },
       });
 
-      // Playable Julius Trainer (authentic 9-frame 16x32 Emerald Brendan sheet)
+      // Playable Julius Trainer
       drawables.push({
         footY: p.y,
         draw: () => {
@@ -886,7 +939,6 @@ export function RaftelTownCanvas() {
           const py = Math.round(p.y);
           const anim = emeraldTrainerAnim(sim.frame, p.dir, p.moving, p.running);
 
-          // Ground shadow
           ctx.fillStyle = "rgba(18, 22, 28, 0.30)";
           ctx.beginPath();
           ctx.ellipse(px, py, 5, 2, 0, 0, Math.PI * 2);
@@ -905,7 +957,6 @@ export function RaftelTownCanvas() {
             }
           }
 
-          // Tall grass blades overlay over feet when standing in tall grass
           if (inTallGrass) {
             ctx.fillStyle = "#307828";
             ctx.fillRect(px - 3, py - 2, 1, 3);
@@ -916,7 +967,6 @@ export function RaftelTownCanvas() {
         },
       });
 
-      // Execute Y-sorted drawables
       drawables.sort((a, b) => a.footY - b.footY);
       for (const item of drawables) {
         item.draw();
@@ -929,15 +979,35 @@ export function RaftelTownCanvas() {
         ctx.fillRect(0, 0, W, H);
       }
 
+      const isEvening = sim.tod === "dusk" || sim.tod === "night";
+
       // Warm lamp halos at dusk/night
-      if (sim.tod === "dusk" || sim.tod === "night") {
+      if (isEvening) {
         for (const lamp of LAMPS) {
-          const grad = ctx.createRadialGradient(lamp.x + 1, lamp.y - 8, 1, lamp.x + 1, lamp.y - 8, 18);
-          grad.addColorStop(0, "rgba(255, 232, 130, 0.42)");
+          const grad = ctx.createRadialGradient(
+            lamp.x + 1,
+            lamp.y - 8,
+            1,
+            lamp.x + 1,
+            lamp.y - 8,
+            18
+          );
+          grad.addColorStop(0, "rgba(255, 232, 130, 0.44)");
           grad.addColorStop(1, "rgba(255, 232, 130, 0)");
           ctx.fillStyle = grad;
           ctx.fillRect(lamp.x - 18, lamp.y - 26, 38, 38);
         }
+      }
+
+      // Ambient drifting meadow petals (day/golden) or glowing fireflies (dusk/night)
+      for (const pt of AMBIENT_PARTICLES) {
+        const px = (pt.x + sim.frame * pt.speedX) % W;
+        const py = (pt.y + Math.sin(sim.frame / 22 + pt.phase) * 6 + H) % H;
+        const glow = 0.45 + 0.5 * Math.sin(sim.frame / 10 + pt.phase);
+        ctx.fillStyle = isEvening
+          ? `rgba(255, 240, 140, ${glow})`
+          : `rgba(255, 252, 235, ${glow * 0.55})`;
+        ctx.fillRect(Math.round(px), Math.round(py), isEvening ? 2 : 1, isEvening ? 2 : 1);
       }
     };
 
@@ -957,12 +1027,11 @@ export function RaftelTownCanvas() {
           <span className="h-2 w-2 rounded-full bg-amber-300" aria-hidden />
           <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
           <span className="font-pixel ml-1 text-[9px] tracking-wider text-sky-300 sm:text-[10px]">
-            RAFTEL OS · OVERWORLD
+            RAFTEL TOWN · JUJULABS
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Live PH Time & Day/Night Cycle Toggle */}
           <button
             type="button"
             onClick={cycleTod}
@@ -973,7 +1042,6 @@ export function RaftelTownCanvas() {
             <span>{todMode === "auto" ? `PH ${phClock || todInfo.label}` : todInfo.label}</span>
           </button>
 
-          {/* Optional BGM Audio Toggle */}
           <button
             type="button"
             onClick={toggleBgm}
@@ -993,7 +1061,7 @@ export function RaftelTownCanvas() {
       {/* Playable 240x184 GBA Overworld Screen */}
       <div className="overflow-hidden rounded border-2 border-[#1e2736] bg-[#242028]">
         <div className="relative">
-          {/* Canonical Emerald Wood Area Sign (bottom-left over border trees — zero building overlap) */}
+          {/* Canonical Emerald Wood Area Sign */}
           <div className="raftel-frame-wood pointer-events-none absolute bottom-2 left-2 z-10 px-1.5 py-0.5">
             <div className="raftel-wood-plate px-2 py-0.5">
               <span className="font-pixel text-[8px] tracking-wider sm:text-[9px]">
@@ -1002,12 +1070,48 @@ export function RaftelTownCanvas() {
             </div>
           </div>
 
-          {/* Proximity Prompt Pill (bottom-right inside screen) */}
-          {nearbyLabel && (
+          {/* Proximity Prompt Pill */}
+          {nearbyLabel && !bannerVisible && (
             <div className="pointer-events-none absolute right-2 bottom-2 z-10 rounded border-2 border-[#283030] bg-[#f8f8f8]/95 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#282828] shadow">
               {nearbyLabel} · <span className="text-emerald-700">[SPACE]</span>
             </div>
           )}
+
+          {/* Smooth 1.6s Pokémon Emerald Area-Entry Onboarding Toast (non-blocking, auto-fades) */}
+          <div
+            className={`pointer-events-none absolute inset-x-0 top-4 z-20 flex justify-center px-3 transition-all duration-500 ${
+              bannerVisible
+                ? "translate-y-0 opacity-100"
+                : "-translate-y-4 opacity-0"
+            }`}
+          >
+            <div className="raftel-frame-wood p-1.5 shadow-xl">
+              <div className="raftel-wood-plate flex items-center gap-3 px-4 py-2">
+                <img
+                  src="/raftel/sprites/mew.png"
+                  alt=""
+                  width={32}
+                  height={26}
+                  className="pixelated sprite-float"
+                />
+                <div className="text-center">
+                  <p className="font-pixel text-[8px] tracking-widest text-[#2e7d47] uppercase">
+                    WELCOME TO MY TOWN
+                  </p>
+                  <p className="font-pixel mt-1 text-xs tracking-wide text-[#3a2010] sm:text-sm">
+                    RAFTEL TOWN · JUJULABS
+                  </p>
+                </div>
+                <img
+                  src="/raftel/sprites/rotom-dex.png"
+                  alt=""
+                  width={32}
+                  height={26}
+                  className="pixelated sprite-float"
+                />
+              </div>
+            </div>
+          </div>
 
           <canvas
             ref={canvasRef}
@@ -1017,14 +1121,17 @@ export function RaftelTownCanvas() {
             onMouseLeave={() => setHoveredId(null)}
             onClick={handleCanvasClick}
             aria-label="Playable Raftel Town interactive portfolio map"
-            className={`pixelated mx-auto block aspect-[240/184] max-h-[460px] w-full select-none object-contain ${
+            className={`pixelated mx-auto block aspect-[240/184] max-h-[calc(100svh-16rem)] w-full select-none object-contain ${
               hoveredId ? "cursor-pointer" : "cursor-crosshair"
             }`}
           />
         </div>
 
         {/* Bottom GBA Standard Dialogue Window (Frame Archetype #4) */}
-        <div className="raftel-frame-dialogue m-2 flex flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+        <div
+          onClick={() => setTypedText(activePrompt.text)}
+          className="raftel-frame-dialogue m-2 flex flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3"
+        >
           <div className="flex items-start gap-3">
             {activePrompt.sprite && (
               <img
@@ -1040,7 +1147,7 @@ export function RaftelTownCanvas() {
                 {activePrompt.speaker}
               </p>
               <p className="mt-1 font-mono text-xs leading-relaxed text-[#282828] sm:text-[13px]">
-                {activePrompt.text}
+                {typedText}
                 <span className="gba-caret ml-1.5 inline-block text-[#d32f2f]" aria-hidden>
                   ▼
                 </span>
@@ -1059,7 +1166,7 @@ export function RaftelTownCanvas() {
         </div>
       </div>
 
-      {/* Fast-Travel PokéNav Dock (Walk Julius to any building with 1 click) */}
+      {/* Fast-Travel PokéNav Dock */}
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
         <div className="flex flex-wrap items-center gap-1.5">
           {TOWN_BUILDINGS.map((b) => (
