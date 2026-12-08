@@ -150,11 +150,16 @@ const INCLUDED_CHECKLIST = [
 const TESTIMONIALS = [
   {
     quote:
-      "Every Meta and Messenger inquiry used to wait until someone on our team was free. Now our AI teammate replies in seconds, qualifies the lead, logs everything to our sheet, and passes warm prospects straight to us when it's time to close.",
+      "It handles all our incoming inquiries and paperwork, keeps track of our inventory, and even runs content management and marketing through Facebook Lead Ads. Whenever a hot lead is ready, it notifies me right away so I only step in when it's time to close.",
     name: "Stanley",
-    role: "Business Owner · Sales & Lead Qualification",
-    setup: "Meta Lead Forms + Messenger",
-    outcomes: ["24/7 Instant Replies", "Auto Follow-Ups", "Clean Human Handoff"],
+    role: "Business Owner · Sales, Inventory & Marketing",
+    setup: "Inquiries, Inventory & Facebook Lead Ads",
+    outcomes: [
+      "Inquiries & Paperwork",
+      "Instant Hot Lead Alerts",
+      "Inventory Tracking",
+      "FB Lead Ads & Content",
+    ],
     featured: true,
   },
   {
