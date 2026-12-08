@@ -113,7 +113,7 @@ const DELIVERABLES = [
   },
   {
     title: "Its Own Work Email & Team Workspace",
-    desc: "We give your assistant its own work email (like maya@yourcompany.com) so you and up to 5 team members can share folders, calendars, and chats with it — just like a real new hire.",
+    desc: "We give your assistant its own work email (like rafa@yourcompany.com) so you and up to 5 team members can share folders, calendars, and chats with it — just like a real new hire.",
   },
   {
     title: "Trained on Your Brand Style",
@@ -265,14 +265,14 @@ export default function HireAIPage() {
                   <div className="flex items-center justify-between border-b border-[#EFE9DF] pb-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#141311] font-serif text-xl italic text-[#FAF7F2]">
-                        M
+                        R
                       </div>
                       <div>
                         <p className="hireai-display text-base font-bold text-[#1A1816]">
-                          Maya
+                          Rafa
                         </p>
                         <p className="font-mono text-[11px] text-[#6B645C]">
-                          maya@yourcompany.com
+                          rafa@yourcompany.com
                         </p>
                       </div>
                     </div>
