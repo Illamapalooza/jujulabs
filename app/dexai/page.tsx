@@ -147,6 +147,27 @@ const INCLUDED_CHECKLIST = [
   "Hands-on setup, testing & onboarding directly with Julius",
 ];
 
+const TESTIMONIALS = [
+  {
+    quote:
+      "Every Meta and Messenger inquiry used to wait until someone on our team was free. Now our AI teammate replies in seconds, qualifies the lead, logs everything to our sheet, and passes warm prospects straight to us when it's time to close.",
+    name: "Stanley",
+    role: "Business Owner · Sales & Lead Qualification",
+    setup: "Meta Lead Forms + Messenger",
+    outcomes: ["24/7 Instant Replies", "Auto Follow-Ups", "Clean Human Handoff"],
+    featured: true,
+  },
+  {
+    quote:
+      "We built DexAI to solve our own bottleneck first. It runs our daily morning briefs, preps client updates, handles research, and keeps our 5-person engineering workflows moving without needing constant babysitting.",
+    name: "Julius Baliling",
+    role: "Founder, jujulabs · Studio & Client Ops",
+    setup: "Slack + Telegram + Google Workspace",
+    outcomes: ["Daily Morning Briefs", "Client Research & Decks", "Runs Our Own Studio"],
+    featured: false,
+  },
+];
+
 export default function DexAIPage() {
   return (
     <div className="min-h-svh bg-[#FAF7F2] font-sans text-[#1A1816] antialiased">
@@ -183,6 +204,9 @@ export default function DexAIPage() {
             </a>
             <a href="#how-it-works" className="text-sm font-medium text-[#574F47] hover:text-[#1A1816]">
               How It Works
+            </a>
+            <a href="#stories" className="text-sm font-medium text-[#574F47] hover:text-[#1A1816]">
+              Stories
             </a>
             <a href="#setup" className="text-sm font-medium text-[#574F47] hover:text-[#1A1816]">
               What&apos;s Included
@@ -573,6 +597,78 @@ export default function DexAIPage() {
                   </div>
                 )
               )}
+            </div>
+          </div>
+        </section>
+
+        {/* 8.5 Testimonials / Real Deployments (Soft Stone Band) */}
+        <section
+          id="stories"
+          className="border-t border-[#E7E0D6] bg-[#F0EAE0] px-5 py-20 sm:px-8 sm:py-28"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#1B6B4A] uppercase">
+                In Real Operations
+              </p>
+              <h2 className="dexai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
+                Trusted by operators who{" "}
+                <span className="dexai-serif font-normal italic text-[#1B6B4A]">
+                  actually use it
+                </span>{" "}
+                every day.
+              </h2>
+            </div>
+
+            <div className="mt-14 grid gap-6 lg:grid-cols-2">
+              {TESTIMONIALS.map((t) => (
+                <article
+                  key={t.name}
+                  className="flex flex-col justify-between rounded-3xl border border-[#DFD7CA] bg-white p-7 shadow-[0_12px_32px_-16px_rgba(20,19,17,0.10)] sm:p-9"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold tracking-wider text-[#1B6B4A] uppercase">
+                        {t.setup}
+                      </span>
+                      {t.featured && (
+                        <span className="rounded-full bg-[#F6EFE2] px-3 py-0.5 font-mono text-[10px] font-semibold text-[#8A5A17]">
+                          Live Client Setup
+                        </span>
+                      )}
+                    </div>
+
+                    <blockquote className="mt-5 text-base leading-relaxed text-[#1A1816] sm:text-[17px]">
+                      &ldquo;{t.quote}&rdquo;
+                    </blockquote>
+                  </div>
+
+                  <div className="mt-7 border-t border-[#EAE3D8] pt-5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {t.outcomes.map((o) => (
+                        <span
+                          key={o}
+                          className="inline-flex items-center gap-1 rounded-full bg-[#E8F3EC] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1B6B4A]"
+                        >
+                          ✓ {o}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141311] font-serif text-base italic text-[#FAF7F2]">
+                        {t.name[0]}
+                      </div>
+                      <div>
+                        <p className="dexai-display text-sm font-bold text-[#1A1816]">
+                          {t.name}
+                        </p>
+                        <p className="text-xs text-[#6B645C]">{t.role}</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
