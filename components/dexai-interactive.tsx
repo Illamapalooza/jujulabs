@@ -122,7 +122,7 @@ const SCENARIOS: DemoScenario[] = [
 
 const CHANNELS = ["WhatsApp", "Telegram", "Slack", "Discord", "Messenger"];
 
-export function HireAIDemoWindow() {
+export function DexAIDemoWindow() {
   const [activeId, setActiveId] = useState<string>(SCENARIOS[0].id);
   const [inputValue, setInputValue] = useState("");
   const [customReplies, setCustomReplies] = useState<
@@ -314,9 +314,9 @@ export function RotatingRoleHeadline() {
   }, []);
 
   return (
-    <h2 className="hireai-display text-3xl leading-[1.1] font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
+    <h2 className="dexai-display text-3xl leading-[1.1] font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
       Hire a teammate that can be your{" "}
-      <span className="hireai-serif inline-block font-normal italic text-[#1B6B4A]">
+      <span className="dexai-serif inline-block font-normal italic text-[#1B6B4A]">
         {ROTATING_ROLES[index]}
       </span>
       <span className="block text-[#6B645C]">in one tailored setup.</span>
@@ -324,7 +324,7 @@ export function RotatingRoleHeadline() {
   );
 }
 
-export function HireAIInquiryForm() {
+export function DexAIInquiryForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -361,13 +361,13 @@ export function HireAIInquiryForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
-            htmlFor="hireai-name"
+            htmlFor="dexai-name"
             className="block font-mono text-[11px] font-medium text-[#C8BFB3] uppercase"
           >
             Full Name *
           </label>
           <input
-            id="hireai-name"
+            id="dexai-name"
             type="text"
             required
             value={name}
@@ -379,13 +379,13 @@ export function HireAIInquiryForm() {
 
         <div>
           <label
-            htmlFor="hireai-email"
+            htmlFor="dexai-email"
             className="block font-mono text-[11px] font-medium text-[#C8BFB3] uppercase"
           >
             Work Email *
           </label>
           <input
-            id="hireai-email"
+            id="dexai-email"
             type="email"
             required
             value={email}
@@ -399,13 +399,13 @@ export function HireAIInquiryForm() {
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <label
-            htmlFor="hireai-company"
+            htmlFor="dexai-company"
             className="block font-mono text-[11px] font-medium text-[#C8BFB3] uppercase"
           >
             Company / Business
           </label>
           <input
-            id="hireai-company"
+            id="dexai-company"
             type="text"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
@@ -416,13 +416,13 @@ export function HireAIInquiryForm() {
 
         <div>
           <label
-            htmlFor="hireai-channel"
+            htmlFor="dexai-channel"
             className="block font-mono text-[11px] font-medium text-[#C8BFB3] uppercase"
           >
             Preferred Chat App
           </label>
           <select
-            id="hireai-channel"
+            id="dexai-channel"
             value={channel}
             onChange={(e) => setChannel(e.target.value)}
             className="mt-1.5 w-full rounded-xl border border-white/12 bg-[#141311] px-3.5 py-2.5 text-sm text-white focus:border-[#C88A2E] focus:outline-none"
@@ -438,13 +438,13 @@ export function HireAIInquiryForm() {
 
       <div className="mt-4">
         <label
-          htmlFor="hireai-drain"
+          htmlFor="dexai-drain"
           className="block font-mono text-[11px] font-medium text-[#C8BFB3] uppercase"
         >
           Biggest Time Drain
         </label>
         <select
-          id="hireai-drain"
+          id="dexai-drain"
           value={timeDrain}
           onChange={(e) => setTimeDrain(e.target.value)}
           className="mt-1.5 w-full rounded-xl border border-white/12 bg-[#141311] px-3.5 py-2.5 text-sm text-white focus:border-[#C88A2E] focus:outline-none"

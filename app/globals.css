@@ -262,19 +262,19 @@ body {
   }
 }
 
-.hireai-display {
+.dexai-display {
   font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
 }
 
-.hireai-serif {
+.dexai-serif {
   font-family: var(--font-editorial), Georgia, serif;
 }
 
-.hireai-marquee {
+.dexai-marquee {
   animation: marquee 34s linear infinite;
 }
 
-.hireai-marquee:hover {
+.dexai-marquee:hover {
   animation-play-state: paused;
 }
 

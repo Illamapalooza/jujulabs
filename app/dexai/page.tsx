@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { socials } from "@/lib/data";
 import {
-  HireAIDemoWindow,
-  HireAIInquiryForm,
+  DexAIDemoWindow,
+  DexAIInquiryForm,
   RotatingRoleHeadline,
-} from "@/components/hireai-interactive";
+} from "@/components/dexai-interactive";
 
 export const metadata: Metadata = {
   title: "DexAI — Dedicated AI Employees by jujulabs",
@@ -156,7 +156,7 @@ export default function DexAIPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/dexai"
-              className="hireai-display text-xl font-bold tracking-tight text-[#1A1816]"
+              className="dexai-display text-xl font-bold tracking-tight text-[#1A1816]"
             >
               DexAI
               <span className="ml-0.5 align-super font-mono text-[10px] font-semibold text-[#1B6B4A]">
@@ -208,9 +208,9 @@ export default function DexAIPage() {
                 Dedicated AI Employee · Set Up End-to-End by jujulabs
               </span>
 
-              <h1 className="hireai-display mt-6 text-[2.75rem] leading-[1.03] font-bold tracking-[-0.03em] text-[#1A1816] sm:text-[4.15rem]">
+              <h1 className="dexai-display mt-6 text-[2.75rem] leading-[1.03] font-bold tracking-[-0.03em] text-[#1A1816] sm:text-[4.15rem]">
                 Hire your{" "}
-                <span className="hireai-serif font-normal italic text-[#1B6B4A]">
+                <span className="dexai-serif font-normal italic text-[#1B6B4A]">
                   first
                 </span>{" "}
                 AI Employee.
@@ -222,7 +222,7 @@ export default function DexAIPage() {
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[#574F47] sm:text-lg">
                 A dedicated teammate working{" "}
                 <strong className="font-semibold text-[#1A1816]">24/7</strong> —{" "}
-                <span className="hireai-serif text-xl italic text-[#1B6B4A] sm:text-2xl">
+                <span className="dexai-serif text-xl italic text-[#1B6B4A] sm:text-2xl">
                   proactively.
                 </span>{" "}
                 Trained on your company &amp; brand style, connected to your
@@ -268,7 +268,7 @@ export default function DexAIPage() {
                         R
                       </div>
                       <div>
-                        <p className="hireai-display text-base font-bold text-[#1A1816]">
+                        <p className="dexai-display text-base font-bold text-[#1A1816]">
                           Rafa
                         </p>
                         <p className="font-mono text-[11px] text-[#6B645C]">
@@ -363,7 +363,7 @@ export default function DexAIPage() {
 
             <div className="mt-8 grid grid-cols-3 divide-x divide-[#E7E0D6] border-t border-[#E7E0D6] pt-8 text-center">
               <div>
-                <p className="hireai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
+                <p className="dexai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
                   24 / 7
                 </p>
                 <p className="mt-1 font-mono text-[10px] tracking-wider text-[#6B645C] uppercase sm:text-xs">
@@ -371,7 +371,7 @@ export default function DexAIPage() {
                 </p>
               </div>
               <div>
-                <p className="hireai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
+                <p className="dexai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
                   &lt; 15 sec
                 </p>
                 <p className="mt-1 font-mono text-[10px] tracking-wider text-[#6B645C] uppercase sm:text-xs">
@@ -379,7 +379,7 @@ export default function DexAIPage() {
                 </p>
               </div>
               <div>
-                <p className="hireai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
+                <p className="dexai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
                   0 Days
                 </p>
                 <p className="mt-1 font-mono text-[10px] tracking-wider text-[#6B645C] uppercase sm:text-xs">
@@ -397,9 +397,9 @@ export default function DexAIPage() {
               <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#1B6B4A] uppercase">
                 Live Preview
               </p>
-              <h2 className="hireai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
+              <h2 className="dexai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
                 Watch your AI Employee{" "}
-                <span className="hireai-serif font-normal italic text-[#1B6B4A]">
+                <span className="dexai-serif font-normal italic text-[#1B6B4A]">
                   in action.
                 </span>
               </h2>
@@ -410,7 +410,7 @@ export default function DexAIPage() {
             </div>
 
             <div className="mt-10">
-              <HireAIDemoWindow />
+              <DexAIDemoWindow />
             </div>
           </div>
         </section>
@@ -421,13 +421,13 @@ export default function DexAIPage() {
             <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#6B645C] uppercase">
               Works with your everyday tools
             </p>
-            <h2 className="hireai-display mt-2.5 text-2xl font-bold tracking-[-0.02em] text-[#1A1816] sm:text-4xl">
+            <h2 className="dexai-display mt-2.5 text-2xl font-bold tracking-[-0.02em] text-[#1A1816] sm:text-4xl">
               Connects to the apps your team already uses.
             </h2>
           </div>
 
           <div className="relative mt-10 overflow-hidden">
-            <div className="hireai-marquee flex w-max gap-3.5">
+            <div className="dexai-marquee flex w-max gap-3.5">
               {[...INTEGRATIONS, ...INTEGRATIONS].map((tool, i) => (
                 <div
                   key={`${tool}-${i}`}
@@ -453,7 +453,7 @@ export default function DexAIPage() {
               <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#1B6B4A] uppercase">
                 Ready on Day One
               </p>
-              <h2 className="hireai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
+              <h2 className="dexai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
                 Everything your teammate can take off your plate.
               </h2>
             </div>
@@ -467,7 +467,7 @@ export default function DexAIPage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F3EC] text-lg text-[#1B6B4A]">
                     {cap.icon}
                   </div>
-                  <h3 className="hireai-display mt-4 text-lg font-bold text-[#1A1816]">
+                  <h3 className="dexai-display mt-4 text-lg font-bold text-[#1A1816]">
                     {cap.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#574F47]">
@@ -489,7 +489,7 @@ export default function DexAIPage() {
               <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#1B6B4A] uppercase">
                 How It Works
               </p>
-              <h2 className="hireai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
+              <h2 className="dexai-display mt-3 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
                 From kickoff call to live teammate.
               </h2>
             </div>
@@ -504,7 +504,7 @@ export default function DexAIPage() {
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#DFD7CA] bg-white font-mono text-sm font-bold text-[#1B6B4A] shadow-sm">
                     {step.num}
                   </div>
-                  <h3 className="hireai-display mt-5 text-xl font-bold text-[#1A1816]">
+                  <h3 className="dexai-display mt-5 text-xl font-bold text-[#1A1816]">
                     {step.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#574F47]">
@@ -523,7 +523,7 @@ export default function DexAIPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5D5BE] bg-[#F6EFE2] px-3.5 py-1 font-mono text-[11px] font-medium text-[#8A5A17]">
                 ✦ Everything in Every Setup
               </span>
-              <h2 className="hireai-display mt-4 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
+              <h2 className="dexai-display mt-4 text-3xl font-bold tracking-[-0.025em] text-[#1A1816] sm:text-5xl">
                 What you&apos;re actually getting.
               </h2>
             </div>
@@ -539,7 +539,7 @@ export default function DexAIPage() {
                       ✦ Core Deliverable
                     </span>
                     <div>
-                      <h3 className="hireai-display mt-2 text-xl font-bold text-white">
+                      <h3 className="dexai-display mt-2 text-xl font-bold text-white">
                         {item.title}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-[#C8BFB3]">
@@ -564,7 +564,7 @@ export default function DexAIPage() {
                     key={item.title}
                     className="rounded-3xl border border-[#E7E0D6] bg-white p-7"
                   >
-                    <h3 className="hireai-display text-lg font-bold text-[#1A1816]">
+                    <h3 className="dexai-display text-lg font-bold text-[#1A1816]">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#574F47]">
@@ -594,10 +594,10 @@ export default function DexAIPage() {
                   <p className="font-mono text-[11px] font-semibold tracking-wider text-[#E8C589] uppercase">
                     Done-For-You Setup
                   </p>
-                  <p className="hireai-display mt-3 text-3xl font-bold text-white">
+                  <p className="dexai-display mt-3 text-3xl font-bold text-white">
                     Tailored to your team
                   </p>
-                  <p className="hireai-serif mt-1 text-xl italic text-[#C8BFB3]">
+                  <p className="dexai-serif mt-1 text-xl italic text-[#C8BFB3]">
                     One setup. Zero add-on traps.
                   </p>
 
@@ -624,7 +624,7 @@ export default function DexAIPage() {
               {/* Right 2/3: Everything Included + Traditional Hire Comparison */}
               <div className="flex flex-col justify-between gap-6 lg:col-span-8">
                 <div className="rounded-3xl border border-[#E7E0D6] bg-white p-7">
-                  <h3 className="hireai-display text-xl font-bold text-[#1A1816]">
+                  <h3 className="dexai-display text-xl font-bold text-[#1A1816]">
                     Everything included. Ready from day one.
                   </h3>
                   <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -666,7 +666,7 @@ export default function DexAIPage() {
                       <span className="text-[#1A1816]">
                         Your DexAI Employee
                       </span>
-                      <span className="hireai-display text-base text-[#1B6B4A]">
+                      <span className="dexai-display text-base text-[#1B6B4A]">
                         24/7 · Private · Gets smarter every week
                       </span>
                     </div>
@@ -683,9 +683,9 @@ export default function DexAIPage() {
           className="bg-[#141311] px-5 py-20 text-center text-white sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-4xl">
-            <h2 className="hireai-display text-3xl leading-[1.08] font-bold tracking-[-0.025em] text-white sm:text-5xl">
+            <h2 className="dexai-display text-3xl leading-[1.08] font-bold tracking-[-0.025em] text-white sm:text-5xl">
               Ready to hire your{" "}
-              <span className="hireai-serif font-normal italic text-[#E8C589]">
+              <span className="dexai-serif font-normal italic text-[#E8C589]">
                 first
               </span>{" "}
               AI employee?
@@ -695,7 +695,7 @@ export default function DexAIPage() {
               We&apos;ll map out your DexAI setup together.
             </p>
 
-            <HireAIInquiryForm />
+            <DexAIInquiryForm />
           </div>
         </section>
       </main>
@@ -705,7 +705,7 @@ export default function DexAIPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div>
-              <span className="hireai-display text-lg font-bold text-[#1A1816]">
+              <span className="dexai-display text-lg font-bold text-[#1A1816]">
                 DexAI
                 <span className="ml-0.5 align-super font-mono text-[10px] font-semibold text-[#1B6B4A]">
                   JL
