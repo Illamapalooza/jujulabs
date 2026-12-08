@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "HIREAI — Dedicated AI Employees by jujulabs",
     description:
-      "Always-on AI teammates set up end-to-end by jujulabs. Handles email, leads, decks, research, and daily ops — with its own work email and strict approval rules.",
+      "Always-on AI teammates set up end-to-end by jujulabs. Handles email drafts, leads, decks, research, and daily ops — with strict approval rules.",
     url: "https://jujulabs.co/hireai",
     siteName: "jujulabs",
     type: "website",
@@ -95,7 +95,7 @@ const STEPS = [
   {
     num: "02",
     title: "We set up your private teammate",
-    desc: "Your assistant gets its own work email, its own private account separate from every other client, and access only to the folders and apps you choose.",
+    desc: "Your assistant is set up in its own private space separate from every other client, connected only to the folders, apps, and chat channels you choose.",
   },
   {
     num: "03",
@@ -112,8 +112,8 @@ const DELIVERABLES = [
     tags: ["Dedicated to You", "Never Shared", "24/7 Always On"],
   },
   {
-    title: "Its Own Work Email & Team Workspace",
-    desc: "We give your assistant its own work email (like rafa@yourcompany.com) so you and up to 5 team members can share folders, calendars, and chats with it — just like a real new hire.",
+    title: "Built for You & Your Small Team",
+    desc: "Works solo with you or alongside up to 5 team members inside shared chats and folders — with Owner-only approvals for sensitive actions. Want a dedicated work email for it too? Easy optional add-on.",
   },
   {
     title: "Trained on Your Brand Style",
@@ -136,7 +136,7 @@ const DELIVERABLES = [
 const INCLUDED_CHECKLIST = [
   "Works solo with you or alongside a small team (up to 5 people)",
   "Owner keeps final approval — assistants can delegate safely",
-  "Its own work email — you control which folders it sees",
+  "Accesses only the specific folders & tools you approve",
   "Works in WhatsApp, Telegram, Slack, Discord or Messenger",
   "Pre-trained for decks, emails, calendar, research & sheets",
   "Styled to match your exact brand colors, fonts & voice",
@@ -225,8 +225,8 @@ export default function HireAIPage() {
                 <span className="hireai-serif text-xl italic text-[#1B6B4A] sm:text-2xl">
                   proactively.
                 </span>{" "}
-                Trained on your company &amp; brand style, given its own work
-                email, and living inside your WhatsApp, Telegram, Slack, or
+                Trained on your company &amp; brand style, connected to your
+                tools, and living inside your WhatsApp, Telegram, Slack, or
                 Discord.
               </p>
 
@@ -272,7 +272,7 @@ export default function HireAIPage() {
                           Rafa
                         </p>
                         <p className="font-mono text-[11px] text-[#6B645C]">
-                          rafa@yourcompany.com
+                          AI Employee · WhatsApp &amp; Slack
                         </p>
                       </div>
                     </div>
@@ -350,7 +350,7 @@ export default function HireAIPage() {
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs font-medium text-[#574F47] sm:text-sm">
               {[
                 "Built for solo founders & small teams (up to 5)",
-                "Its own dedicated work email",
+                "Zero technical setup on your end",
                 "Your company data stays private",
                 "Strict monthly budget limit",
               ].map((item) => (
