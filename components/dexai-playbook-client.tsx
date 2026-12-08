@@ -26,18 +26,18 @@ const PRODUCT_GROUPS: TaskGroup[] = [
       { id: "p0-1", label: "Platform PRD & architecture finalized (OpenClaw + Hetzner + 13 Baseline Skills + VA/Sales packs)", doneByDefault: true },
       { id: "p0-2", label: "Universal 6-Part Kickoff Pack + hardened Hetzner infra & non-root read_only Docker", doneByDefault: true },
       { id: "p0-3", label: "OpenClaw 2026.12.4 validated config (Astra -> Sol -> Luna + utilityModel + maxTokens + tts)", doneByDefault: true },
-      { id: "p0-4", label: "TypeScript pnpm provision CLI + live local Maya bot paired on Telegram", doneByDefault: true },
+      { id: "p0-4", label: "TypeScript pnpm provision CLI + live local Rafa bot paired on Telegram", doneByDefault: true },
       { id: "p0-5", label: "Studio Paper Client Panel + Jujulabs Admin UI + 7-slide HTML Pitch Deck", doneByDefault: true },
     ],
   },
   {
     id: "milestone-a",
     title: "Milestone A — Local Dogfood Finish (Next)",
-    subtitle: "Prove Maya end-to-end locally before spending on Hetzner.",
+    subtitle: "Prove Rafa end-to-end locally before spending on Hetzner.",
     items: [
       { id: "ma-1", label: "Top up $5 (~PHP 290) on OpenRouter with a hard $5 key cap" },
       { id: "ma-2", label: "Bump agents.defaults.params.maxTokens from 1000 -> 4096 (removes fallback notice)" },
-      { id: "ma-3", label: "Create Maya's dedicated Gmail (maya.jujulabs@gmail.com) + GCP OAuth (Gmail/Cal/Drive/Docs/Sheets/Slides)" },
+      { id: "ma-3", label: "Create Rafa's dedicated Gmail (rafa.jujulabs@gmail.com) + GCP OAuth (Gmail/Cal/Drive/Docs/Sheets/Slides)" },
       { id: "ma-4", label: "Test 4 live Telegram flows: reminder, passive learning, branded HTML deck, email draft approval gate" },
     ],
   },
@@ -48,7 +48,7 @@ const PRODUCT_GROUPS: TaskGroup[] = [
     items: [
       { id: "mb-1", label: "Spin up 1 Hetzner CPX22 ($19.49/mo, $0.031/hr) with infra/hetzner/cloud-init.yaml" },
       { id: "mb-2", label: "Start Traefik host proxy (docker-compose.host.yml) + dexai-internal network" },
-      { id: "mb-3", label: "Deploy jujulabs-maya (va-exec) + stanley-lex-demo (sales-lex) side-by-side" },
+      { id: "mb-3", label: "Deploy jujulabs-rafa (va-exec) + stanley-lex-demo (sales-lex) side-by-side" },
       { id: "mb-4", label: "Schedule nightly Cloudflare R2 backup cron (backup-tenants.sh) & confirm port 18789 stays private" },
     ],
   },
@@ -78,8 +78,8 @@ const PRODUCT_GROUPS: TaskGroup[] = [
 ];
 
 const ONBOARDING_STEPS: TaskItem[] = [
-  { id: "ob-1", label: "Demo Maya/Lex live on Telegram + walk through DexAI-Client-Flow-Deck.html" },
-  { id: "ob-2", label: "Sign SOW + collect 50% setup deposit (PHP 17.5k–25k Standard / PHP 35k–50k Executive)" },
+  { id: "ob-1", label: "Demo Rafa/Lex live on Telegram + walk through DexAI-Client-Flow-Deck.html" },
+  { id: "ob-2", label: "Sign SOW + collect 50% setup deposit (PHP 25k–37.5k Standard / PHP 42.5k–50k Executive)" },
   { id: "ob-3", label: "20-min kickoff: capture Company Brief, Role & Name, Vibe & Persona, Owner Context, Brand & Taste, Reference Files" },
   { id: "ob-4", label: "Create dedicated AI Gmail (name.client@gmail.com) + GCP OAuth (never take client passwords)" },
   { id: "ob-5", label: "Convert client PDFs/price lists into knowledge/*.md with effective/expiry dates in knowledge/INDEX.md" },
@@ -95,7 +95,7 @@ const BACKLOG = [
   { priority: "P1", item: "Automated Eval Runner (pnpm eval -- --tenant <slug>)", impact: "Replays mistakes.yaml & sales-lex A1–A13 before any fleet upgrade" },
   { priority: "P1", item: "Shared DexAI Meta App (1-Time App Review)", impact: "1-click Meta Page + Lead Forms OAuth for all future Sales clients" },
   { priority: "P2", item: "Two-Way Voice STT + TTS (English / Taglish / Cebuano)", impact: "Unlocks Executive Flagship tier & 60-sec Morning Audio Brief" },
-  { priority: "P2", item: "Canary Fleet Upgrade Script", impact: "Upgrades jujulabs-maya first, runs evals, then rolls out safely to clients" },
+  { priority: "P2", item: "Canary Fleet Upgrade Script", impact: "Upgrades jujulabs-rafa first, runs evals, then rolls out safely to clients" },
   { priority: "P3", item: "OpenRouter Provisioning API + PayMongo/Stripe Billing", impact: "Zero-touch virtual key minting & self-serve Solo tier scaling" },
 ];
 
@@ -297,14 +297,14 @@ export function DexAIPlaybookClient() {
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-[#E7E5E0] bg-white p-6">
               <span className="rounded-full bg-[#F4F2EE] px-2.5 py-0.5 text-[11px] font-medium text-[#3F3F46]">
-                Core Offer
+                Core Baseline
               </span>
               <h3 className="mt-3 text-base font-semibold text-[#18181B]">DexAI Standard</h3>
-              <p className="mt-1 text-xl font-bold text-[#18181B]">PHP 35k–50k setup</p>
+              <p className="mt-1 text-xl font-bold text-[#18181B]">PHP 50k–75k setup</p>
               <p className="text-xs text-[#6B6B70]">+ PHP 12k–15k / month (4 hrs support)</p>
               <ul className="mt-4 space-y-1.5 text-xs text-[#3F3F46]">
-                <li>• Dedicated Gmail + GCP OAuth (Drive/Cal/Sheets/Slides)</li>
-                <li>• 13 Baseline Skills + 1 Role Pack (VA or Sales)</li>
+                <li>• Dedicated Gmail + Google Drive, Calendar, Docs, Sheets &amp; Slides</li>
+                <li>• Core daily workflows (decks, reports, research, reminders) + VA or Sales setup</li>
                 <li>• 1–2 chat channels (Telegram/WhatsApp/Slack/Messenger)</li>
                 <li>• AI usage pass-through or capped virtual key</li>
               </ul>
@@ -319,7 +319,7 @@ export function DexAIPlaybookClient() {
               <p className="text-xs text-[#6B6B70]">Same Standard fee · 3-month commitment</p>
               <ul className="mt-4 space-y-1.5 text-xs text-[#3F3F46]">
                 <li>• Custom domain + branded Next.js portfolio/business site</li>
-                <li>• Guarantees PHP 71k–95k total contract value</li>
+                <li>• Guarantees PHP 86k–120k total contract value</li>
                 <li>• Safeguard: domain/source ownership transfers after Month 3</li>
                 <li>• 90 days of compounding memory = near-zero churn</li>
               </ul>
@@ -330,7 +330,7 @@ export function DexAIPlaybookClient() {
                 Select Clients
               </span>
               <h3 className="mt-3 text-base font-semibold text-[#18181B]">DexAI Executive</h3>
-              <p className="mt-1 text-xl font-bold text-[#18181B]">PHP 70k–100k setup</p>
+              <p className="mt-1 text-xl font-bold text-[#18181B]">PHP 85k–100k+ setup</p>
               <p className="text-xs text-[#6B6B70]">+ PHP 18k–25k / month</p>
               <ul className="mt-4 space-y-1.5 text-xs text-[#3F3F46]">
                 <li>• White-Labeled Client Panel (assistant.client.com)</li>
