@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { clients, pastWork } from "@/lib/data";
+import Link from "next/link";
+import { activeProducts, clients } from "@/lib/data";
 import { PROJECT_COLORS } from "@/lib/raftel-tokens";
 import { SectionHead } from "./section-head";
 import { SectionReveal } from "./section-reveal";
@@ -25,9 +26,9 @@ const CLIENT_THEMES = [
   },
   {
     code: "KENNKO",
-    color: "#38a89d",
+    color: "#0055ff",
     sprite: "eevee",
-    logoBg: "bg-[#1e2736]",
+    logoBg: "bg-[#0055ff]",
   },
 ] as const;
 
@@ -146,40 +147,73 @@ export function Work() {
           })}
         </div>
 
-        {/* Previous Work Field Notes */}
+        {/* Active Products & Services */}
         <div className="mt-14">
           <div className="mb-6 flex items-center gap-4">
             <span className="raftel-frame-wood inline-flex px-1 py-0.5">
               <span className="raftel-wood-plate font-pixel px-2 py-0.5 text-[8px]">
-                PAST EXPEDITIONS
+                ACTIVE PRODUCTS &amp; SERVICES
               </span>
             </span>
             <span className="h-0.5 flex-1 bg-[#3b2d1f]/20" aria-hidden />
           </div>
 
           <div className="grid gap-5 sm:grid-cols-3">
-            {pastWork.map((work) => (
+            {activeProducts.map((product) => (
               <div
-                key={work.name}
-                className="raftel-frame-parchment raftel-lift flex flex-col justify-between p-5"
+                key={product.name}
+                className="raftel-frame-parchment raftel-lift flex flex-col overflow-hidden"
               >
-                <div>
-                  <h4 className="display text-[1.15rem] font-bold text-[#1c1917]">
-                    {work.name}
-                  </h4>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4f4438]">
-                    {work.description}
-                  </p>
+                <div
+                  className="flex items-center justify-between border-b-2 border-[#3b2d1f] px-4 py-2"
+                  style={{ backgroundColor: product.accent }}
+                >
+                  <span className="font-pixel text-[8px] text-white drop-shadow-[1px_1px_0_rgba(0,0,0,0.4)]">
+                    {product.badge.toUpperCase()}
+                  </span>
+                  <span className="h-2 w-2 rounded-full border border-[#242028] bg-[#a8f070]" aria-hidden />
                 </div>
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-dashed border-[#3b2d1f]/20 pt-3">
-                  {work.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded bg-[#ebe1cb] px-2 py-0.5 font-mono text-[10px] font-medium text-[#3b2d1f]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="display text-[1.2rem] font-bold text-[#1c1917]">
+                        {product.name}
+                      </h4>
+                      <img
+                        src={`/raftel/sprites/${product.sprite}.png`}
+                        alt=""
+                        width={38}
+                        height={31}
+                        className="pixelated shrink-0"
+                      />
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4f4438]">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 space-y-3 border-t border-dashed border-[#3b2d1f]/20 pt-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {product.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded bg-[#ebe1cb] px-2 py-0.5 font-mono text-[10px] font-medium text-[#3b2d1f]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {product.href && (
+                      <Link
+                        href={product.href}
+                        className="raftel-btn inline-flex bg-[#f0c048] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#242028] hover:bg-[#f7cf68]"
+                      >
+                        {product.ctaLabel ?? "Learn more →"}
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

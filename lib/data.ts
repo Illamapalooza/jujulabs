@@ -16,10 +16,15 @@ export type Client = {
   tech: string[];
 };
 
-export type PastWork = {
+export type ActiveProduct = {
   name: string;
+  badge: string;
   description: string;
   tech: string[];
+  sprite: string;
+  accent: string;
+  href?: string;
+  ctaLabel?: string;
 };
 
 export const services: Service[] = [
@@ -135,24 +140,39 @@ export const clients: Client[] = [
   },
 ];
 
-export const pastWork: PastWork[] = [
+export const activeProducts: ActiveProduct[] = [
   {
-    name: "Humanlike",
+    name: "DexAI",
+    badge: "Active Service",
     description:
-      "AI chatbot platform — built the infrastructure and conversational interfaces for deploying human-like agents to businesses.",
-    tech: ["Node.js", "Express", "Firebase"],
+      "Dedicated private AI employees set up end-to-end for solo founders and small teams (up to 5). Trained on your company & brand style, living right inside your WhatsApp, Telegram, Slack, or Discord.",
+    tech: ["AI Employees", "Private Setup", "WhatsApp / Slack", "Done-For-You"],
+    sprite: "rotom-dex",
+    accent: "#9070e0",
+    href: "/dexai",
+    ctaLabel: "Explore DexAI →",
   },
   {
-    name: "Memor",
+    name: "PocketShop",
+    badge: "Active Product",
     description:
-      "AI-powered note-taking app that automatically organizes, summarizes, and connects thoughts across sessions.",
-    tech: ["React Native", "OpenAI", "PostgreSQL"],
+      "All-in-one operating platform for cafes and local shops — customer website, online ordering, tablet POS till with local sales persistence, admin dashboard, and a live interactive projector wall.",
+    tech: ["Next.js", "Hono", "Tablet POS", "Supabase"],
+    sprite: "pikachu",
+    accent: "#38a89d",
+    href: "#contact",
+    ctaLabel: "Inquire →",
   },
   {
-    name: "HIREAI",
+    name: "Personal OS",
+    badge: "Active Product",
     description:
-      "AI assistant deployed into a client's business operations — captures and qualifies leads across Meta and Messenger, runs follow-up until they convert, and escalates when a human is needed.",
-    tech: ["LLM Agents", "Meta API", "Google Sheets"],
+      "Local-first personal operating system running daily logging, client task triage, billing sync, calendar automation, and a live interactive office powered by autonomous background agents.",
+    tech: ["Local-First", "Daily Ops", "Background Agents", "Raftel Office"],
+    sprite: "mew",
+    accent: "#58b858",
+    href: "#lab",
+    ctaLabel: "See AI Lab ↓",
   },
 ];
 
