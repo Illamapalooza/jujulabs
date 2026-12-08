@@ -334,11 +334,11 @@ export function HireAIInquiryForm() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const subject = `HIREAI Setup Request — ${company || name}`;
+    const subject = `DexAI Setup Request — ${company || name}`;
     const body = [
       `Hi Julius,`,
       ``,
-      `I'd like to set up a HIREAI employee for my team.`,
+      `I'd like to set up a DexAI employee for my team.`,
       ``,
       `Name: ${name}`,
       `Work Email: ${email}`,
@@ -462,7 +462,7 @@ export function HireAIInquiryForm() {
         type="submit"
         className="mt-6 w-full rounded-full bg-[#C88A2E] px-6 py-3.5 text-sm font-semibold text-[#141311] transition-colors hover:bg-[#D99B3E]"
       >
-        Book My Free HIREAI Setup Call →
+        Book My Free DexAI Setup Call →
       </button>
 
       <p className="mt-3 text-center font-mono text-[11px] text-[#8C8379]">

@@ -112,13 +112,13 @@ export function Rail() {
             })}
           </ul>
         </nav>
-        {/* Featured Offering Link: HIREAI */}
+        {/* Featured Offering Link: DexAI */}
         <div className="mt-5">
           <Link
-            href="/hireai"
+            href="/dexai"
             className="raftel-btn flex w-full items-center justify-between bg-[#f0c048] px-3 py-2 font-mono text-xs font-bold text-[#242028] hover:bg-[#f7cf68]"
           >
-            <span>⚡ HIREAI Setup</span>
+            <span>⚡ DexAI</span>
             <span aria-hidden>→</span>
           </Link>
         </div>
