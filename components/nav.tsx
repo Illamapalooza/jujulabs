@@ -57,6 +57,12 @@ export function Nav() {
               {link.short}
             </Link>
           ))}
+          <Link
+            href="/hireai"
+            className="raftel-btn bg-[#f0c048] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#242028]"
+          >
+            HIREAI →
+          </Link>
         </div>
 
         {/* Mobile Map Menu Button (< sm) */}
@@ -99,6 +105,16 @@ export function Nav() {
                 </li>
               ))}
             </ul>
+            <div className="mt-2 border-t border-dashed border-[#3b2d1f]/20 pt-2">
+              <Link
+                href="/hireai"
+                onClick={() => setMenuOpen(false)}
+                className="raftel-btn flex w-full items-center justify-between bg-[#f0c048] px-3 py-2 font-mono text-xs font-bold text-[#242028]"
+              >
+                <span>⚡ HIREAI Setup</span>
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
           </div>
         </div>
       )}

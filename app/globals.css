@@ -253,6 +253,31 @@ body {
   box-shadow: 4px 4px 0 rgba(18, 22, 28, 0.42);
 }
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hireai-display {
+  font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
+}
+
+.hireai-serif {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.hireai-marquee {
+  animation: marquee 34s linear infinite;
+}
+
+.hireai-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

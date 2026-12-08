@@ -1,11 +1,27 @@
 import type { Metadata } from "next";
 import {
+  Bricolage_Grotesque,
   IBM_Plex_Mono,
   Instrument_Sans,
+  Instrument_Serif,
   Press_Start_2P,
   Silkscreen,
 } from "next/font/google";
 import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
 
 const pressStart = Press_Start_2P({
   subsets: ["latin"],
@@ -74,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pressStart.variable} ${silkscreen.variable} ${instrumentSans.variable} ${plexMono.variable}`}
+      className={`${bricolage.variable} ${instrumentSerif.variable} ${pressStart.variable} ${silkscreen.variable} ${instrumentSans.variable} ${plexMono.variable}`}
     >
       <body>{children}</body>
     </html>

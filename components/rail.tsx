@@ -112,6 +112,16 @@ export function Rail() {
             })}
           </ul>
         </nav>
+        {/* Featured Offering Link: HIREAI */}
+        <div className="mt-5">
+          <Link
+            href="/hireai"
+            className="raftel-btn flex w-full items-center justify-between bg-[#f0c048] px-3 py-2 font-mono text-xs font-bold text-[#242028] hover:bg-[#f7cf68]"
+          >
+            <span>⚡ HIREAI Setup</span>
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
       </div>
 
       {/* Bottom Socials */}
