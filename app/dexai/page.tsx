@@ -265,11 +265,11 @@ export default function DexAIPage() {
                   <div className="flex items-center justify-between border-b border-[#EFE9DF] pb-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#141311] font-serif text-xl italic text-[#FAF7F2]">
-                        R
+                        D
                       </div>
                       <div>
                         <p className="dexai-display text-base font-bold text-[#1A1816]">
-                          Rafa
+                          Dexter
                         </p>
                         <p className="font-mono text-[11px] text-[#6B645C]">
                           AI Employee · WhatsApp &amp; Slack

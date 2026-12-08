@@ -19,7 +19,7 @@ const SCENARIOS: DemoScenario[] = [
   {
     id: "inbox",
     label: "Inbox & Calendar",
-    assistant: "Rafa · Executive Assistant",
+    assistant: "Dexter · Executive Assistant",
     channel: "Telegram",
     messages: [
       {
@@ -36,7 +36,7 @@ const SCENARIOS: DemoScenario[] = [
   {
     id: "sales",
     label: "Sales & Leads",
-    assistant: "Rafa · Sales Assistant",
+    assistant: "Dexter · Sales Assistant",
     channel: "Messenger",
     messages: [
       {
@@ -53,7 +53,7 @@ const SCENARIOS: DemoScenario[] = [
   {
     id: "decks",
     label: "Presentations",
-    assistant: "Rafa · Decks & Docs",
+    assistant: "Dexter · Decks & Docs",
     channel: "Slack",
     messages: [
       {
@@ -70,7 +70,7 @@ const SCENARIOS: DemoScenario[] = [
   {
     id: "pages",
     label: "Web Pages",
-    assistant: "Rafa · Web & Tools",
+    assistant: "Dexter · Web & Tools",
     channel: "Slack",
     messages: [
       {
@@ -87,7 +87,7 @@ const SCENARIOS: DemoScenario[] = [
   {
     id: "research",
     label: "Research",
-    assistant: "Rafa · Research",
+    assistant: "Dexter · Research",
     channel: "WhatsApp",
     messages: [
       {
@@ -104,7 +104,7 @@ const SCENARIOS: DemoScenario[] = [
   {
     id: "reminders",
     label: "Reminders",
-    assistant: "Rafa · Daily Ops",
+    assistant: "Dexter · Daily Ops",
     channel: "WhatsApp",
     messages: [
       {
