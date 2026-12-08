@@ -182,6 +182,7 @@ export function DexAIPlaybookClient() {
             <a href="#onboarding" className="hover:text-[#18181B]">Client SOP</a>
             <a href="#ops" className="hover:text-[#18181B]">Weekly Ops</a>
             <a href="#backlog" className="hover:text-[#18181B]">Improvements</a>
+            <a href="#pitch" className="hover:text-[#18181B]">Pitch Script</a>
             <Link
               href="/dexai"
               className="rounded-full border border-[#E7E5E0] bg-white px-3 py-1 text-[#18181B] hover:bg-[#F4F2EE]"
@@ -508,6 +509,89 @@ export function DexAIPlaybookClient() {
                     </td>
                     <td className="px-5 py-3.5 font-medium text-[#18181B]">{row.item}</td>
                     <td className="px-5 py-3.5 text-[#6B6B70]">{row.impact}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Part 6: Client Pitch & 20-Minute Live Demo Script */}
+        <section id="pitch" className="space-y-5 pb-12">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-widest text-[#8A8A8E]">Part 6</p>
+            <h2
+              className="mt-1 text-3xl text-[#18181B]"
+              style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+            >
+              Client Pitch &amp; 20-Minute Live Demo Script
+            </h2>
+            <p className="mt-1 text-xs text-[#6B6B70]">
+              Zero tech jargon rule: never say OpenClaw, Docker, MCP, skills, Hetzner, or JSON on a client call.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[#E7E5E0] bg-white p-6">
+            <h3 className="text-sm font-semibold text-[#18181B]">2-Minute Pre-Call Prep</h3>
+            <ul className="mt-2.5 space-y-1.5 text-xs text-[#3F3F46]">
+              <li>1. Wake Rafa (<code className="rounded bg-[#F4F2EE] px-1.5 py-0.5">limactl start dexai-cpx22</code>) and keep Telegram open.</li>
+              <li>2. Open <code className="rounded bg-[#F4F2EE] px-1.5 py-0.5">DexAI-Client-Flow-Deck.html</code> in your browser.</li>
+              <li>3. For Executive prospects, have the Studio Paper Client Panel open (<code className="rounded bg-[#F4F2EE] px-1.5 py-0.5">pnpm dev --port 3005</code>).</li>
+            </ul>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              {
+                time: "Min 0–3",
+                title: "Mirror the Pain",
+                body: "Leads wait when you're in meetings, follow-ups depend on memory, and inbox/decks eat your week. A full-time VA costs PHP 25k–45k/mo + training and works 8 hours. DexAI is a dedicated 24/7 digital employee for half the monthly cost.",
+              },
+              {
+                time: "Min 3–10",
+                title: "Live 3-Minute Demo on Telegram (The Closer)",
+                body: "1) Text/voice Rafa to check Calendar + Gmail + set a reminder. 2) Correct her live ('Keep replies shorter') to show permanent learning. 3) Show the Gmail Draft approval gate + Client Panel Pause button.",
+              },
+              {
+                time: "Min 10–15",
+                title: "White-Glove Zero-Headache Setup",
+                body: "20-minute kickoff: share your business, name your assistant, drop your price list/SOPs. Jujulabs sets up her dedicated Gmail, Drive, Calendar, and private server. Zero passwords shared — just click one 'Connect Google' link.",
+              },
+              {
+                time: "Min 15–20",
+                title: "Price & Close (3-Month Lock-In Anchor)",
+                body: "Standard: PHP 50k–75k setup (50% deposit, 50% after 5-day live QA) + PHP 12k–15k/mo. Lock-in closer: commit 3 months → Free Custom Domain & Website (transfers after Month 3). Select high-ticket: Executive PHP 85k–100k+.",
+              },
+            ].map((stage) => (
+              <div key={stage.title} className="rounded-2xl border border-[#E7E5E0] bg-white p-5">
+                <span className="rounded-full bg-[#F4F2EE] px-2.5 py-0.5 text-[11px] font-medium text-[#3F3F46]">
+                  {stage.time}
+                </span>
+                <h3 className="mt-2.5 text-sm font-semibold text-[#18181B]">{stage.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">{stage.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-[#E7E5E0] bg-white">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#EFECE6] bg-[#FCFBF9] text-[11px] uppercase tracking-wider text-[#8A8A8E]">
+                <tr>
+                  <th className="px-5 py-3 font-medium">Client Objection</th>
+                  <th className="px-5 py-3 font-medium">Your Calm 1-Line Answer</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F2EFE9]">
+                {[
+                  ["Why not just use ChatGPT ($20/mo)?", "ChatGPT waits for you to copy-paste. DexAI lives in your WhatsApp/Telegram, reads your real inbox, calendar & leads 24/7, and prepares work automatically."],
+                  ["What if it sends something wrong or quotes an old price?", "She drafts first and asks your YES before sending externally. Expired promos are blocked automatically, and you have a 1-click Pause button anytime."],
+                  ["Is my data private and safe?", "Your assistant runs on an isolated private server with her own employee email — never shared with other clients, and you can export or wipe all data anytime."],
+                  ["I'm not tech-savvy.", "You never see a single setting or line of code — just text or send voice notes in English, Taglish, or Cebuano like messaging a real assistant."],
+                  ["PHP 50k–75k setup feels high.", "One extra closed deal (or 10 hours saved weekly) pays for it fast — plus a 3-month lock-in includes a free custom domain & website worth PHP 30k–40k."],
+                ].map(([q, a]) => (
+                  <tr key={q}>
+                    <td className="px-5 py-3.5 font-medium text-[#18181B]">{q}</td>
+                    <td className="px-5 py-3.5 text-[#52525B]">{a}</td>
                   </tr>
                 ))}
               </tbody>
