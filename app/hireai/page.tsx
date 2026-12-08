@@ -367,23 +367,23 @@ export default function HireAIPage() {
                   24 / 7
                 </p>
                 <p className="mt-1 font-mono text-[10px] tracking-wider text-[#6B645C] uppercase sm:text-xs">
-                  Always On
+                  Always Working
                 </p>
               </div>
               <div>
                 <p className="hireai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
-                  10+ hrs
+                  &lt; 15 sec
                 </p>
                 <p className="mt-1 font-mono text-[10px] tracking-wider text-[#6B645C] uppercase sm:text-xs">
-                  Saved Every Week
+                  Average Reply Time
                 </p>
               </div>
               <div>
                 <p className="hireai-display text-2xl font-bold text-[#1A1816] sm:text-4xl">
-                  100%
+                  0 Days
                 </p>
                 <p className="mt-1 font-mono text-[10px] tracking-wider text-[#6B645C] uppercase sm:text-xs">
-                  Yours Alone
+                  Sick Leave or Turnover
                 </p>
               </div>
             </div>
