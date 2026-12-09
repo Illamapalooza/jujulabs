@@ -295,6 +295,34 @@ export function DexAIDemoWindow() {
   );
 }
 
+const HERO_NOUNS = [
+  "Employee",
+  "Assistant",
+  "Partner",
+  "Digital Twin",
+  "Teammate",
+];
+
+export function RotatingHeroNoun() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % HERO_NOUNS.length);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span
+      key={HERO_NOUNS[index]}
+      className="inline-block animate-[rise_0.4s_cubic-bezier(0.16,1,0.3,1)_both] text-[#1B6B4A]"
+    >
+      {HERO_NOUNS[index]}
+    </span>
+  );
+}
+
 const ROTATING_ROLES = [
   "Executive Assistant",
   "Sales Representative",

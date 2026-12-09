@@ -4,6 +4,7 @@ import { socials } from "@/lib/data";
 import {
   DexAIDemoWindow,
   DexAIInquiryForm,
+  RotatingHeroNoun,
   RotatingRoleHeadline,
 } from "@/components/dexai-interactive";
 
@@ -242,7 +243,7 @@ export default function DexAIPage() {
                 <span className="dexai-serif font-normal italic text-[#1B6B4A]">
                   first
                 </span>{" "}
-                AI Employee.
+                AI <RotatingHeroNoun />.
                 <span className="mt-1 block text-[#7A7167]">
                   Built around how you actually work.
                 </span>
