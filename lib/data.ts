@@ -160,8 +160,8 @@ export const activeProducts: ActiveProduct[] = [
     tech: ["Next.js", "Hono", "Tablet POS", "Supabase"],
     sprite: "pikachu",
     accent: "#38a89d",
-    href: "#contact",
-    ctaLabel: "Inquire →",
+    href: "/pocketshop",
+    ctaLabel: "Explore PocketShop →",
   },
   {
     name: "Personal OS",
