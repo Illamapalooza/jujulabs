@@ -26,31 +26,35 @@ type DemoOrder = {
 
 const THEME_META: Record<
   ThemeKey,
-  { label: string; subtitle: string; primary: string; accent: string }
+  { label: string; subtitle: string; primary: string; glow: string; accent: string }
 > = {
   pixellab: {
     label: "PixelLab Studio",
-    subtitle: "AI PixelLab Pack · 4 Free Credits",
-    primary: "#0055ff",
-    accent: "#f59e0b",
+    subtitle: "AI PixelLab Pack · 288×152",
+    primary: "#3B82F6",
+    glow: "rgba(245, 158, 11, 0.22)",
+    accent: "#F59E0B",
   },
   kennko: {
     label: "Kennko Cat Café",
-    subtitle: "Pilot #0 · Live Cat Café Environment",
-    primary: "#0055ff",
-    accent: "#ffb830",
+    subtitle: "Pilot #0 · Live Production",
+    primary: "#0055FF",
+    glow: "rgba(0, 85, 255, 0.28)",
+    accent: "#FFB830",
   },
   zoo: {
     label: "Safari / Zoo",
-    subtitle: "Theme Pack · Animal Mascot Bar",
-    primary: "#0f766e",
-    accent: "#f59e0b",
+    subtitle: "Theme Pack · Animal Bar",
+    primary: "#10B981",
+    glow: "rgba(16, 185, 129, 0.24)",
+    accent: "#F59E0B",
   },
   humans: {
     label: "Tokyo Bistro",
-    subtitle: "Theme Pack · Human Barista & Guests",
-    primary: "#b45309",
-    accent: "#f59e0b",
+    subtitle: "Theme Pack · Human Staff",
+    primary: "#EA580C",
+    glow: "rgba(234, 88, 12, 0.24)",
+    accent: "#F59E0B",
   },
 };
 
@@ -168,7 +172,7 @@ function drawCup(ctx: CanvasRenderingContext2D, x: number, y: number, bandColor:
 
 function paintEnvironment(
   ctx: CanvasRenderingContext2D,
-  theme: ThemeKey,
+  theme: Exclude<ThemeKey, "pixellab">,
   W: number,
   H: number,
 ) {
@@ -268,7 +272,7 @@ function paintEnvironment(
   }
 }
 
-function paintCounter(ctx: CanvasRenderingContext2D, theme: ThemeKey) {
+function paintCounter(ctx: CanvasRenderingContext2D, theme: Exclude<ThemeKey, "pixellab">) {
   const R = (c: string, x: number, y: number, w: number, h: number) => {
     ctx.fillStyle = c;
     ctx.fillRect(x, y, w, h);
@@ -355,7 +359,6 @@ export function PocketShopDualDeviceDemo() {
         const { bg, barista, cat, panda } = pixelLabImgs.current;
         ctx.drawImage(bg, 0, 0, 288, 152);
 
-        // Barista standing naturally behind the oak counter (clipped at counter top y=64)
         if (barista) {
           const bob = Math.floor(t * 4) % 2;
           ctx.save();
@@ -363,11 +366,10 @@ export function PocketShopDualDeviceDemo() {
           ctx.rect(0, 0, 288, 64);
           ctx.clip();
           ctx.drawImage(barista, 136, 43 - bob, 28, 28);
-          ctx.drawImage(barista, 200, 44 - ((Math.floor(t * 4 + 1) % 2)), 26, 26);
+          ctx.drawImage(barista, 200, 44 - (Math.floor(t * 4 + 1) % 2), 26, 26);
           ctx.restore();
         }
 
-        // Floor guests (alternating PixelLab cat, panda, and human sprites)
         const floorSpots = [
           { x: 112, y: 104 },
           { x: 158, y: 110 },
@@ -386,18 +388,11 @@ export function PocketShopDualDeviceDemo() {
           const cx = spot.x;
           const cy = spot.y - bob;
 
-          // Subtle oval ground shadow
-          ctx.fillStyle = "rgba(15,23,42,0.22)";
+          ctx.fillStyle = "rgba(15,23,42,0.25)";
           ctx.fillRect(cx + 6, spot.y + 25, 16, 3);
+          if (spr) ctx.drawImage(spr, cx, cy, 28, 28);
+          if (o.status === "serving") drawCup(ctx, cx + 24, cy + 14, meta.primary);
 
-          if (spr) {
-            ctx.drawImage(spr, cx, cy, 28, 28);
-          }
-          if (o.status === "serving") {
-            drawCup(ctx, cx + 24, cy + 14, meta.primary);
-          }
-
-          // Crisp status pill above guest
           const badgeColor = o.status === "serving" ? "#fde68a" : "#ffffff";
           ctx.fillStyle = INK;
           ctx.fillRect(cx + 4, cy - 7, 20, 7);
@@ -416,7 +411,9 @@ export function PocketShopDualDeviceDemo() {
         return;
       }
 
-      paintEnvironment(ctx, themeKey === "pixellab" ? "kennko" : themeKey, 288, 152);
+      const fallbackTheme: Exclude<ThemeKey, "pixellab"> =
+        themeKey === "pixellab" ? "kennko" : themeKey;
+      paintEnvironment(ctx, fallbackTheme, 288, 152);
 
       orders.slice(0, 5).forEach((o, i) => {
         const tx = 58 + i * 18;
@@ -433,15 +430,15 @@ export function PocketShopDualDeviceDemo() {
       });
 
       const spriteMap =
-        themeKey === "kennko"
+        fallbackTheme === "kennko"
           ? CAT_MAP
-          : themeKey === "zoo"
+          : fallbackTheme === "zoo"
             ? ZOO_MAP
             : HUMAN_MAP;
       const palettes =
-        themeKey === "kennko"
+        fallbackTheme === "kennko"
           ? CAT_PALETTES
-          : themeKey === "zoo"
+          : fallbackTheme === "zoo"
             ? ZOO_PALETTES
             : HUMAN_PALETTES;
 
@@ -451,7 +448,7 @@ export function PocketShopDualDeviceDemo() {
         drawCup(ctx, bx + 11, 66 + (Math.floor(t * 3 + i) % 2), meta.primary);
       });
 
-      paintCounter(ctx, themeKey === "pixellab" ? "kennko" : themeKey);
+      paintCounter(ctx, fallbackTheme);
 
       const seats = [
         { x: 42, y: 120 },
@@ -467,15 +464,12 @@ export function PocketShopDualDeviceDemo() {
         const cx = seat.x;
         const cy = seat.y - bob;
 
-        ctx.fillStyle = "rgba(15,23,42,0.16)";
+        ctx.fillStyle = "rgba(15,23,42,0.18)";
         ctx.fillRect(cx + 1, seat.y + 15, 12, 2);
         drawMap(ctx, spriteMap, palettes[o.variant % palettes.length], cx, cy);
-        if (o.status === "serving") {
-          drawCup(ctx, cx + 13, cy + 8, meta.primary);
-        }
+        if (o.status === "serving") drawCup(ctx, cx + 13, cy + 8, meta.primary);
 
-        const badgeColor =
-          o.status === "serving" ? "#fde68a" : "#ffffff";
+        const badgeColor = o.status === "serving" ? "#fde68a" : "#ffffff";
         ctx.fillStyle = INK;
         ctx.fillRect(cx - 2, cy - 8, 18, 7);
         ctx.fillStyle = badgeColor;
@@ -514,32 +508,36 @@ export function PocketShopDualDeviceDemo() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.18)] sm:p-6">
-      {/* Top Toolbar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="text-xs font-semibold text-slate-900">
-              Interactive System Preview
-            </span>
-          </div>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Ring up an item on the counter till to see the live customer display respond over local Wi-Fi.
-          </p>
+    <div
+      className="relative overflow-hidden rounded-2xl border border-white/12 bg-[#11131A]/90 p-4 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-5"
+      style={{
+        backgroundImage: `radial-gradient(600px circle at 72% 20%, ${meta.glow}, transparent 60%)`,
+      }}
+    >
+      {/* Top Bar: Theme Selector + Live Status */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+          <span className="font-mono text-[11px] font-medium tracking-wide text-zinc-200">
+            LIVE HARDWARE SIMULATION
+          </span>
+          <span className="hidden text-zinc-600 sm:inline">·</span>
+          <span className="hidden text-xs text-zinc-400 sm:inline">
+            Tap an item to watch the storefront display react
+          </span>
         </div>
 
-        {/* Segmented Environment Theme Switcher */}
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+        {/* Sleek Dark Segmented Environment Switcher */}
+        <div className="inline-flex flex-wrap rounded-lg border border-white/10 bg-black/50 p-0.5">
           {(Object.keys(THEME_META) as ThemeKey[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setThemeKey(key)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                 themeKey === key
-                  ? "bg-white text-slate-900 shadow-xs ring-1 ring-slate-200"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-zinc-950 shadow-xs"
+                  : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               {THEME_META[key].label}
@@ -548,16 +546,16 @@ export function PocketShopDualDeviceDemo() {
         </div>
       </div>
 
-      {/* Dual-Panel Workspace: POS Till + Live Wall Display */}
-      <div className="grid items-stretch gap-5 lg:grid-cols-12">
-        {/* Left: Sleek Tablet POS Panel */}
-        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
+      {/* Dual Hardware Grid: Display FIRST on narrow screens, side-by-side on lg+ */}
+      <div className="grid items-stretch gap-4 lg:grid-cols-12">
+        {/* Counter Tablet (POS) */}
+        <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-black/45 p-4 lg:col-span-5">
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-900">
+              <span className="text-xs font-semibold text-zinc-100">
                 Counter Tablet (POS)
               </span>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 ring-1 ring-emerald-200">
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
                 Private Local Storage
               </span>
             </div>
@@ -570,16 +568,14 @@ export function PocketShopDualDeviceDemo() {
                     key={drink.code}
                     type="button"
                     onClick={() => setSelectedDrink(drink)}
-                    className={`flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                    className={`flex flex-col items-start rounded-lg border p-2.5 text-left transition ${
                       active
-                        ? "border-[#0055FF] bg-[#0055FF]/5 ring-1 ring-[#0055FF]"
-                        : "border-slate-200 bg-white hover:border-slate-300"
+                        ? "border-white/50 bg-white/12 text-white"
+                        : "border-white/8 bg-white/[0.03] text-zinc-300 hover:border-white/20 hover:bg-white/[0.06]"
                     }`}
                   >
-                    <span className="text-xs font-semibold text-slate-900">
-                      {drink.name}
-                    </span>
-                    <span className="mt-1 font-mono text-xs text-slate-500">
+                    <span className="text-xs font-medium">{drink.name}</span>
+                    <span className="mt-1 font-mono text-[11px] text-zinc-400">
                       ₱{drink.price}
                     </span>
                   </button>
@@ -588,40 +584,43 @@ export function PocketShopDualDeviceDemo() {
             </div>
           </div>
 
-          <div className="mt-4 border-t border-slate-200 pt-3.5">
+          <div className="mt-4 border-t border-white/10 pt-3.5">
             <div className="mb-2.5 flex items-center justify-between text-xs">
-              <span className="text-slate-500">Next Order</span>
-              <span className="font-medium text-slate-900">
+              <span className="text-zinc-400">Next Ticket</span>
+              <span className="font-mono font-medium text-zinc-100">
                 #{nextId} · {selectedDrink.name}
               </span>
             </div>
             <button
               type="button"
               onClick={sendOrderFromTill}
-              className="w-full rounded-xl bg-[#0055FF] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0044CC]"
+              className="w-full rounded-lg px-4 py-2.5 text-xs font-semibold text-white transition hover:brightness-110"
+              style={{ backgroundColor: meta.primary }}
             >
-              Pay ₱{selectedDrink.price} &amp; Send to Display
+              Pay ₱{selectedDrink.price} &amp; Send to Display →
             </button>
           </div>
         </div>
 
-        {/* Right (and First on Stacked/Mobile): Clean Museum-Framed Live Pixel Display */}
-        <div className="order-first flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-950 p-4 text-white lg:order-none lg:col-span-7">
+        {/* Storefront Display (Anodized Keynote Frame) */}
+        <div className="order-first flex flex-col justify-between rounded-xl border border-white/12 bg-[#08090C] p-3.5 lg:order-none lg:col-span-7">
           <div>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-white">
                   Storefront Display
                 </span>
-                <span className="text-xs text-slate-400">·</span>
-                <span className="text-xs text-slate-300">{meta.subtitle}</span>
+                <span className="text-zinc-600">·</span>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  {meta.subtitle}
+                </span>
               </div>
-              <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] text-slate-200">
-                {orders.length} active orders
+              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                {orders.length} active
               </span>
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-white/10 bg-black">
+            <div className="overflow-hidden rounded-lg border border-white/10 bg-black shadow-[0_0_40px_-12px_rgba(255,255,255,0.12)]">
               <canvas
                 ref={canvasRef}
                 width={288}
@@ -630,15 +629,14 @@ export function PocketShopDualDeviceDemo() {
               />
             </div>
 
-            {/* Clean Live Queue Pills */}
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               {orders.map((o) => (
                 <span
                   key={o.id}
-                  className={`rounded-md px-2 py-1 font-mono text-[10px] font-medium ${
+                  className={`rounded px-2 py-0.5 font-mono text-[10px] font-medium ${
                     o.status === "serving"
                       ? "bg-amber-400/20 text-amber-200 ring-1 ring-amber-400/30"
-                      : "bg-white/10 text-slate-200"
+                      : "bg-white/8 text-zinc-300"
                   }`}
                 >
                   #{o.id} {o.drink.split(" ")[0]} ·{" "}
@@ -652,16 +650,16 @@ export function PocketShopDualDeviceDemo() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
-            <span className="text-[11px] text-slate-400">
-              Supports custom interiors &amp; characters via PixelLab PNG packs
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+            <span className="text-[11px] text-zinc-500">
+              Custom shop interiors &amp; characters supported via PNG packs
             </span>
             <button
               type="button"
               onClick={advanceQueue}
-              className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-slate-100"
+              className="rounded-md border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white transition hover:bg-white/20"
             >
-              Advance Order Status →
+              Advance Status →
             </button>
           </div>
         </div>
@@ -712,21 +710,21 @@ export function PocketShopSpecInquiryForm({ email }: { email: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="space-y-4 rounded-2xl border border-white/12 bg-[#11131A] p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-xs font-semibold text-slate-700">
-          Business / Café Name
+        <label className="block text-xs font-medium text-zinc-300">
+          Business Name
           <input
             type="text"
             required
             value={shopName}
             onChange={(e) => setShopName(e.target.value)}
-            placeholder="e.g. Kanto Coffee Co."
-            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-normal text-slate-900 focus:border-[#0055FF] focus:bg-white focus:outline-none"
+            placeholder="e.g. Kanto Coffee / Studio Bakery"
+            className="mt-1.5 w-full rounded-lg border border-white/12 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-white/40 focus:outline-none"
           />
         </label>
-        <label className="block text-xs font-semibold text-slate-700">
+        <label className="block text-xs font-medium text-zinc-300">
           City / Location
           <input
             type="text"
@@ -734,61 +732,61 @@ export function PocketShopSpecInquiryForm({ email }: { email: string }) {
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="e.g. Cagayan de Oro / Butuan"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-normal text-slate-900 focus:border-[#0055FF] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-white/12 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-white/40 focus:outline-none"
           />
         </label>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-xs font-semibold text-slate-700">
-          Deployment Preference
+        <label className="block text-xs font-medium text-zinc-300">
+          Data Architecture
           <select
             value={mode}
             onChange={(e) => setMode(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-normal text-slate-900 focus:border-[#0055FF] focus:bg-white focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-white/12 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-white/40 focus:outline-none"
           >
             <option>Mode A — On-Premise LAN (100% Local)</option>
             <option>Mode B — Dedicated Private Cloud (+ Online Ordering)</option>
-            <option>Not sure yet — advise me on the call</option>
+            <option>Advise me on the walkthrough</option>
           </select>
         </label>
-        <label className="block text-xs font-semibold text-slate-700">
+        <label className="block text-xs font-medium text-zinc-300">
           WhatsApp, Messenger, or Email
           <input
             type="text"
             required
             value={contact}
             onChange={(e) => setContact(e.target.value)}
-            placeholder="e.g. 0917 123 4567 / owner@cafe.ph"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-normal text-slate-900 focus:border-[#0055FF] focus:bg-white focus:outline-none"
+            placeholder="e.g. 0917 123 4567 / owner@shop.ph"
+            className="mt-1.5 w-full rounded-lg border border-white/12 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-white/40 focus:outline-none"
           />
         </label>
       </div>
 
-      <label className="block text-xs font-semibold text-slate-700">
-        Project Notes (Optional)
+      <label className="block text-xs font-medium text-zinc-300">
+        Notes (Optional)
         <textarea
           rows={3}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Tell us about your counter setup, number of branches, or preferred visual theme..."
-          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-normal text-slate-900 focus:border-[#0055FF] focus:bg-white focus:outline-none"
+          placeholder="Tell us about your counter setup, business type, or custom storefront display ideas..."
+          className="mt-1.5 w-full rounded-lg border border-white/12 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-white/40 focus:outline-none"
         />
       </label>
 
-      <div className="flex flex-wrap items-center gap-3 pt-1">
+      <div className="flex flex-wrap items-center gap-3 pt-2">
         <button
           type="submit"
-          className="rounded-xl bg-[#0055FF] px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044CC]"
+          className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
         >
-          Schedule a Live Walkthrough →
+          Schedule Walkthrough →
         </button>
         <button
           type="button"
           onClick={handleCopy}
-          className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+          className="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-xs font-medium text-zinc-200 transition hover:bg-white/10"
         >
-          {copied ? "Copied Inquiry ✓" : "Copy Brief for Messenger"}
+          {copied ? "Copied Brief ✓" : "Copy Brief for Messenger"}
         </button>
       </div>
     </form>
