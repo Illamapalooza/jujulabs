@@ -119,6 +119,28 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 footer a{color:#fff}
 @media (max-width:980px){.desk,.phone{display:none}.work,.stance .wrap,.inc{grid-template-columns:1fr}.duties,.path{grid-template-columns:1fr}.path::before{display:none}.step .n{margin-top:0}nav.top .links{display:none}.jd{padding:32px 24px}.inc ul,.form .g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.sun{animation:none;transform:none}.bub{opacity:1;transform:none}.msg{animation:none}.typing span{animation:none}}
+.step .ill{display:block;width:100%;height:auto;margin:6px 0 14px;border-radius:14px;background:#F6F8F3}
+
+/* ===== big pop-out characters ===== */
+body{overflow-x:hidden}
+#work,#job,#book{position:relative}
+.pop{position:absolute;z-index:3;pointer-events:none;width:300px}
+.pop-fig{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 30px rgba(31,42,36,.15))}
+.pop.r{right:max(-120px,calc((100vw - 1200px)/2 - 230px))}
+.pop.l{left:max(-120px,calc((100vw - 1200px)/2 - 230px))}
+.pop.l .pop-fig{transform:scaleX(-1)}
+.pop{animation:popIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popIn{from{opacity:0;transform:translateY(40px)}}
+.close .pop-fig{height:auto;margin:0;width:100%}
+#book .pop{bottom:60px !important;right:max(0px,calc((100vw - 1200px)/2 - 60px)) !important}
+@media (max-width:1300px){.pop{display:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+
+.rot{display:inline-block}
+#rotWord{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+#rotWord.out{opacity:0;transform:translateY(.35em)}
+#rotWord.in{opacity:0;transform:translateY(-.35em)}
+@media (prefers-reduced-motion:reduce){#rotWord{transition:none}}
 </style></head><body>
 
 <header class="scene">
@@ -169,7 +191,7 @@ footer a{color:#fff}
  </div>
 </header>
 
-<section id="work"><div class="wrap">
+<section id="work"><div class="pop r" style="top:150px"><svg viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg" class="pop-fig" aria-hidden="true"><ellipse cx="130" cy="470" rx="78" ry="10" fill="rgba(31,42,36,.12)"/><path d="M106 270L100 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><path d="M154 270L160 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><ellipse cx="94" cy="458" rx="28" ry="13" fill="#F1C27B"/><ellipse cx="166" cy="458" rx="28" ry="13" fill="#F1C27B"/><path d="M90 124Q130 108 170 124L182 276Q130 290 78 276Z" fill="#2F4A34"/><path d="M122 102v26" stroke="#C98B5E" stroke-width="18" stroke-linecap="round"/><circle cx="130" cy="74" r="34" fill="#C98B5E"/><path d="M95 72a35 35 0 0 1 70-6c-12-12-30-14-42-7-10 6-19 8-28 13z" fill="#2A1E12"/><path d="M160 64c8 12 8 30 0 44" stroke="#2A1E12" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="142" cy="76" r="3.4" fill="#1E1610"/><path d="M134 92q8 6 16 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-8 140 210)"><rect x="104" y="160" width="78" height="100" rx="10" fill="#2A332C"/><rect x="111" y="168" width="64" height="84" rx="5" fill="#FBE7CF"/><rect x="118" y="178" width="36" height="6" rx="3" fill="#6F8B66"/><rect x="118" y="192" width="48" height="5" rx="2.5" fill="#C9D6BE"/><rect x="118" y="203" width="42" height="5" rx="2.5" fill="#C9D6BE"/><rect x="118" y="220" width="26" height="12" rx="6" fill="#2F4A34"/></g><path d="M94 138C80 170 92 200 112 214" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="114" cy="216" r="12" fill="#C98B5E"/><path d="M168 138C182 172 176 206 160 222" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="158" cy="224" r="12" fill="#C98B5E"/><g fill="#F1C27B"><path d="M196 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="222" cy="134" r="5"/></g></svg></div><div class="wrap">
  <h2>Message it like a teammate.</h2>
  <p class="sub">Six everyday jobs, played out the way they happen in your chat. In this demo the AI employee is called Mira; yours gets whatever name you give it.</p>
  <div class="work">
@@ -178,7 +200,7 @@ footer a{color:#fff}
  </div>
 </div></section>
 
-<section id="job" style="padding-top:20px"><div class="wrap">
+<section id="job" style="padding-top:20px"><div class="pop l" style="top:60px"><svg viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg" class="pop-fig" aria-hidden="true"><ellipse cx="130" cy="470" rx="78" ry="10" fill="rgba(31,42,36,.12)"/><path d="M106 270L100 448" stroke="#2F4A34" stroke-width="36" stroke-linecap="round"/><path d="M154 270L160 448" stroke="#2F4A34" stroke-width="36" stroke-linecap="round"/><ellipse cx="94" cy="458" rx="28" ry="13" fill="#6F8B66"/><ellipse cx="166" cy="458" rx="28" ry="13" fill="#6F8B66"/><path d="M96 138C86 180 84 220 86 250" stroke="#F1C27B" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="86" cy="256" r="12" fill="#8D5A3B"/><path d="M90 124Q130 108 170 124L182 276Q130 290 78 276Z" fill="#F1C27B"/><path d="M122 102v26" stroke="#8D5A3B" stroke-width="18" stroke-linecap="round"/><circle cx="130" cy="74" r="34" fill="#8D5A3B"/><path d="M96 70c0-22 16-34 34-34s34 12 34 30c-14-9-32-11-48-6-9 3-15 6-20 10z" fill="#1E1610"/><path d="M136 76q6-5 12 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M132 92q9 7 18 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 138C186 170 184 196 160 200" stroke="#F1C27B" stroke-width="26" stroke-linecap="round" fill="none"/><rect x="138" y="178" width="30" height="34" rx="6" fill="#FCFCF8"/><path d="M168 186q14 0 14 10t-14 10" stroke="#FCFCF8" stroke-width="6" fill="none"/><path d="M146 168q4-10 0-18M158 168q4-10 0-18" stroke="#9FB494" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="152" cy="200" r="12" fill="#8D5A3B"/></svg></div><div class="wrap">
  <h2>What your AI employee can do.</h2>
  <p class="sub">Comes ready for everyday work on day one, with an optional focus on executive admin or sales.</p>
  <div class="jd">
@@ -207,9 +229,9 @@ footer a{color:#fff}
  <h2>Set up in three steps.</h2>
  <p class="sub">Hands-on with Julius from the kickoff call to the handover.</p>
  <div class="path" style="margin-top:70px">
-  <div class="step"><div class="n">1</div><h3>Tell us how you work</h3><p>A short kickoff call captures your business, offers, tone, languages, brand look, and clear rules on what it can and cannot do.</p></div>
-  <div class="step"><div class="n">2</div><h3>We set up your private teammate</h3><p>Its own private space, separate from every other client, connected only to the folders, apps and chat channels you choose. Tested live with you on real tasks.</p></div>
-  <div class="step"><div class="n">3</div><h3>Just message it</h3><p>Talk in plain English, Taglish or Cebuano inside WhatsApp, Telegram, Slack or Discord. No complicated prompts or tech jargon.</p></div>
+  <div class="step"><div class="n">1</div><svg viewBox="0 0 240 120" class="ill" aria-hidden="true"><rect x="34" y="8" width="172" height="100" rx="10" fill="#2A332C"/><rect x="42" y="16" width="156" height="78" rx="5" fill="#E4EDEF"/><rect x="48" y="22" width="70" height="66" rx="6" fill="#FBE7CF"/><rect x="122" y="22" width="70" height="66" rx="6" fill="#E3EBDA"/><clipPath id="t1"><rect x="48" y="22" width="70" height="66" rx="6"/></clipPath><clipPath id="t2"><rect x="122" y="22" width="70" height="66" rx="6"/></clipPath><g clip-path="url(#t1)"><g transform="translate(83 50) scale(0.9)"><path d="M-24 46c2-16 12-22 24-22s22 6 24 22z" fill="#9FB494"/><path d="M0 14v12" stroke="#E8B48A" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="15" fill="#E8B48A"/><circle cx="0" cy="-17" r="7" fill="#5A3A22"/><path d="M-15-2a15 15 0 0 1 30 0c-8-5-22-5-30 0z" fill="#5A3A22"/><circle cx="6" cy="2" r="1.6" fill="#2A1E12"/></g></g><g clip-path="url(#t2)"><g transform="translate(157 50) scale(0.9)"><path d="M-24 46c2-16 12-22 24-22s22 6 24 22z" fill="#3A2A12"/><path d="M0 14v12" stroke="#C98B5E" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="15" fill="#C98B5E"/><path d="M-15-3c0-10 8-15 15-15s15 5 15 13c-6-4-14-5-21-3-4 1-7 3-9 5z" fill="#1E1610"/><circle cx="6" cy="2" r="1.6" fill="#2A1E12"/></g></g><rect x="20" y="106" width="200" height="8" rx="4" fill="#1E2520"/></svg><h3>Tell us how you work</h3><p>A short kickoff call captures your business, offers, tone, languages, brand look, and clear rules on what it can and cannot do.</p></div>
+  <div class="step"><div class="n">2</div><svg viewBox="0 0 240 120" class="ill" aria-hidden="true"><path d="M62 112V46a38 38 0 0 1 76 0v66z" fill="#E3EBDA"/><path d="M62 112V46a38 38 0 0 1 76 0v66" fill="none" stroke="#2F4A34" stroke-width="3"/><g transform="translate(100 62) scale(1)"><path d="M-24 46c2-16 12-22 24-22s22 6 24 22z" fill="#2F4A34"/><path d="M0 14v12" stroke="#C98B5E" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="15" fill="#C98B5E"/><path d="M-15-2a15 15 0 0 1 30-2c-5-5-13-6-18-3-4 2-8 3-12 5z" fill="#2A1E12"/><path d="M13-5c3.5 5 3.5 14 0 19" stroke="#2A1E12" stroke-width="5" stroke-linecap="round"/><circle cx="6" cy="2" r="1.6" fill="#2A1E12"/><path d="M20-22l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#F1C27B"/></g><path d="M138 70h26M150 48h30M138 92h26" stroke="#9FB494" stroke-width="2.5" stroke-dasharray="4 4"/><rect x="166" y="20" width="26" height="20" rx="5" fill="#F1C27B"/><rect x="184" y="48" width="26" height="20" rx="5" fill="#9FB494"/><rect x="166" y="76" width="26" height="20" rx="5" fill="#FBE7CF"/><path d="M30 112h180" stroke="#6F8B66" stroke-width="3" stroke-linecap="round"/></svg><h3>We set up your private teammate</h3><p>Its own private space, separate from every other client, connected only to the folders, apps and chat channels you choose. Tested live with you on real tasks.</p></div>
+  <div class="step"><div class="n">3</div><svg viewBox="0 0 240 120" class="ill" aria-hidden="true"><g transform="translate(62 52) scale(1)"><path d="M-24 46c2-16 12-22 24-22s22 6 24 22z" fill="#F1C27B"/><path d="M0 14v12" stroke="#8D5A3B" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="15" fill="#8D5A3B"/><path d="M-15-3c0-10 8-15 15-15s15 5 15 13c-6-4-14-5-21-3-4 1-7 3-9 5z" fill="#1E1610"/><circle cx="6" cy="2" r="1.6" fill="#2A1E12"/></g><rect x="74" y="78" width="18" height="30" rx="4" fill="#2A332C" transform="rotate(-12 83 93)"/><rect x="104" y="14" width="64" height="22" rx="11" fill="#2F4A34"/><rect x="112" y="23" width="40" height="4" rx="2" fill="#E3EBDA"/><rect x="112" y="44" width="72" height="22" rx="11" fill="#E3EBDA"/><rect x="120" y="53" width="48" height="4" rx="2" fill="#6F8B66"/><g transform="translate(196 62) scale(0.85)"><path d="M-24 46c2-16 12-22 24-22s22 6 24 22z" fill="#2F4A34"/><path d="M0 14v12" stroke="#C98B5E" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="0" r="15" fill="#C98B5E"/><path d="M-15-2a15 15 0 0 1 30-2c-5-5-13-6-18-3-4 2-8 3-12 5z" fill="#2A1E12"/><path d="M13-5c3.5 5 3.5 14 0 19" stroke="#2A1E12" stroke-width="5" stroke-linecap="round"/><circle cx="6" cy="2" r="1.6" fill="#2A1E12"/><path d="M20-22l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#F1C27B"/></g></svg><h3>Just message it</h3><p>Talk in plain English, Taglish or Cebuano inside WhatsApp, Telegram, Slack or Discord. No complicated prompts or tech jargon.</p></div>
  </div>
 </div></section>
 
@@ -233,9 +255,9 @@ footer a{color:#fff}
  </div>
 </div></section>
 
-<div class="close" id="book">
+<div class="close" id="book"><div class="pop r" style="bottom:120px;width:320px"><svg viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg" class="pop-fig" aria-hidden="true"><ellipse cx="130" cy="470" rx="78" ry="10" fill="rgba(31,42,36,.12)"/><path d="M106 270L100 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><path d="M154 270L160 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><ellipse cx="94" cy="458" rx="28" ry="13" fill="#F1C27B"/><ellipse cx="166" cy="458" rx="28" ry="13" fill="#F1C27B"/><path d="M96 138C86 180 84 220 88 252" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="88" cy="258" r="12" fill="#C98B5E"/><path d="M90 124Q130 108 170 124L182 276Q130 290 78 276Z" fill="#2F4A34"/><path d="M122 102v26" stroke="#C98B5E" stroke-width="18" stroke-linecap="round"/><circle cx="130" cy="74" r="34" fill="#C98B5E"/><path d="M95 72a35 35 0 0 1 70-6c-12-12-30-14-42-7-10 6-19 8-28 13z" fill="#2A1E12"/><path d="M160 64c8 12 8 30 0 44" stroke="#2A1E12" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="142" cy="76" r="3.4" fill="#1E1610"/><path d="M134 92q8 6 16 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 136C190 110 200 80 196 50" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="196" cy="40" r="13" fill="#C98B5E"/><path d="M214 26q8 6 6 16M222 18q12 10 8 26" stroke="#F1C27B" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#F1C27B"><path d="M196 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="222" cy="134" r="5"/></g></svg></div>
  <form class="form" id="bookForm">
-  <h2>Create your own AI employee.</h2>
+  <h2 aria-label="Create your own AI employee, teammate, partner or assistant.">Create your own AI <span class="rot" aria-hidden="true"><span id="rotWord">employee.</span></span></h2>
   <p>Tell us what you want off your plate and where your team chats. We'll map out your setup together.</p>
   <div class="g">
    <label>Your name<input name="name" required autocomplete="name"></label>
@@ -278,5 +300,11 @@ document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const f=new 
  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nBusiness: ${f.get('business')}\nChat app: ${f.get('app')}\nFirst tasks: ${f.get('tasks')}`;
  location.href=`mailto:juliusbaliling25@gmail.com?subject=${encodeURIComponent('DexAI setup call: '+(f.get('business')||f.get('name')))}&body=${encodeURIComponent(body)}`};
 })();
+</script>
+
+<script>
+(()=>{const w=document.getElementById('rotWord');if(!w)return;const words=['employee.','teammate.','partner.','assistant.','digital twin.'];let i=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+setInterval(()=>{w.classList.add('out');setTimeout(()=>{i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('out');w.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove('in')))},350)},2200);})();
 </script>
 </body></html>

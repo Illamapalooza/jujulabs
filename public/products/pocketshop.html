@@ -5,7 +5,7 @@
 <meta property="og:image" content="https://jujulabs.co/og-image.png"><meta property="og:site_name" content="jujulabs"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jujulabs.co/pocketshop">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght,SOFT@9..144,300..800,100&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Pacifico&family=Nunito:wght@600&family=Shippori+Mincho:wght@500&family=Fraunces:opsz,wght,SOFT@9..144,300..800,100&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--field:#F4E2A1;--deep:#3A2A12;--ink:#251B0C;--cream:#FFFDF6;--mute:#6E5D3F;--paper:#FFFEFA;--wall:#FBF3E1;--wallD:#EADBB9;--awn:#5E7F57;--wood:#6E5338;--woodD:#4E3A26}
 *{box-sizing:border-box}html,body{margin:0}
@@ -273,6 +273,60 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
 @media (max-width:640px){.vgrid{grid-template-columns:1fr}}
 @media (max-width:1000px){.wrap,section{grid-template-columns:1fr}.receipt{position:relative;right:auto;bottom:auto;margin:30px auto 0;transform:none}.bay{grid-template-columns:1fr}.door{display:none}}
 @media (prefers-reduced-motion:reduce){.ln,.ticket,.close .walker{animation:none}}
+
+/* ===== pixel characters (Pixel Studio sprites, 4-frame bob strips) ===== */
+.sprite{position:absolute;width:96px;height:96px;background-size:384px 96px;background-repeat:no-repeat;image-rendering:pixelated;animation:sbob .66s steps(4) infinite;z-index:6;filter:drop-shadow(0 3px 0 rgba(58,42,18,.18))}
+@keyframes sbob{to{background-position:-384px 0}}
+.sp-owner{background-image:url(/products/assets/sprites/owner-hd.png)}
+.sp-cashier{background-image:url(/products/assets/sprites/cashier-hd.png)}
+.sp-rider{background-image:url(/products/assets/sprites/rider-hd.png)}
+.sp-regular{background-image:url(/products/assets/sprites/regular-hd.png)}
+.sp-tag{position:absolute;z-index:7;background:#fff;color:#3A2A12;font:600 12px/1.3 "Schibsted Grotesk",sans-serif;padding:6px 9px;border-radius:9px;box-shadow:0 2px 0 rgba(58,42,18,.2);white-space:nowrap}
+.sp-tag::after{content:"";position:absolute;left:14px;bottom:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+@media (prefers-reduced-motion:reduce){.sprite{animation:none}}
+@media (max-width:1000px){.sprite,.sp-tag{display:none}}
+
+/* ===== made in your brand: three different shops ===== */
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end}
+.shopx{border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.shopx .keys3{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shopx .cap{font-size:14px;margin:2px 0 0}
+.shopx .scr{background-size:cover;background-position:center;image-rendering:pixelated;position:relative;overflow:hidden}
+.shopx .scr img{position:absolute;width:17%;image-rendering:pixelated;bottom:6%}
+/* Corner Café: boxy shopfront, striped awning, serif sign */
+.cafe{background:#FBF0C9}
+.cafe .front{background:#FFFDF6;border-radius:6px 6px 0 0;box-shadow:inset 0 -8px 0 #EADBB9;padding:0 14px 14px}
+.cafe .sg{display:block;width:max-content;margin:0 auto;transform:translateY(-40%);background:#3A2A12;color:#F7EBCF;font:700 20px Fraunces,serif;font-variation-settings:"SOFT" 100;padding:6px 18px;border-radius:8px}
+.cafe .awn{height:22px;margin:-6px -20px 10px;background:repeating-linear-gradient(90deg,#5E7F57 0 22px,#FFF8EA 22px 44px);border-radius:4px 4px 0 0;-webkit-mask:radial-gradient(11px at 11px 100%,#0000 98%,#000) 0 0/22px 100%;mask:radial-gradient(11px at 11px 100%,#0000 98%,#000) 0 0/22px 100%}
+.cafe .awn2{display:block;width:calc(100% + 28px);height:26px;margin:-8px -14px 10px}
+.cafe .scr{aspect-ratio:288/150;background-image:url(/products/assets/room-bg.png);border:6px solid #4E3A26;border-radius:4px}
+.cafe .keys3 span{background:#fff;border-radius:9px;padding:8px 10px;font:600 13px "Schibsted Grotesk",sans-serif;color:#3A2A12}
+.cafe .keys3 span:first-child{background:#5E7F57;color:#fff}
+.cafe .cap{color:#6E5D3F}
+/* Rosa Bakery: arched window, script sign, round pastry buttons */
+.bakery{background:#FBE3E6}
+.bakery .sg{text-align:center;font:400 34px/1 "Pacifico",cursive;color:#B84B6A;margin:4px 0 2px}
+.bakery .scr{aspect-ratio:1/1.02;background-image:url(/products/assets/shops/bakery.png);background-size:auto 100%;border:8px solid #B84B6A;border-radius:999px 999px 10px 10px;box-shadow:0 0 0 6px #FFF4F6}
+.bakery .keys3 span{background:#fff;border-radius:999px;padding:8px 12px;text-align:center;font:600 13px "Nunito",sans-serif;color:#8A3550;box-shadow:inset 0 0 0 2px #F3C3CF}
+.bakery .keys3 span:first-child{background:#B84B6A;color:#fff;box-shadow:none}
+.bakery .cap{color:#8A4A5C;text-align:center}
+/* Tea Room: noren curtain, spaced capitals, square outlined keys */
+.tea{background:#E3EEEA}
+.tea .sg{display:block;text-align:center;font:500 15px "Shippori Mincho",serif;letter-spacing:.42em;color:#1F4D4A;padding-left:.42em}
+.tea .hang{position:relative;border-top:6px solid #3B2A1E;padding-top:0}
+.tea .noren{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:46px;position:relative;z-index:2;margin-bottom:-30px;padding:0 10px}
+.tea .noren i{background:#1F4D4A;border-radius:0 0 4px 4px;display:grid;place-items:center;color:#E3EEEA;font:500 13px "Shippori Mincho",serif;font-style:normal}
+.tea .scr{aspect-ratio:288/160;background-image:url(/products/assets/shops/tearoom.png);border:1px solid #1F4D4A}
+.tea .keys3 span{background:transparent;border:1.5px solid #1F4D4A;border-radius:0;padding:8px 10px;font:500 12.5px "Shippori Mincho",serif;color:#1F4D4A;letter-spacing:.04em}
+.tea .keys3 span:first-child{background:#1F4D4A;color:#E3EEEA}
+.tea .cap{color:#3F6460;text-align:center}
+@media (max-width:1000px){.brands{grid-template-columns:1fr}}
+
+/* full-detail sprites */
+.sprite{background-size:contain!important;image-rendering:auto!important;animation:hdbob 1.8s ease-in-out infinite!important;transform-origin:50% 100%;width:104px!important;height:104px!important}
+@keyframes hdbob{50%{scale:1 1.03}}
+img[src*="-hd.png"]{image-rendering:auto!important}
+@media (prefers-reduced-motion:reduce){.sprite{animation:none!important}}
 </style></head><body>
 <header class="field">
  <nav><a class="brand" href="/pocketshop" style="display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="/products/icons/pocketshop-icon.svg" width="34" height="34" alt="" style="image-rendering:pixelated;border-radius:7px">PocketShop</a><a class="btn out" href="#">Book a walkthrough</a></nav>
@@ -315,8 +369,8 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
   </ol>
   <div class="stage2" aria-label="Animated demo of the three steps">
    <div class="room" id="hRoom">
-    <img class="spr" id="hBar" src="/products/assets/barista.png" alt="">
-    <img class="spr" id="hGuest" src="/products/assets/guest-cat.png" alt="">
+    <img class="spr" id="hBar" src="/products/assets/sprites/barista-hd.png" alt="">
+    <img class="spr" id="hGuest" src="/products/assets/sprites/cust2-hd.png" alt="">
     <span class="htag" id="hTag">#14 Spanish Latte</span>
     <span class="cup" id="hCup">☕</span>
     <span class="bubble" id="hBub">#14 is ready!</span>
@@ -330,7 +384,7 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
 <section class="sec bundle" id="bundle" aria-labelledby="bundle-h" style="padding-top:40px">
  <h2 id="bundle-h">Three apps, one counter.</h2>
  <p class="sub">PocketShop is a full shop system: the till your staff use, the admin app you run the shop from, and the display your customers watch.</p>
- <div class="trio">
+ <div class="trio" style="position:relative"><span class="sprite sp-cashier" style="left:-18px;bottom:-6px" role="img" aria-label="Pixel cashier at the counter tablet"></span><span class="sprite sp-owner" style="left:63%;bottom:-6px" role="img" aria-label="Pixel shop owner checking the shop on her phone"></span><span class="sp-tag" style="left:calc(63% + 34px);bottom:96px">Checking today's sales</span>
   <div class="dev"><div class="tab-dev"><div class="pos-ui">
     <div class="menu"><span class="hot">Spanish Latte<small>₱150</small></span><span>Strawberry Matcha<small>₱165</small></span><span>Oat Caramel<small>₱160</small></span><span>Signature Choco<small>₱145</small></span></div>
     <div class="order"><h5>Current order</h5><div class="row"><span>Spanish Latte</span><span>₱150</span></div><div class="row add"><span>+ Oat milk</span><span>₱20</span></div><div class="row"><span>Ube Pandesal</span><span>₱85</span></div><div class="row add"><span>Stamp card: 7 of 10</span><span></span></div>
@@ -343,7 +397,7 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
      <div class="mini"><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:40%"></i></div>
      <div class="look"><b>Needs a look</b><span>1 flagged order · 2 stamps to check · Till 2 shift still open</span></div></main>
    </div></div><div class="base"></div></div></div>
-  <div class="dev"><div class="tv"><div class="room"><img src="/products/assets/barista.png" alt="" style="left:52%;top:38%"><img src="/products/assets/guest-cat.png" alt="" style="left:28%;top:63%"><img src="/products/assets/guest-panda.png" alt="" style="left:40%;top:63%"></div></div><div class="stand"></div></div>
+  <div class="dev"><div class="tv"><div class="room"><img src="/products/assets/sprites/barista-hd.png" alt="" style="left:52%;top:38%"><img src="/products/assets/sprites/cust2-hd.png" alt="" style="left:28%;top:63%"><img src="/products/assets/sprites/cust3-hd.png" alt="" style="left:40%;top:63%"></div></div><div class="stand"></div></div>
  </div>
  <div class="wood" aria-hidden="true"></div>
  <div class="infos">
@@ -355,7 +409,7 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
 <section class="sec" aria-labelledby="feat-h" style="padding-top:40px">
  <h2 id="feat-h">Everything a one-counter shop needs.</h2>
  <p class="sub">Six things every counter gets, each one shown doing its job.</p>
- <div class="board">
+ <div class="board" style="position:relative"><span class="sprite sp-rider" style="right:-34px;bottom:-30px" role="img" aria-label="Pixel delivery rider holding a takeaway order"></span><span class="sp-tag" style="right:64px;bottom:-14px">Order #52 ready for pickup</span>
   <div class="bh"><b>On the menu</b><span>Every counter gets all six</span></div>
   <div class="mgrid"><div class="mi"><div class="top"><span class="nm">Offline counter</span><span class="dots"></span><span class="val">never stops a sale</span></div><p>Orders queue on the tablet and sync when you're back online.</p><div class="demo"><div class="wifi"><s>Wi-Fi</s><span class="pill">3 orders queued</span></div><div class="wifi"><span>Back online</span><span class="pill g">Synced</span></div></div></div><div class="mi"><div class="top"><span class="nm">Your own data</span><span class="dots"></span><span class="val">stays on your tablet</span></div><p>Sales records live on your device, not our servers.</p><div class="demo"><div>Stored on: <b>Counter 1 (this tablet)</b></div><div>Shared with jujulabs: <b>nothing</b></div></div></div><div class="mi"><div class="top"><span class="nm">Your shop, drawn</span><span class="dots"></span><span class="val">as the display scene</span></div><p>We draw your interior and staff as the scene.</p><div class="demo"><div style="aspect-ratio:288/90;background:url(/products/assets/room-bg.png) center/cover;image-rendering:pixelated;border-radius:6px;margin:-4px -6px"></div></div></div><div class="mi"><div class="top"><span class="nm">Online orders</span><span class="dots"></span><span class="val">from your own link</span></div><p>Customers order ahead from your shop's own page.</p><div class="demo"><div class="menu2"><div><span>order.cornercafe.ph</span><em>open</em></div><div><span>Waiting at the counter</span><span class="pill">3 orders</span></div></div></div></div><div class="mi"><div class="top"><span class="nm">Daily reports</span><span class="dots"></span><span class="val">in the admin app</span></div><p>Sales, best sellers and till records.</p><div class="demo"><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:72%"></i></div><div>Best seller: <b>Spanish Latte</b></div></div></div><div class="mi"><div class="top"><span class="nm">Loyalty stamps</span><span class="dots"></span><span class="val">regulars come back</span></div><p>Stamps at the counter, vouchers when they redeem.</p><div class="demo"><div class="menu2"><div><span>Stamp card</span><span>●●●●●●●○○○</span></div><div><span>Reward at 10</span><em>Free drink</em></div></div></div></div></div>
  </div>
@@ -364,9 +418,9 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
  <h2 id="brand-h">Made in your brand, not ours.</h2>
  <p class="sub">Every PocketShop is tailored to the business: your colours, your logo and fonts on the till and receipts, and your actual shop drawn as the display scene.</p>
  <div class="brands">
-  <div class="shop b1"><span class="sg">Corner Café</span><div class="scr" role="img" aria-label="Corner Café display scene"></div><div class="keys3"><span>Spanish Latte</span><span>Matcha</span><span>Oat Caramel</span><span>Choco</span></div><p class="cap">Neighbourhood café: butter and moss green</p></div>
-  <div class="shop b2"><span class="sg">Rosa Bakery</span><div class="scr" role="img" aria-label="Rosa Bakery display scene"></div><div class="keys3"><span>Ube Ensaymada</span><span>Pan de Sal</span><span>Strawberry Roll</span><span>Calamansi Tart</span></div><p class="cap">Bakery: rose pink and an italic serif</p></div>
-  <div class="shop b3"><span class="sg">TEA ROOM</span><div class="scr" role="img" aria-label="Tea Room display scene"></div><div class="keys3"><span>Jasmine Milk Tea</span><span>Hojicha</span><span>Taro Latte</span><span>Brown Sugar</span></div><p class="cap">Tea house: deep teal and spaced capitals</p></div>
+  <div class="shopx cafe"><div class="front"><span class="sg">Corner Café</span><svg class="awn2" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="0" width="96" height="2.2" rx="1" fill="#3A2A12"/><path d="M0 2h10v8a5 5 0 0 1-10 0z" fill="#5E7F57" stroke="#4A6844" stroke-width=".5"/><path d="M10 2h10v8a5 5 0 0 1-10 0z" fill="#FFF8EA" stroke="#D9C9A6" stroke-width=".5"/><path d="M20 2h10v8a5 5 0 0 1-10 0z" fill="#5E7F57" stroke="#4A6844" stroke-width=".5"/><path d="M30 2h10v8a5 5 0 0 1-10 0z" fill="#FFF8EA" stroke="#D9C9A6" stroke-width=".5"/><path d="M40 2h10v8a5 5 0 0 1-10 0z" fill="#5E7F57" stroke="#4A6844" stroke-width=".5"/><path d="M50 2h10v8a5 5 0 0 1-10 0z" fill="#FFF8EA" stroke="#D9C9A6" stroke-width=".5"/><path d="M60 2h10v8a5 5 0 0 1-10 0z" fill="#5E7F57" stroke="#4A6844" stroke-width=".5"/><path d="M70 2h10v8a5 5 0 0 1-10 0z" fill="#FFF8EA" stroke="#D9C9A6" stroke-width=".5"/><path d="M80 2h10v8a5 5 0 0 1-10 0z" fill="#5E7F57" stroke="#4A6844" stroke-width=".5"/><path d="M90 2h10v8a5 5 0 0 1-10 0z" fill="#FFF8EA" stroke="#D9C9A6" stroke-width=".5"/></svg><div class="scr" role="img" aria-label="Corner Café display scene"></div></div><div class="keys3"><span>Spanish Latte</span><span>Matcha</span><span>Oat Caramel</span><span>Choco</span></div><p class="cap">Neighbourhood café: boxy shopfront, butter and moss, a serif sign</p></div>
+  <div class="shopx bakery"><span class="sg">Rosa Bakery</span><div class="scr" role="img" aria-label="Rosa Bakery display scene"></div><div class="keys3"><span>Ube Ensaymada</span><span>Pan de Sal</span><span>Strawberry Roll</span><span>Calamansi Tart</span></div><p class="cap">Bakery: arched window, rose pink, a script sign, round buttons</p></div>
+  <div class="shopx tea"><span class="sg">TEA ROOM</span><div class="hang"><div class="noren" aria-hidden="true"><i>茶</i><i></i><i></i><i>室</i></div><div class="scr" role="img" aria-label="Tea Room display scene"></div></div><div class="keys3"><span>Jasmine Milk Tea</span><span>Hojicha</span><span>Taro Latte</span><span>Brown Sugar</span></div><p class="cap">Tea house: noren curtain, deep teal, spaced capitals, square keys</p></div>
  </div>
  <div class="brandlist"><span>Your colours and logo</span><span>Your fonts on the till and receipts</span><span>Your menu and photos</span><span>Your interior and staff as the scene</span><span>Your own ordering link</span></div>
  <p class="note">Example shops for illustration.</p>
@@ -387,18 +441,16 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
  <p class="note">Pricing depends on your shop and setup. Book a walkthrough for a quote.</p>
 </section>
 
-<div class="close"><div class="tex" aria-hidden="true"></div><img class="walker" src="/products/assets/guest-cat.png" alt="" aria-hidden="true"><img class="walker w2" src="/products/assets/guest-panda.png" alt="" aria-hidden="true">
- <div class="cta"><h2>Let's draw your shop.</h2><p>A 20-minute walkthrough, then we sketch your interior as your first scene.</p><a class="btn" href="#">Book a walkthrough</a></div>
+<div class="close"><div class="tex" aria-hidden="true"></div><img class="walker" src="/products/assets/sprites/cust2-hd.png" alt="" aria-hidden="true"><img class="walker w2" src="/products/assets/sprites/cust4-hd.png" alt="" aria-hidden="true">
+ <div class="cta" style="position:relative"><span class="sprite sp-regular" style="left:50%;top:-88px;margin-left:-48px" role="img" aria-label="Pixel regular customer waving"></span><h2>Let's draw your shop.</h2><p>A 20-minute walkthrough, then we sketch your interior as your first scene.</p><a class="btn" href="#">Book a walkthrough</a></div>
 </div>
 <footer><div class="links"><a href="/" style="color:inherit;text-decoration:none">PocketShop by <img src="/logo-icon.svg" width="18" height="18" alt="" style="vertical-align:-0.2em;border-radius:4px"> <b style="font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.04em">jujulabs</b></a><span>Walkthrough</span><span>Pricing</span><span>Privacy</span><span>Contact</span></div><div class="giant" aria-hidden="true"><img src="/products/icons/pocketshop-icon.svg" alt="" style="height:.72em;width:.72em;vertical-align:-0.02em;margin-right:.08em;image-rendering:pixelated;border-radius:.12em">PocketShop</div></footer>
-<script src="/products/assets/pos.js"></script>
+<script src="/products/assets/sim.js"></script>
 <script>
 let total=0;const lines=document.getElementById('lines'),tot=document.getElementById('tot');
-const shop=PocketShop({room:document.getElementById('room'),menu:document.getElementById('menu'),onOrder:o=>{
+const shop=CafeSim({hd:true,base:'/products/assets/',room:document.getElementById('room'),menu:document.getElementById('menu'),barista:'barista',cast:['cust1','cust2'],maxOnScreen:2,walks:['cust1','cust2'],items:[['Spanish Latte',150],['Matcha',165],['Oat Caramel',160],['Choco',145],['Spanish Latte',150],['Matcha',165]],onOrder:o=>{
  const l=document.createElement('div');l.className='ln';l.innerHTML=`<span>#${o.n} ${o.name}</span><span>₱${o.price}</span>`;lines.appendChild(l);
  if(lines.children.length>3)lines.firstElementChild.remove();total+=+o.price;tot.textContent='₱'+total}});
-const r=matchMedia('(prefers-reduced-motion: reduce)').matches;
-setTimeout(()=>shop.order('Spanish Latte',150),r?0:800);setTimeout(()=>shop.order('Oat Caramel',160),r?0:2400);
 </script>
 
 <script>
