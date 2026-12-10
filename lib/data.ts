@@ -124,7 +124,7 @@ export const clients: Client[] = [
   },
   {
     name: "Kennko Coffee",
-    logo: "/kennko-wordmark.png",
+    logo: "/kennko-wordmark-blue.png",
     logoAlt: "Kennko Coffee logo",
     logoClassName: "h-8 sm:h-10",
     role: "Full-Stack & Systems Engineer",
