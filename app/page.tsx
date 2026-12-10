@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CubeIcon, Wordmark } from "@/components/brand";
 import { clients, services, socials } from "@/lib/data";
 import s from "@/components/studio.module.css";
+import { RaftelConsole } from "@/components/raftel-console";
 
 const mail = `mailto:${socials.email}?subject=Project%20inquiry`;
 
@@ -22,7 +23,7 @@ function HeroCube() {
 
 export default function StudioHome() {
   return (
-    <div className={s.page}>
+    <div className={s.page} id="top">
       <header className={s.header}>
         <div className={`${s.wrap} ${s.headerInner}`}>
           <Link href="/" className={s.brandLink} aria-label="jujulabs home">
@@ -36,7 +37,7 @@ export default function StudioHome() {
             <a href="#contact">Contact</a>
           </nav>
           <div className={s.actions}>
-            <Link href="/town" className={s.btnGhost}>Raftel Town</Link>
+            <a href="#raftel" data-open-raftel className={s.btnGhost}>Raftel Town</a>
             <a href={mail} className={s.btn}>Start a project</a>
           </div>
         </div>
@@ -127,7 +128,7 @@ export default function StudioHome() {
             <div className={s.products}>
               <Link href="/dexai" className={`${s.product} ${s.pDex}`}>
                 <h3>DexAI</h3>
-                <p>A dedicated AI employee for solo founders and small teams, set up end to end and living in WhatsApp, Telegram, Slack or Discord.</p>
+                <p>The platform for creating your own AI employee: name it, train it on your business and put it to work in WhatsApp, Telegram, Slack or Discord.</p>
                 <span className={s.go}>See DexAI</span>
               </Link>
               <Link href="/pocketshop" className={`${s.product} ${s.pShop}`}>
@@ -135,27 +136,27 @@ export default function StudioHome() {
                 <p>A POS, an admin app and a storefront display for small cafés and shops, made in the shop&apos;s own brand.</p>
                 <span className={s.go}>See PocketShop</span>
               </Link>
-              <Link href="/town" className={`${s.product} ${s.pOs}`}>
+              <a href="#raftel" data-open-raftel className={`${s.product} ${s.pOs}`}>
                 <h3>Personal OS</h3>
                 <p>The local-first operating system that runs my own days: logging, client triage, billing and background agents.</p>
-                <span className={s.go}>See it in Raftel Town</span>
-              </Link>
+                <span className={s.go}>Open Raftel Town</span>
+              </a>
             </div>
           </div>
         </section>
 
-        <section className={s.wrap} style={{ paddingBottom: 112 }}>
+        <section id="raftel" className={s.wrap} style={{ paddingBottom: 112 }}>
           <div className={s.town}>
             <div>
               <h2 className={s.h2}>Prefer to explore?</h2>
               <p>
-                Raftel Town is an interactive, Pokémon-style version of this portfolio that I built for fun. Walk
-                around, step into the Workshop and the Client Hall, and meet the AI Lab.
+                Raftel Town is the interactive face of the Personal OS I run every day, rebuilt as a walkable,
+                Pokémon-style tour of my work. Open the console to boot it up and look around.
               </p>
-              <Link href="/town" className={s.btnButter}>Enter Raftel Town</Link>
+              <a href="#raftel" data-open-raftel className={s.btnButter}>Open Raftel Town</a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/raftel-town-preview.png" alt="Raftel Town, a pixel-art town with the jujulabs studio buildings" className={s.townShot} />
+            <img data-open-raftel style={{ cursor: "pointer" }} src="/raftel-town-preview.png" alt="Raftel Town, a pixel-art town with the jujulabs studio buildings" className={s.townShot} />
           </div>
         </section>
 
@@ -172,7 +173,7 @@ export default function StudioHome() {
             <div className={s.contactLinks}>
               <a href={socials.linkedin}>LinkedIn</a>
               <a href={socials.github}>GitHub</a>
-              <Link href="/town">Raftel Town</Link>
+              <a href="#raftel" data-open-raftel>Raftel Town</a>
             </div>
           </div>
         </section>
@@ -187,6 +188,7 @@ export default function StudioHome() {
           <span>© 2026 jujulabs. Cagayan de Oro, Philippines.</span>
         </div>
       </footer>
+      <RaftelConsole />
     </div>
   );
 }

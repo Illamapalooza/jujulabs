@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
-  { href: "/town#top", index: "00", label: "Raftel Town", short: "Town", color: "#58b858" },
-  { href: "/town#services", index: "01", label: "Workshop", short: "Workshop", color: "#68a848" },
-  { href: "/town#work", index: "02", label: "Client Hall", short: "Clients", color: "#f0a028" },
-  { href: "/town#lab", index: "03", label: "AI Lab", short: "AI Lab", color: "#9070e0" },
-  { href: "/town#contact", index: "04", label: "Raftel Post", short: "Post", color: "#38b0d0" },
+  { href: "/", index: "00", label: "Raftel Town", short: "Town", color: "#58b858" },
+  { href: "/#services", index: "01", label: "Workshop", short: "Workshop", color: "#68a848" },
+  { href: "/#work", index: "02", label: "Client Hall", short: "Clients", color: "#f0a028" },
+  { href: "/#products", index: "03", label: "AI Lab", short: "AI Lab", color: "#9070e0" },
+  { href: "/#contact", index: "04", label: "Raftel Post", short: "Post", color: "#38b0d0" },
 ] as const;
 
 export function Nav() {

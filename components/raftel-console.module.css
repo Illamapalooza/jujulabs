@@ -1,0 +1,83 @@
+/* Raftel Town console: brand shell (brown + butter) around the pixel playground */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(30, 21, 8, 0.62);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 2.5vh 2vw;
+  animation: fadeIn 0.3s ease both;
+}
+.overlayOut { animation: fadeOut 0.32s ease both; }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+
+.shell {
+  width: min(1320px, 96vw);
+  max-height: 95vh;
+  overflow: auto;
+  background: #3a2a12;
+  border-radius: 30px;
+  padding: 14px 16px 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -6px 0 #2a1e0c, 0 50px 90px -40px rgba(0, 0, 0, 0.8);
+  color: #fffdf6;
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  transform-origin: 50% 70%;
+}
+.opening { animation: shellIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.in { transform: none; opacity: 1; }
+.out { animation: shellOut 0.32s cubic-bezier(0.4, 0, 1, 1) both; }
+@keyframes shellIn {
+  from { transform: perspective(1400px) translateY(60px) rotateX(18deg) scale(0.72); opacity: 0; }
+}
+@keyframes shellOut {
+  to { transform: perspective(1400px) translateY(40px) rotateX(12deg) scale(0.8); opacity: 0; }
+}
+
+.top { display: flex; align-items: center; gap: 12px; padding: 2px 6px 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 18px/1 var(--font-bricolage), sans-serif; letter-spacing: -0.03em; }
+.led { width: 10px; height: 10px; border-radius: 50%; background: #f4e2a1; box-shadow: 0 0 10px 2px rgba(244, 226, 161, 0.7); margin-left: 4px; animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.45; } }
+.close { margin-left: auto; all: unset; margin-left: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #f4e2a1; padding: 8px 12px; border-radius: 999px; background: rgba(244, 226, 161, 0.1); }
+.close:hover { background: rgba(244, 226, 161, 0.18); }
+.close:focus-visible { outline: 2px solid #f4e2a1; outline-offset: 2px; }
+.close kbd { font: 600 11px var(--font-plex-mono), monospace; border: 1px solid rgba(244, 226, 161, 0.4); border-radius: 5px; padding: 1px 5px; }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: stretch; }
+.screen { position: relative; background: #17110a; border-radius: 18px; padding: 10px; min-height: 420px; box-shadow: inset 0 0 0 3px #2a1e0c; overflow: hidden; }
+
+.boot { position: absolute; inset: 10px; border-radius: 12px; background: #120d07; padding: 28px 30px; font: 500 15px/1.9 var(--font-plex-mono), monospace; color: #f4e2a1; }
+.power { animation: power 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes power {
+  0% { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(3); }
+  60% { clip-path: inset(0 0 0 0); filter: brightness(1.6); }
+  100% { clip-path: inset(0 0 0 0); filter: none; }
+}
+.boot p { margin: 0; animation: line 0.25s ease both; }
+@keyframes line { from { opacity: 0; transform: translateX(-6px); } }
+.prompt { color: #a68e62; }
+.ok { color: #8db07f; }
+.cursor { display: inline-block; width: 9px; height: 16px; margin-left: 8px; background: #f4e2a1; vertical-align: -2px; animation: blink 0.9s steps(1) infinite; }
+.game { animation: gameIn 0.45s ease both; max-width: calc(95vh - 150px); margin: 0 auto; }
+@keyframes gameIn { from { opacity: 0; transform: scale(0.985); } }
+
+.info { background: #fffdf6; color: #3a2a12; border-radius: 18px; padding: 22px 22px 18px; font-size: 14.5px; line-height: 1.55; overflow: auto; }
+.info h2 { margin: 0 0 10px; font: 800 24px/1.05 var(--font-bricolage), sans-serif; letter-spacing: -0.035em; }
+.info p { margin: 0 0 12px; color: #4f4330; }
+.buildings { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.buildings li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; align-items: start; font-size: 13.5px; color: #6e5d3f; }
+.buildings i { width: 10px; height: 10px; border-radius: 3px; margin-top: 5px; box-shadow: 0 0 0 1.5px #3a2a12; }
+.buildings b { display: block; color: #3a2a12; font-weight: 600; font-size: 14px; }
+.controls { background: #fbf4e2; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.controls b { display: block; color: #3a2a12; }
+
+@media (max-width: 1000px) {
+  .body { grid-template-columns: 1fr; }
+  .info { order: -1; }
+  .screen { min-height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .overlayOut, .opening, .out, .power, .boot p, .game, .led, .cursor { animation: none; }
+}

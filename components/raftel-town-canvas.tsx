@@ -170,7 +170,14 @@ function collides(x: number, y: number): boolean {
   return false;
 }
 
-export function RaftelTownCanvas() {
+type RaftelTownCanvasProps = {
+  /** Running inside the home-page console: keys work regardless of page scroll. */
+  consoleMode?: boolean;
+  /** Called instead of following a building's link (e.g. close the console and scroll to a section). */
+  onNavigate?: (href: string) => void;
+};
+
+export function RaftelTownCanvas({ consoleMode = false, onNavigate }: RaftelTownCanvasProps = {}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -367,7 +374,7 @@ export function RaftelTownCanvas() {
       if (isTypingTarget(e.target)) return;
       const k = e.key.toLowerCase();
       if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(k)) {
-        if (window.scrollY < 420 && k.startsWith("arrow")) {
+        if ((consoleMode || window.scrollY < 420) && k.startsWith("arrow")) {
           e.preventDefault();
         }
         setBannerVisible(false);
@@ -377,7 +384,7 @@ export function RaftelTownCanvas() {
       if (e.key === "Shift") {
         simRef.current.keys.add("shift");
       }
-      if ((e.key === " " || e.key === "Enter") && window.scrollY < 420) {
+      if ((e.key === " " || e.key === "Enter") && (consoleMode || window.scrollY < 420)) {
         const near = findNearestInteractable(simRef.current.player.x, simRef.current.player.y);
         if (near) {
           e.preventDefault();
@@ -398,7 +405,7 @@ export function RaftelTownCanvas() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [findNearestInteractable]);
+  }, [findNearestInteractable, consoleMode]);
 
   const getLogicalCoords = useCallback((clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
@@ -1158,6 +1165,12 @@ export function RaftelTownCanvas() {
           {activePrompt.href && (
             <a
               href={activePrompt.href}
+              onClick={(e) => {
+                if (onNavigate && activePrompt.href) {
+                  e.preventDefault();
+                  onNavigate(activePrompt.href);
+                }
+              }}
               className="raftel-btn shrink-0 self-end bg-[#f0c048] px-3 py-1.5 font-mono text-xs font-semibold text-[#242028] hover:bg-[#f7cf68] sm:self-center"
             >
               {activePrompt.ctaLabel ?? "Open →"}
