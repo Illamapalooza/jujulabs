@@ -358,6 +358,39 @@ img[src*="-hd.png"]{image-rendering:auto!important}
  .htag{font-size:9px;padding:2px 5px}
  .bubble{font-size:13px;padding:5px 9px}
 }
+
+/* three apps: simpler screens with room to breathe */
+.pos2{background:#FFFDF6;border-radius:14px;display:grid;grid-template-columns:1fr 1fr;min-height:230px;font-size:13px;overflow:hidden}
+.pos2 .pm{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.pos2 .pm span{background:#F4EAD2;border-radius:10px;padding:11px 10px;font-weight:600;line-height:1.2}
+.pos2 .pm small{display:block;font-weight:400;color:var(--mute);margin-top:4px}
+.pos2 .pm .hot{background:var(--field)}
+.pos2 .po{background:#F7F1E1;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pos2 .po b{font:700 16px Fraunces,serif}
+.pos2 .po p{margin:0;display:flex;justify-content:space-between;gap:8px}
+.pos2 .po .tot{font-weight:700;border-top:1.5px dashed #D9CDB0;padding-top:8px}
+.pos2 .pp{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pos2 .pp span{text-align:center;border-radius:8px;padding:9px 0;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px #E6DAB9}
+.pos2 .pp .sel{background:var(--deep);color:var(--cream);box-shadow:none}
+.adm2{background:#FFFDF6;border-radius:8px;min-height:230px;font-size:13px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.adm2 .at{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.adm2 .at b{font:700 18px Fraunces,serif}
+.adm2 .tabs{display:flex;gap:4px}
+.adm2 .tabs i{font-style:normal;padding:5px 11px;border-radius:999px;color:var(--mute);background:#F4EAD2}
+.adm2 .tabs i.on{background:var(--deep);color:var(--cream)}
+.adm2 .ak{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm2 .ak div{background:#F7F1E1;border-radius:10px;padding:10px 12px}
+.adm2 .ak b{display:block;font:800 24px Fraunces,serif}
+.adm2 .ak span{color:var(--mute)}
+.adm2 .mini{display:flex;align-items:end;gap:6px;height:56px}
+.adm2 .mini i{flex:1;background:var(--deep);border-radius:4px 4px 1px 1px;opacity:.8}
+.adm2 .look{background:#F8E6DB;border-radius:10px;padding:9px 12px}
+.trio{padding-bottom:40px}
+@media (max-width:640px){.pos2,.adm2{font-size:13px;min-height:0}.pos2{grid-template-columns:1fr}.pos2 .pm{padding:12px;gap:6px}.pos2 .po{padding:12px 14px}.pos2 .pp{margin-top:6px}}
+
+/* phones and tablets: the living café leads the hero */
+@media (max-width:1000px){.wrap > .front{order:-1;padding-top:26px}}
+@media (max-width:640px){.receipt{width:158px;margin:-34px 0 0 auto;transform:rotate(3deg);font-size:12px;padding:12px 12px 8px}}
 </style></head><body>
 <header class="field">
  <nav><a class="brand" href="/pocketshop" style="display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="/products/icons/pocketshop-icon.svg" width="34" height="34" alt="" style="image-rendering:pixelated;border-radius:7px">PocketShop</a><a class="btn out" href="#">Book a walkthrough</a></nav>
@@ -415,18 +448,16 @@ img[src*="-hd.png"]{image-rendering:auto!important}
 <section class="sec bundle" id="bundle" aria-labelledby="bundle-h" style="padding-top:40px">
  <h2 id="bundle-h">Three apps, one counter.</h2>
  <p class="sub">PocketShop is a full shop system: the till your staff use, the admin app you run the shop from, and the display your customers watch.</p>
- <div class="trio" style="position:relative"><span class="sprite sp-cashier" style="left:-18px;bottom:-6px" role="img" aria-label="Pixel cashier at the counter tablet"></span><span class="sprite sp-owner" style="left:63%;bottom:-6px" role="img" aria-label="Pixel shop owner checking the shop on her phone"></span><span class="sp-tag" style="left:calc(63% + 34px);bottom:96px">Checking today's sales</span>
-  <div class="dev"><div class="tab-dev"><div class="pos-ui">
-    <div class="menu"><span class="hot">Spanish Latte<small>₱150</small></span><span>Strawberry Matcha<small>₱165</small></span><span>Oat Caramel<small>₱160</small></span><span>Signature Choco<small>₱145</small></span></div>
-    <div class="order"><h5>Current order</h5><div class="row"><span>Spanish Latte</span><span>₱150</span></div><div class="row add"><span>+ Oat milk</span><span>₱20</span></div><div class="row"><span>Ube Pandesal</span><span>₱85</span></div><div class="row add"><span>Stamp card: 7 of 10</span><span></span></div>
-     <div class="pay"><span class="sel">Cash</span><span>GCash</span><span>Card</span></div>
-     <div class="row"><span>Tendered</span><span>₱300</span></div><div class="chg"><span>Change</span><span>₱45</span></div></div>
+ <div class="trio" style="position:relative"><span class="sprite sp-cashier" style="left:-10px;bottom:-44px" role="img" aria-label="Pixel cashier at the counter tablet"></span><span class="sprite sp-owner" style="left:calc(64% - 34px);bottom:-44px" role="img" aria-label="Pixel shop owner checking the shop on her phone"></span><span class="sp-tag" style="left:calc(64% + 4px);bottom:58px">Checking today's sales</span>
+  <div class="dev"><div class="tab-dev"><div class="pos2">
+    <div class="pm"><span class="hot">Spanish Latte<small>₱150</small></span><span>Matcha<small>₱165</small></span><span>Oat Caramel<small>₱160</small></span><span>Choco<small>₱145</small></span></div>
+    <div class="po"><b>Order #14</b><p><span>Spanish Latte</span><span>₱150</span></p><p><span>Ube Pandesal</span><span>₱85</span></p><p class="tot"><span>Total</span><span>₱235</span></p><div class="pp"><span class="sel">Cash</span><span>GCash</span></div></div>
    </div></div></div>
-  <div class="dev"><div class="lap"><div class="scr"><div class="adm">
-    <nav><span class="on">Overview</span><span>Orders</span><span>Menu</span><span>Reports</span><span>Staff</span><span>Customers</span><span>Vouchers</span><span>Tills</span></nav>
-    <main><h5>Overview</h5><div class="k"><b>₱8,420</b><span>Sales today</span></div><div class="k"><b>63</b><span>Orders</span></div><div class="k"><b>18</b><span>Stamps given</span></div>
-     <div class="mini"><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:40%"></i></div>
-     <div class="look"><b>Needs a look</b><span>1 flagged order · 2 stamps to check · Till 2 shift still open</span></div></main>
+  <div class="dev"><div class="lap"><div class="scr"><div class="adm2">
+    <div class="at"><b>Today</b><span class="tabs"><i class="on">Overview</i><i>Orders</i><i>Menu</i></span></div>
+    <div class="ak"><div><b>₱8,420</b><span>Sales</span></div><div><b>63</b><span>Orders</span></div></div>
+    <div class="mini"><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:40%"></i></div>
+    <div class="look"><b>Needs a look:</b> 1 flagged order</div>
    </div></div><div class="base"></div></div></div>
   <div class="dev"><div class="tv"><div class="room"><img src="/products/assets/sprites/barista-hd.png" alt="" style="left:52%;top:38%"><img src="/products/assets/sprites/cust2-hd.png" alt="" style="left:28%;top:63%"><img src="/products/assets/sprites/cust3-hd.png" alt="" style="left:40%;top:63%"></div></div><div class="stand"></div></div>
  </div>

@@ -5,23 +5,9 @@ import s from "@/components/studio.module.css";
 import { RaftelConsole } from "@/components/raftel-console";
 import { IntroCurtain } from "@/components/intro-curtain";
 import { ServicesCube, TwoJs } from "@/components/home-blocks";
+import { HeroCube } from "@/components/hero-cube";
 
 const mail = `mailto:${socials.email}?subject=Project%20inquiry`;
-
-function HeroCube() {
-  return (
-    <svg viewBox="0 0 64 64" className={s.cubeSvg} data-intro-target aria-hidden="true">
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path className={s.edge} pathLength={100} d="M32 13 49 23 32 33 15 23Z" stroke="#3A2A12" strokeWidth="1.6" fill="#F4E2A1" />
-        <path className={s.edge} pathLength={100} d="M15 23V44" stroke="#3A2A12" strokeWidth="1.6" />
-        <path className={s.edgeJ} pathLength={100} d="M32 33V54L15 44" stroke="#3A2A12" strokeWidth="3.6" />
-        <path className={s.edgeJ} pathLength={100} d="M49 23V44L32 54" stroke="#3A2A12" strokeWidth="3.6" />
-      </g>
-      <circle className={s.dot1} cx="32" cy="25.4" r="2.8" fill="#3A2A12" />
-      <circle className={s.dot2} cx="49" cy="15.4" r="2.8" fill="#E0B94A" stroke="#3A2A12" strokeWidth="1.2" />
-    </svg>
-  );
-}
 
 /** A small cube glyph with one of its two dots lit: "in" for the inside dot, "out" for the outside dot. */
 function DotGlyph({ lit }: { lit: "in" | "out" }) {
@@ -96,8 +82,8 @@ export default function StudioHome() {
               The creativity to think past the obvious and search out solutions nobody has tried yet.
             </a>
             <svg className={s.leaders} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M50 41 L50 30 L16 24" pathLength={100} />
-              <path d="M69.5 30 L82 18 L82 9" pathLength={100} />
+              <path d="M47.5 59 L31 47 L22 31" pathLength={100} />
+              <path d="M73 43 L80 27 L80 14.5" pathLength={100} />
             </svg>
           </div>
         </section>
