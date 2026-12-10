@@ -59,29 +59,29 @@ function makeBuilds(): Build[] {
   // 1. A sales dashboard: three bars, the butter dot tops the tallest one.
   const bars = [
     ...box(0.12, 0.36, 0.22, 0.26, 10),
-    ...box(0.41, 0.36, 0.22, 0.26, 17),
-    ...box(0.7, 0.36, 0.22, 0.26, 25),
+    ...box(0.41, 0.36, 0.22, 0.26, 14),
+    ...box(0.7, 0.36, 0.22, 0.26, 20),
   ];
   const dashboard: Build = {
     name: "a sales dashboard",
     parts: [bars.slice(0, 3), bars.slice(3, 6), bars.slice(6, 9)].map(group(0)),
-    accents: [lid(0.7, 0.36, 0.22, 0.26, 25, BUTTER)],
+    accents: [lid(0.7, 0.36, 0.22, 0.26, 20, BUTTER)],
   };
 
   // 2. A booking app: a standing screen, two lines of content, a butter "Book" button.
-  const scr = box(0.2, 0.4, 0.64, 0.1, 25);
+  const scr = box(0.2, 0.4, 0.64, 0.1, 20);
   const booking: Build = {
     name: "a booking app",
-    parts: [group(0)(scr), onWall(0.2, 0.64, 0.5, 0.14, 0.86, 20.5, 22, INK), onWall(0.2, 0.64, 0.5, 0.14, 0.62, 16.5, 18, INK)],
+    parts: [group(0)(scr), onWall(0.2, 0.64, 0.5, 0.14, 0.86, 16, 17.5, INK), onWall(0.2, 0.64, 0.5, 0.14, 0.62, 12.5, 14, INK)],
     accents: [onWall(0.2, 0.64, 0.5, 0.14, 0.6, 5, 10, BUTTER)],
   };
 
   // 3. An AI teammate: a chat bubble floating over the cube, butter typing dots.
-  const bubble = "M23 -6h18a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H31l-5 4.5 0.8-4.5H23a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4Z";
+  const bubble = "M23 -1h18a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H31l-5 4.5 0.8-4.5H23a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4Z";
   const ai: Build = {
     name: "an AI teammate",
-    parts: [{ d: bubble, fill: CREAM, at: [32, 0] }],
-    accents: [26.5, 32, 37.5].map((x) => ({ d: `M${x} 0m-1.9 0a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0`, fill: BUTTER, at: [x, 0] as Pt })),
+    parts: [{ d: bubble, fill: CREAM, at: [32, 5] }],
+    accents: [26.5, 32, 37.5].map((x) => ({ d: `M${x} 5m-1.9 0a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0`, fill: BUTTER, at: [x, 5] as Pt })),
   };
 
   // 4. A shopfront: walls, a door, then a butter roof.
@@ -126,6 +126,35 @@ export function HeroCube() {
   const [reduced, setReduced] = useState(false);
   const [k, setK] = useState(0);
   const root = useRef<SVGSVGElement>(null);
+  const lead = useRef<SVGSVGElement>(null);
+
+  // The notes' dashed threads stay attached to their dots wherever the dots fly.
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const svg = root.current, ls = lead.current;
+      if (!svg || !ls || getComputedStyle(ls).display === "none") return;
+      const stage = svg.parentElement;
+      if (!stage) return;
+      const st = stage.getBoundingClientRect();
+      if (!st.width) return;
+      const pairs: [string, string, number][] = [[s.noteIn, "[data-d1] circle", 0.55], [s.noteOut, "[data-d2] circle", 0.5]];
+      pairs.forEach(([note, dot, along], n) => {
+        const nEl = stage.querySelector("." + note), dEl = svg.querySelector(dot), path = ls.children[n] as SVGPathElement | undefined;
+        if (!nEl || !dEl || !path) return;
+        const nr = nEl.getBoundingClientRect(), dr = dEl.getBoundingClientRect();
+        const ax = nr.left + nr.width * along, ay = nr.bottom;
+        const cx = dr.left + dr.width / 2, cy = dr.top + dr.height / 2, rad = dr.width / 2 + 3;
+        const len = Math.hypot(cx - ax, cy - ay) || 1;
+        const ex = cx - ((cx - ax) / len) * rad, ey = cy - ((cy - ay) / len) * rad; // stop at the dot's edge
+        const X = (x: number) => (((x - st.left) / st.width) * 100).toFixed(2), Y = (y: number) => (((y - st.top) / st.height) * 100).toFixed(2);
+        path.setAttribute("d", `M${X(ax)} ${Y(ay)} L${X(ex)} ${Y(ey)}`);
+      });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   useEffect(() => {
     const r = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -234,6 +263,10 @@ export function HeroCube() {
         <g data-d2>
           <circle className={`${s.dot2} ${s.buildDot2}`} cx={32 + g.W} cy={HOME2[1]} r="2.8" fill={BUTTER} stroke={INK} strokeWidth="1.2" />
         </g>
+      </svg>
+      <svg ref={lead} className={s.leaders} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0" />
+        <path d="M0 0" />
       </svg>
       <p className={s.building} aria-live="off" style={{ opacity: k >= 1 ? 1 : 0, transition: "opacity .5s ease" }}>
         Now building <b key={i}>{b.name}</b>

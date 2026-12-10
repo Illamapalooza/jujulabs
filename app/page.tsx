@@ -80,10 +80,6 @@ export default function StudioHome() {
               <strong>Outside the box</strong>
               The creativity to think past the obvious and search out solutions nobody has tried yet.
             </a>
-            <svg className={s.leaders} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M47.5 59 L31 47 L22 31" pathLength={100} />
-              <path d="M73 43 L80 27 L80 14.5" pathLength={100} />
-            </svg>
           </div>
         </section>
 
