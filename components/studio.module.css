@@ -23,7 +23,7 @@
 /* header */
 .header { position: sticky; top: 0; z-index: 20; background: rgba(255, 253, 246, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .headerInner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
-.brandLink { display: inline-flex; align-items: center; gap: 11px; font-size: 26px; color: var(--deep); text-decoration: none; }
+.brandLink { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 11px; font-size: 26px; color: var(--deep); text-decoration: none; }
 .links { display: flex; gap: 28px; font-size: 15px; }
 .links a { color: var(--mute); text-decoration: none; }
 .links a:hover { color: var(--deep); }
@@ -35,7 +35,7 @@
 .btn:focus-visible, .links a:focus-visible, .brandLink:focus-visible { outline: 2px solid var(--deep); outline-offset: 3px; }
 
 /* hero */
-.hero { padding: 88px 0 96px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; align-items: center; }
+.hero { padding-top: 88px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; align-items: center; }
 .kicker { color: var(--mute); font-size: 15px; margin: 0 0 18px; }
 .h1 { composes: display; font-size: clamp(52px, 6.6vw, 98px); margin-bottom: 26px; }
 .lede { font-size: 19px; color: #4f4330; max-width: 32em; margin: 0 0 34px; }
@@ -107,6 +107,10 @@
   .hero, .contact, .town { grid-template-columns: 1fr; }
   .cards, .services, .products { grid-template-columns: 1fr; }
   .links { display: none; }
+  .actions .btnGhost { display: none; }
+  .wrap { padding: 0 20px; }
+  .btn { white-space: nowrap; }
+  .hero { padding-top: 48px; padding-bottom: 64px; }
   .town { padding: 32px; }
   .cubeStage { max-width: 360px; margin: 0 auto; }
 }
