@@ -1,0 +1,115 @@
+/* Opening curtain for the studio home. Timeline (s): box draws 0.25 · dot in 1.0 · dot out 2.2 · box tilts into the cube 3.05 · j's draw 3.9 · words 4.2 · lands 5.3 */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background-color: #3a2a12;
+  color: #fffdf6;
+  cursor: pointer;
+  transition: background-color 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:global(html[data-intro="off"]) .curtain,
+:global(html[data-intro="done"]) .curtain { display: none; }
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(255, 253, 246, 0.055) 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(150deg, rgba(255, 253, 246, 0.055) 0 1px, transparent 1px 42px);
+  mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%);
+  animation: fadeIn 1.2s ease both;
+  transition: opacity 0.5s ease;
+}
+
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+.cube {
+  width: min(46vmin, 300px);
+  aspect-ratio: 1;
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.7s ease, stroke-width 0.7s ease, fill 0.7s ease, opacity 0.5s ease; }
+
+.face { fill: #f4e2a1 !important; stroke: none; opacity: 0; }
+
+.box {
+  stroke: #a68e62;
+  stroke-width: 2.2;
+  stroke-dasharray: 100;
+  animation: draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both, boxTone 4.3s linear both;
+}
+.boxFinal { stroke: #a68e62; stroke-width: 2.2; opacity: 0; }
+@keyframes boxTone {
+  0%, 84% { stroke: #fffdf6; stroke-width: 2.4; }
+  100% { stroke: #a68e62; stroke-width: 2.2; }
+}
+
+.inner { stroke: #a68e62; stroke-width: 2.2; stroke-dasharray: 100; animation: draw 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 3.6s both; }
+.jOne, .jTwo { stroke: #fffdf6; stroke-width: 4.6; stroke-dasharray: 100; animation: draw 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 3.9s both; }
+.jTwo { animation-delay: 4.05s; }
+
+.dotIn, .dotOut { transform-box: fill-box; transform-origin: center; }
+.dotIn circle, .dotOut circle { fill: #f4e2a1; stroke: transparent; stroke-width: 1.2; transition: fill 0.7s ease, stroke 0.7s ease; }
+/* dot one drops into the middle of the box, then rides up into the cube's top face */
+.dotIn { animation: dotIn 3.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes dotIn {
+  0%, 26% { opacity: 0; transform: translate(0, -4px); }
+  33% { opacity: 1; transform: translate(0, 13.6px); }
+  36%, 80% { opacity: 1; transform: translate(0, 12.6px); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+/* dot two pops just outside the box's corner, then settles above the cube */
+.dotOut { animation: dotOut 3.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes dotOut {
+  0%, 57% { opacity: 0; transform: translate(4px, -1.4px) scale(0); }
+  63% { opacity: 1; transform: translate(4px, -1.4px) scale(1.3); }
+  67%, 80% { opacity: 1; transform: translate(4px, -1.4px) scale(1); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+.lines { position: relative; height: 1.3em; width: min(92vw, 900px); font-family: var(--font-bricolage), sans-serif; font-weight: 700; font-size: clamp(26px, 4.2vw, 46px); letter-spacing: -0.035em; text-align: center; }
+.lines p { position: absolute; inset: 0; margin: 0; line-height: 1.3; }
+.l1 { animation: inOut 1.5s ease 0.75s both; }
+.l2 { animation: inOut 1.05s ease 2.15s both; }
+.l3 { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 4.25s both; }
+.mark { font-size: clamp(22px, 2.6vw, 30px); color: #fffdf6; animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 4.55s both; }
+
+.skip { position: absolute; right: 28px; bottom: 24px; background: none; border: 0; color: #d9c9a3; font: 500 14px var(--font-instrument-sans), sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; animation: fadeIn 0.6s ease 0.6s both; }
+.skip:hover { color: #fffdf6; }
+.skip:focus-visible { outline: 2px solid #f4e2a1; outline-offset: 4px; }
+
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes inOut {
+  0% { opacity: 0; transform: translateY(10px); }
+  22%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* skipped: jump every part to its finished state before landing */
+.skipped .box { opacity: 0; animation: none; }
+.skipped .boxFinal { opacity: 1; }
+.skipped .inner, .skipped .jOne, .skipped .jTwo, .skipped .dotIn, .skipped .dotOut { animation: none; }
+.skipped .l1, .skipped .l2 { animation: none; opacity: 0; }
+
+/* landing: the curtain melts away, the cube flies into the hero and takes the light-page colours */
+.landing { background-color: rgba(255, 253, 246, 0); pointer-events: none; }
+.landing .grid, .landing .lines, .landing .mark, .landing .skip { opacity: 0; transition: opacity 0.3s ease; }
+.landing .l3, .landing .mark, .landing .skip { animation: none; }
+.landing .cube { transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--sc, 1)); }
+.landing .face { opacity: 1; }
+.landing .box, .landing .boxFinal { stroke: #3a2a12; stroke-width: 1.6; animation: draw 0s both; }
+.landing .inner { stroke: #3a2a12; stroke-width: 1.6; }
+.landing .jOne, .landing .jTwo { stroke: #3a2a12; stroke-width: 3.6; }
+.landing .dotIn circle { fill: #3a2a12; }
+.landing .dotOut circle { fill: #e0b94a; stroke: #3a2a12; }
+
+@media (max-width: 640px) {
+  .lines { height: 2.6em; font-size: 26px; }
+}

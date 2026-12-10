@@ -86,7 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
+    <html suppressHydrationWarning
       lang="en"
       className={`${bricolage.variable} ${instrumentSerif.variable} ${pressStart.variable} ${silkscreen.variable} ${instrumentSans.variable} ${plexMono.variable}`}
     >
