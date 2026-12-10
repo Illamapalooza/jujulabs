@@ -43,7 +43,7 @@ export default function StudioHome() {
           </nav>
           <div className={s.actions}>
             <a href="#raftel" data-open-raftel className={s.btnGhost}>Raftel Town</a>
-            <a href={mail} className={s.btn}>Start a project</a>
+            <a href={mail} className={s.btn}>Build with me</a>
           </div>
         </div>
       </header>
@@ -52,13 +52,12 @@ export default function StudioHome() {
         <section className={`${s.wrap} ${s.hero}`}>
           <div className={s.heroCopy}>
             <p className={s.kicker}>A software studio in Cagayan de Oro, working with teams worldwide</p>
-            <h1 className={s.h1}>Software that runs real businesses.</h1>
+            <h1 className={s.h1}>Bold ideas, built to hold.</h1>
             <p className={s.lede}>
-              jujulabs is the studio of Julius Baliling. I design, build and run web platforms, AI agents and
-              automation for logistics, real estate, sales and retail teams, from the first sketch to production.
+              I take the problem nobody has solved yet and turn it into software your team trusts every single day.
             </p>
             <div className={s.ctas}>
-              <a href={mail} className={s.btn}>Start a project</a>
+              <a href={mail} className={s.btn}>Build with me</a>
               <a href="#work" className={s.btnGhost}>See the work</a>
             </div>
             <div className={s.trusted}>

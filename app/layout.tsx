@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://jujulabs.co"),
   openGraph: {
     title: "jujulabs — Software studio",
-    description: "Software that runs real businesses. Web platforms, AI agents and automation by Julius Baliling.",
+    description: "Bold ideas, built to hold. Web platforms, AI agents and automation by Julius Baliling.",
     url: "https://jujulabs.co",
     siteName: "jujulabs",
     locale: "en_US",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "jujulabs — Software studio",
-    description: "Software that runs real businesses. Web platforms, AI agents and automation by Julius Baliling.",
+    description: "Bold ideas, built to hold. Web platforms, AI agents and automation by Julius Baliling.",
   },
   robots: {
     index: true,
