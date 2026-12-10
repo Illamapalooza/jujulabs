@@ -10,7 +10,7 @@ import {
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-bricolage",
   display: "swap",
 });
@@ -51,25 +51,23 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RAFTEL TOWN · jujulabs — Engineering Studio",
+  title: "jujulabs — Software studio",
   description:
-    "Explore Raftel Town — Julius Baliling's interactive Pokémon Emerald-themed engineering studio. Web applications, agentic AI systems, and workflow automation from Cagayan de Oro, Philippines.",
+    "jujulabs is the software studio of Julius Baliling: web platforms, AI agents and automation for logistics, real estate, sales and retail teams. Cagayan de Oro, Philippines.",
   metadataBase: new URL("https://jujulabs.co"),
   openGraph: {
-    title: "RAFTEL TOWN · jujulabs — Engineering Studio",
-    description:
-      "Web apps, agentic systems, and automation — engineered to ship from Raftel Town.",
+    title: "jujulabs — Software studio",
+    description: "Software that runs real businesses. Web platforms, AI agents and automation by Julius Baliling.",
     url: "https://jujulabs.co",
     siteName: "jujulabs",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1920, height: 640 }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RAFTEL TOWN · jujulabs — Engineering Studio",
-    description:
-      "Web apps, agentic systems, and automation — engineered to ship from Raftel Town.",
+    title: "jujulabs — Software studio",
+    description: "Software that runs real businesses. Web platforms, AI agents and automation by Julius Baliling.",
   },
   robots: {
     index: true,

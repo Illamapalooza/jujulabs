@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DexAI · Dedicated AI employees by jujulabs</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-icon.png">
+<meta property="og:title" content="DexAI by jujulabs"><meta property="og:description" content="A dedicated AI employee for solo founders and small teams, set up end to end by jujulabs."><meta property="og:url" content="https://jujulabs.co/dexai">
+<meta property="og:image" content="https://jujulabs.co/og-image.png"><meta property="og:site_name" content="jujulabs"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jujulabs.co/dexai">
+<meta name="description" content="A dedicated AI employee for solo founders and small teams, set up end to end by jujulabs and living in your WhatsApp, Telegram, Slack or Discord.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2A24;--mist:#EEF1EA;--sky1:#FBE7CF;--sky2:#E4EDEF;--hill1:#C9D6BE;--hill2:#9FB494;--hill3:#6F8B66;--moss:#2F4A34;--stone:#5F6A58;--paper:#FCFCF8;--line:#DCE3D2;--leaf:#E3EBDA}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--mist);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.btn{display:inline-block;background:var(--moss);color:#F4F6EF;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;font-family:inherit}
+.btn.light{background:rgba(255,255,255,.75);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+section{padding:110px 0}
+h2{font:400 clamp(40px,4.6vw,62px)/1 "Instrument Serif",serif;margin:0 0 14px;letter-spacing:-.01em;max-width:16em}
+.sub{color:var(--stone);max-width:34em;margin:0 0 50px;font-size:18px}
+/* header + hero scene */
+.scene{position:relative;min-height:min(100vh,880px);overflow:hidden;background:linear-gradient(180deg,var(--sky2) 0%,var(--sky1) 62%,#F6DDBF 100%)}
+.scene svg.land{position:absolute;inset:0;width:100%;height:100%}
+.sun{transform:translateY(140px);animation:rise 3.2s cubic-bezier(.2,.7,.2,1) .3s forwards}
+@keyframes rise{to{transform:translateY(0)}}
+nav.top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:24px 40px}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand b{font:400 32px/1 "Instrument Serif",serif}
+.by{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--stone);text-decoration:none}
+.by .jw{font:800 15px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;color:#3A2A12}
+nav.top .links{display:flex;gap:26px;font-size:15px;color:var(--stone)}
+nav.top .links a{text-decoration:none}
+.copy{position:relative;z-index:4;max-width:1200px;margin:0 auto;padding:36px 40px 0}
+h1{font:400 clamp(58px,8vw,124px)/.92 "Instrument Serif",serif;letter-spacing:-.02em;margin:0;max-width:9.5em}
+.lede{max-width:29em;font-size:19px;color:#3D4A40;margin:22px 0 28px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.desk{position:absolute;z-index:2;right:6%;bottom:0;width:min(560px,46vw)}
+.phone{position:absolute;z-index:4;right:calc(6% + min(560px,46vw)*.5);bottom:min(250px,21vw);width:min(250px,21vw);background:var(--paper);border-radius:28px;padding:18px 14px;box-shadow:0 30px 60px -20px rgba(40,50,30,.35);border:6px solid #2A332C}
+.phone .who{font-weight:600;font-size:13px;margin:0 0 10px;color:var(--stone)}
+.bub{background:var(--leaf);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:13px;line-height:1.4;margin:0 0 8px;opacity:0;transform:translateY(8px);transition:all .5s}
+.bub.in{opacity:1;transform:none}
+.bub.me{background:var(--moss);color:#fff;border-radius:14px 14px 4px 14px;margin-left:30px}
+/* watch it work */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border-radius:16px;padding:16px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:4px;transition:box-shadow .2s}
+.task b{font-weight:600}.task span{font-size:14px;color:var(--stone)}
+.task.on{box-shadow:0 0 0 2px var(--moss)}
+.chat{background:var(--paper);border-radius:26px;padding:22px;box-shadow:0 40px 60px -40px rgba(40,50,30,.45);min-height:430px;display:flex;flex-direction:column;gap:12px}
+.chat .head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600}
+.chat .head i{width:34px;height:34px;border-radius:50%;background:var(--moss);display:grid;place-items:center;color:#fff;font:400 18px "Instrument Serif",serif;font-style:normal}
+.chat .head small{display:block;font-weight:400;color:var(--stone);font-size:12px}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .45s cubic-bezier(.2,.7,.2,1) both}
+.msg.u{align-self:flex-end;background:var(--moss);color:#fff;border-radius:16px 16px 4px 16px}
+.msg.d{background:var(--leaf);border-radius:16px 16px 16px 4px}
+.typing{display:inline-flex;gap:4px;padding:14px 16px;background:var(--leaf);border-radius:16px;align-self:flex-start}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--stone);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+/* job description */
+.jd{background:#fff;border-radius:6px;box-shadow:0 1px 0 var(--line),0 40px 60px -45px rgba(40,50,30,.5);padding:48px 52px;position:relative}
+.jd::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--moss);border-radius:6px 6px 0 0}
+.jd .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+.jd .meta h3{margin:0;font:400 34px/1 "Instrument Serif",serif}
+.jd .meta p{margin:4px 0 0;color:var(--stone);font-size:15px}
+.jd .meta dl{display:grid;grid-template-columns:auto auto;gap:4px 14px;margin:0;font-size:14px}
+.jd dt{color:var(--stone)}.jd dd{margin:0;font-weight:600}
+.duties{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px;list-style:none;margin:0;padding:0;counter-reset:d}
+.duties li{counter-increment:d}
+.duties b{display:block;font-size:17px;margin-bottom:4px}
+.duties b::before{content:counter(d,decimal-leading-zero) "  ";color:var(--hill3);font-weight:500}
+.duties span{color:var(--stone);font-size:15px}
+/* stance */
+.stance{background:var(--moss);color:#F4F6EF}
+.stance .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
+.nos{list-style:none;margin:0;padding:0}
+.nos li{font:400 clamp(38px,4.2vw,60px)/1.08 "Instrument Serif",serif}
+.nos li span{color:#F1C27B}
+.stance p{color:#D8E2D0;font-size:18px;margin:0 0 18px}
+/* steps on a path */
+.path{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.path::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:3px;background:repeating-linear-gradient(90deg,var(--hill2) 0 14px,transparent 14px 24px)}
+.step{position:relative;background:var(--paper);border-radius:20px;padding:24px;box-shadow:0 1px 0 var(--line)}
+.step .n{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--sky1);font:400 34px "Instrument Serif",serif;margin:-58px 0 14px;box-shadow:0 0 0 6px var(--mist)}
+.step h3{margin:0 0 6px;font-size:20px}.step p{margin:0;color:var(--stone);font-size:15.5px}
+/* included */
+.inc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:start}
+.inc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.inc li{padding-left:28px;position:relative;font-size:16px}
+.inc li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--leaf);box-shadow:inset 0 0 0 5px var(--moss)}
+/* proof as chat */
+.proof{display:grid;gap:22px;max-width:900px}
+.quote{display:flex;gap:14px;align-items:flex-end}
+.quote.r{flex-direction:row-reverse}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--sky1)}
+.qb{background:var(--paper);border-radius:22px 22px 22px 6px;padding:22px 24px;box-shadow:0 30px 40px -38px rgba(40,50,30,.5)}
+.quote.r .qb{border-radius:22px 22px 6px 22px;background:var(--leaf)}
+.qb blockquote{margin:0 0 12px;font:400 clamp(22px,2.2vw,28px)/1.25 "Instrument Serif",serif}
+.qb .who{font-size:14px;color:var(--stone)}.qb .who b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips span{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+/* closing in the scene */
+.close{position:relative;overflow:hidden;background:linear-gradient(180deg,#F6DDBF 0%,var(--sky1) 40%,var(--sky2) 100%);padding:120px 0 0}
+.close svg{display:block;width:100%;height:220px;margin-top:-40px}
+.form{position:relative;z-index:2;max-width:640px;margin:0 auto;background:var(--paper);border-radius:26px;padding:40px;box-shadow:0 40px 70px -40px rgba(40,50,30,.5)}
+.form h2{text-align:center;margin:0 auto 10px}
+.form p{text-align:center;color:var(--stone);margin:0 0 24px}
+.form .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.form textarea{grid-column:1/-1;min-height:90px}
+.form .full{grid-column:1/-1}
+.form .btn{width:100%;margin-top:14px;font-size:16px;padding:15px}
+footer{background:var(--hill3);color:#EEF3E8;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:14px}
+footer a{color:#fff}
+@media (max-width:980px){.desk,.phone{display:none}.work,.stance .wrap,.inc{grid-template-columns:1fr}.duties,.path{grid-template-columns:1fr}.path::before{display:none}.step .n{margin-top:0}nav.top .links{display:none}.jd{padding:32px 24px}.inc ul,.form .g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none;transform:none}.bub{opacity:1;transform:none}.msg{animation:none}.typing span{animation:none}}
+</style></head><body>
+
+<header class="scene">
+ <svg class="land" viewBox="0 0 1440 880" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g class="sun"><circle cx="1060" cy="480" r="90" fill="#FFF3DC"/><circle cx="1060" cy="480" r="150" fill="#FFF3DC" opacity=".35"/></g>
+  <path d="M0 570 C220 510 380 550 560 520 S900 460 1100 510 1350 480 1440 500 V880 H0Z" fill="#C9D6BE"/>
+  <path d="M0 650 C260 600 420 650 640 610 S1000 570 1200 620 1380 600 1440 610 V880 H0Z" fill="#9FB494"/>
+  <path d="M0 740 C300 700 520 750 760 710 S1150 680 1440 710 V880 H0Z" fill="#6F8B66"/>
+  <path d="M520 880 C600 800 680 750 760 710" stroke="#E9DCC0" stroke-width="10" fill="none" opacity=".7"/>
+  <g fill="#5D7856"><path d="M180 650 l18 -60 18 60z"/><path d="M215 655 l14 -46 14 46z"/><path d="M1300 610 l16 -54 16 54z"/></g>
+ </svg>
+ <nav class="top" aria-label="Main">
+  <div class="brand"><b>DexAI</b><a class="by" href="/">by <span class="jw">jujulabs</span></a></div>
+  <div class="links"><a href="#work">See it work</a><a href="#job">What it handles</a><a href="#setup">How setup works</a><a href="#stories">Stories</a></div>
+  <a class="btn light" href="#book">Book a free setup call</a>
+ </nav>
+ <div class="copy">
+  <h1>Your work gets done before sunrise.</h1>
+  <p class="lede">A dedicated AI employee for solo founders and small teams of up to five, set up end to end and living in your WhatsApp, Telegram, Slack or Discord. It drafts, sorts and prepares. You approve with one tap.</p>
+  <div class="ctas"><a class="btn" href="#book">Book a free setup call</a><a class="btn light" href="#work">See it work</a></div>
+ </div>
+ <svg class="desk" viewBox="0 0 560 330" aria-hidden="true">
+  <rect x="40" y="170" width="480" height="18" rx="4" fill="#8A6A48"/><rect x="70" y="188" width="14" height="142" fill="#6E5338"/><rect x="476" y="188" width="14" height="142" fill="#6E5338"/>
+  <rect x="300" y="70" width="190" height="100" rx="8" fill="#2A332C"/><rect x="308" y="78" width="174" height="84" rx="4" fill="#F4F1E6"/>
+  <rect x="320" y="92" width="90" height="8" rx="4" fill="#9FB494"/><rect x="320" y="108" width="140" height="6" rx="3" fill="#D5D9CB"/><rect x="320" y="120" width="120" height="6" rx="3" fill="#D5D9CB"/><rect x="320" y="138" width="60" height="14" rx="7" fill="#2F4A34"/>
+  <path d="M280 170 h230 l-12 -8 h-206z" fill="#1E2520"/>
+  <rect x="150" y="130" width="34" height="40" rx="5" fill="#F4F1E6"/><path d="M184 140 q16 0 16 12 t-16 12" stroke="#F4F1E6" stroke-width="5" fill="none"/>
+  <path d="M158 122 q4 -10 0 -18 M170 122 q4 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+ </svg>
+ <div class="phone" aria-label="Morning messages from Dexter">
+  <p class="who">Dexter</p>
+  <p class="bub">Morning. 3 client replies are drafted and waiting in Gmail.</p>
+  <p class="bub">A new lead asked about pricing for a 15-person team. Logged and flagged.</p>
+  <p class="bub">Your Q2 deck is ready in Canva.</p>
+  <p class="bub me">Send the replies</p>
+ </div>
+</header>
+
+<section id="work"><div class="wrap">
+ <h2>Message it like a real hire.</h2>
+ <p class="sub">Six everyday jobs, played out the way they happen in your chat. Pick one, or let them run.</p>
+ <div class="work">
+  <div class="tasks" id="tasks"></div>
+  <div class="chat" aria-live="polite"><div class="head"><i>D</i><div>Dexter<small>Your AI employee</small></div></div><div id="thread" style="display:flex;flex-direction:column;gap:12px"></div></div>
+ </div>
+</div></section>
+
+<section id="job" style="padding-top:20px"><div class="wrap">
+ <h2>Its job description.</h2>
+ <p class="sub">Comes ready for everyday work on day one, with an optional focus on executive admin or sales.</p>
+ <div class="jd">
+  <div class="meta"><div><h3>Dexter, AI employee</h3><p>Full time, working 24/7 in its own private space</p></div>
+   <dl><dt>Reports to</dt><dd>You (owner approvals)</dd><dt>Team</dt><dd>You and up to 5 people</dd><dt>Works in</dt><dd>WhatsApp, Telegram, Slack, Discord</dd></dl></div>
+  <ol class="duties">
+   <li><b>Branded presentations</b><span>Pitch decks and client updates in Canva, Google Slides or clean web pages, in your exact colours and fonts.</span></li>
+   <li><b>Email and follow-ups</b><span>Summarises unread threads, drafts replies in your tone and waits for your OK before sending.</span></li>
+   <li><b>Calendar and morning briefs</b><span>Protects focus time, preps meeting notes and sends a tight daily summary in your chat.</span></li>
+   <li><b>Lead capture</b><span>Replies to Messenger and ad leads in seconds, logs details to your tracker and flags hot prospects.</span></li>
+   <li><b>Landing pages and simple tools</b><span>Builds promo pages, waitlist forms and internal trackers when you need something live fast.</span></li>
+   <li><b>Reports and spreadsheets</b><span>Turns rough notes and numbers into clean briefs, weekly updates and organised Google Sheets.</span></li>
+   <li><b>Competitor research</b><span>Compares competitors' pricing and positioning and drops one-page briefs onto your calendar.</span></li>
+   <li><b>Learns from feedback</b><span>Tell it once to make replies shorter and it remembers from then on.</span></li>
+   <li><b>Reminders and routines</b><span>One-off or recurring checks in plain language, synced to your timezone.</span></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="stance"><div class="wrap">
+ <ul class="nos"><li><span>No</span> guessing prices.</li><li><span>No</span> emails sent without your OK.</li><li><span>No</span> surprise bills.</li></ul>
+ <div><p>Hard rules stop it from guessing prices or sending anything you haven't approved, sensitive actions need the owner's OK, and a strict monthly AI budget cap means the bill never surprises you. There's a Pause button whenever you want it.</p><a class="btn light" href="#book">Book a free setup call</a></div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+ <h2>Set up in three steps.</h2>
+ <p class="sub">Hands-on with Julius from the kickoff call to the handover.</p>
+ <div class="path" style="margin-top:70px">
+  <div class="step"><div class="n">1</div><h3>Tell us how you work</h3><p>A short kickoff call captures your business, offers, tone, languages, brand look, and clear rules on what it can and cannot do.</p></div>
+  <div class="step"><div class="n">2</div><h3>We set up your private teammate</h3><p>Its own private space, separate from every other client, connected only to the folders, apps and chat channels you choose. Tested live with you on real tasks.</p></div>
+  <div class="step"><div class="n">3</div><h3>Just message it</h3><p>Talk in plain English, Taglish or Cebuano inside WhatsApp, Telegram, Slack or Discord. No complicated prompts or tech jargon.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap inc">
+ <div><h2>What your setup includes.</h2><p class="sub" style="margin-bottom:0">Your own dedicated teammate, trained on your brand, tested before it starts.</p></div>
+ <ul>
+  <li>Accesses only the folders and tools you approve</li><li>Works in WhatsApp, Telegram, Slack, Discord or Messenger</li>
+  <li>Pre-trained for decks, emails, calendar, research and sheets</li><li>Styled to your exact brand colours, fonts and voice</li>
+  <li>Trained on your SOPs, price lists and FAQs</li><li>Remembers your corrections and improves every week</li>
+  <li>Your own private setup, never shared across clients</li><li>Strict monthly AI budget limit</li>
+  <li>Hands-on setup, testing and onboarding with Julius</li><li>Optional dedicated work email for it</li>
+ </ul>
+</div></section>
+
+<section id="stories" style="padding-top:20px"><div class="wrap">
+ <h2>From the people it works for.</h2>
+ <p class="sub">A business owner, and the studio that built it.</p>
+ <div class="proof">
+  <div class="quote"><span class="av">S</span><div class="qb"><blockquote>"It handles all our incoming inquiries and paperwork, keeps track of our inventory, and even runs content and marketing through Facebook Lead Ads. Whenever a hot lead is ready, it notifies me right away so I only step in when it's time to close."</blockquote><div class="who"><b>Stanley</b>, business owner (sales, inventory and marketing)</div><div class="chips"><span>Inquiries and paperwork</span><span>Hot lead alerts</span><span>Inventory tracking</span><span>Facebook Lead Ads</span></div></div></div>
+  <div class="quote r"><span class="av" style="background:#3A2A12;color:#F4E2A1">J</span><div class="qb"><blockquote>"We built DexAI to solve our own bottleneck first. It runs our morning briefs, preps client updates, handles research, and keeps our engineering workflows moving without constant babysitting."</blockquote><div class="who"><b>Julius Baliling</b>, founder, jujulabs</div><div class="chips"><span>Morning briefs</span><span>Client research and decks</span><span>Runs our own studio</span></div></div></div>
+ </div>
+</div></section>
+
+<div class="close" id="book">
+ <form class="form" id="bookForm">
+  <h2>Hire your first AI employee.</h2>
+  <p>Tell us what you want off your plate and where your team chats. We'll map out your setup together.</p>
+  <div class="g">
+   <label>Your name<input name="name" required autocomplete="name"></label>
+   <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+   <label>Business<input name="business"></label>
+   <label>Preferred chat app<select name="app"><option>WhatsApp</option><option>Telegram</option><option>Slack</option><option>Discord</option><option>Messenger</option></select></label>
+   <label class="full">What should it handle first?<textarea name="tasks" placeholder="Inbox and calendar, leads, decks, reports…"></textarea></label>
+  </div>
+  <button class="btn" type="submit">Book my free setup call</button>
+ </form>
+ <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C260 70 420 120 640 80 S1000 40 1200 90 1380 70 1440 80 V220 H0Z" fill="#9FB494"/><path d="M0 170 C300 130 520 180 760 140 S1150 110 1440 140 V220 H0Z" fill="#6F8B66"/></svg>
+</div>
+<footer><div class="wrap"><span>DexAI by <a href="/">jujulabs</a>. Cagayan de Oro, Philippines.</span><span><a href="mailto:juliusbaliling25@gmail.com">juliusbaliling25@gmail.com</a></span></div></footer>
+
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// hero phone
+[...document.querySelectorAll('.bub')].forEach((e,i)=>R?e.classList.add('in'):setTimeout(()=>e.classList.add('in'),2200+i*700));
+// watch it work
+const T=[
+ ['Inbox and calendar','Replies drafted, focus time blocked','Summarize my unread client emails, draft replies in my tone, and block 2 hours tomorrow morning for deep work.','Done. Here\'s your summary across 3 client threads. I saved reply drafts in Gmail waiting for your approval before sending. Tomorrow 9:00 to 11:00 AM is now blocked as Deep Work.'],
+ ['Sales and leads','New leads answered in seconds','New Facebook lead just messaged asking for pricing for a 15-person team starting next month.','Handled. I replied within 12 seconds in your brand voice, asked about their team size and start date, logged the lead into your Google Sheet, and flagged them as ready for a quick close.'],
+ ['Presentations','Decks in your brand colours','Turn our Q2 performance notes into a 6-slide client update deck using our brand colors and fonts.','Your 6-slide Q2 deck is ready in Canva, styled with your exact brand colors, fonts and summary tables. I also saved a PDF copy into your shared Client Reports folder.'],
+ ['Web pages','Promo pages live fast','Put together a clean waitlist landing page for our new promo and save signups so our team can follow up.','Built and uploaded to a private preview link for your review. Every signup saves to your lead list, and it\'s ready to go live the moment you give the thumbs up.'],
+ ['Research','One-page briefs before meetings','Compare our top 4 local competitors\' pricing, positioning, and offers in a clean table before my 3 PM meeting.','Research brief is ready: a side-by-side table across all 4 competitors, 3 gaps we can own, and the 1-page summary attached to your 3 PM calendar invite.'],
+ ['Reminders','Routines that stick','Every Friday at 4 PM, remind me to review unpaid invoices and keep your summaries shorter from now on.','Got it. Recurring Friday 4:00 PM reminder saved, and I\'ll keep all my future summaries tighter and easier to scan.']];
+const box=document.getElementById('tasks'),th=document.getElementById('thread');let k=0,timers=[],loop;
+box.innerHTML=T.map((t,i)=>`<button class="task" data-i="${i}"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('');
+const bs=[...box.children];
+function play(i){k=i;timers.forEach(clearTimeout);timers=[];clearTimeout(loop);bs.forEach((b,j)=>b.classList.toggle('on',j===i));th.innerHTML='';
+ const add=(c,t)=>{const m=document.createElement('div');m.className='msg '+c;m.textContent=t;th.appendChild(m)};
+ add('u',T[i][2]);
+ if(R){add('d',T[i][3])}else{const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';
+  timers.push(setTimeout(()=>th.appendChild(ty),500));timers.push(setTimeout(()=>{ty.remove();add('d',T[i][3])},1700))}
+ loop=setTimeout(()=>play((i+1)%T.length),R?9000:7500)}
+bs.forEach((b,i)=>b.onclick=()=>play(i));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play(0);o.disconnect()}},{threshold:.3}).observe(th);
+// booking form → email
+document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nBusiness: ${f.get('business')}\nChat app: ${f.get('app')}\nFirst tasks: ${f.get('tasks')}`;
+ location.href=`mailto:juliusbaliling25@gmail.com?subject=${encodeURIComponent('DexAI setup call: '+(f.get('business')||f.get('name')))}&body=${encodeURIComponent(body)}`};
+})();
+</script>
+</body></html>

@@ -41,7 +41,7 @@ export function Rail() {
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r-2 border-[#3b2d1f]/20 bg-[#ede5d2]/95 px-5 py-6 lg:flex">
       <div>
         {/* Brand Wood Sign */}
-        <Link href="/#top" className="block">
+        <Link href="/" className="block" aria-label="Back to the jujulabs home page">
           <div className="raftel-frame-wood p-1.5">
             <div className="raftel-wood-plate flex items-center justify-between px-2.5 py-2">
               <div>

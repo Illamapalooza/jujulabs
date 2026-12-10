@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PocketShop · POS, admin app and storefront display by jujulabs</title><meta name="description" content="A POS, an admin app and a storefront display for small cafés and shops, made in your own brand. Every order walks into your shop window as a little scene."><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-icon.png">
+<meta property="og:title" content="PocketShop by jujulabs"><meta property="og:description" content="A POS, an admin app and a storefront display for small cafés and shops, made in your own brand."><meta property="og:url" content="https://jujulabs.co/pocketshop">
+<meta property="og:image" content="https://jujulabs.co/og-image.png"><meta property="og:site_name" content="jujulabs"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jujulabs.co/pocketshop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght,SOFT@9..144,300..800,100&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--field:#F4E2A1;--deep:#3A2A12;--ink:#251B0C;--cream:#FFFDF6;--mute:#6E5D3F;--paper:#FFFEFA;--wall:#FBF3E1;--wallD:#EADBB9;--awn:#5E7F57;--wood:#6E5338;--woodD:#4E3A26}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.field{background:var(--field);overflow:hidden;padding-bottom:60px}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1320px;margin:0 auto;padding:26px 40px}
+.brand{font:700 22px Fraunces,serif;font-variation-settings:"SOFT" 100}
+.btn{display:inline-block;background:var(--deep);color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.btn.out{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
+.btn:focus-visible,.key:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:40px;align-items:center}
+h1{font:800 clamp(56px,6.6vw,112px)/.88 Fraunces,serif;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.045em;margin:0 0 24px;color:var(--deep)}
+.lede{max-width:25em;color:var(--mute);font-size:18px;margin:0 0 26px}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.key{border:0;background:var(--cream);border-radius:14px;padding:12px 16px;font:600 15px "Schibsted Grotesk";color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(58,42,18,.25)}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(58,42,18,.25)}
+.glass{background:var(--woodD);padding:10px;border-radius:6px;box-shadow:inset 0 0 0 4px var(--wood)}
+.canopy{display:block;width:calc(100% + 64px);height:auto;margin:-8px -32px 6px;overflow:visible;position:relative;z-index:2}
+/* the shopfront: the hero object */
+.front{position:relative;padding-top:30px}
+.facade{position:relative;background:var(--wall);border-radius:14px 14px 0 0;padding:0 34px;box-shadow:inset 0 -18px 0 var(--wallD),0 40px 70px -40px rgba(58,42,18,.55)}
+.sign{width:max-content;margin:0 auto;transform:translateY(-50%);background:var(--deep);color:#F7EBCF;font:700 28px Fraunces,serif;font-variation-settings:"SOFT" 100;padding:10px 34px;border-radius:12px;box-shadow:0 4px 0 #241A0B}
+.awning{height:46px;margin:-14px -48px 0;background:repeating-linear-gradient(90deg,var(--awn) 0 52px,#FFF8EA 52px 104px);border-radius:8px 8px 0 0;position:relative;z-index:2;
+ -webkit-mask:radial-gradient(26px at 26px 100%,transparent 98%,#000) 0 0/52px 100%;mask:radial-gradient(26px at 26px 100%,transparent 98%,#000) 0 0/52px 100%}
+.bay{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:20px;align-items:end;padding:8px 0 36px}
+.arch{background:var(--woodD);padding:12px;border-radius:999px 999px 8px 8px;box-shadow:inset 0 0 0 4px var(--wood)}
+.arch .room{border-radius:999px 999px 4px 4px;overflow:hidden}
+.door{height:100%;min-height:220px;background:var(--wood);border-radius:46px 46px 0 0;position:relative;box-shadow:inset 0 0 0 7px var(--woodD)}
+.door::before{content:"";position:absolute;left:16px;right:16px;top:22px;height:70px;border-radius:30px 30px 4px 4px;background:#F6E7B8;opacity:.85}
+.door::after{content:"";position:absolute;right:16px;top:58%;width:9px;height:9px;border-radius:50%;background:#E8C873}
+.plant{position:absolute;bottom:0;left:-22px;width:60px}
+.step{height:14px;background:var(--wallD);margin:0 -20px;border-radius:0 0 6px 6px}
+/* the receipt, tucked in front */
+.receipt{position:absolute;z-index:5;right:-88px;bottom:-40px;width:190px;background:var(--paper);padding:18px 18px 10px;box-shadow:0 30px 40px -24px rgba(58,42,18,.6);font-size:13px;transform:rotate(3deg)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--paper) 6.5px) 0 0/12px 10px repeat-x}
+.receipt h2{font:700 16px Fraunces,serif;text-align:center;margin:0 0 8px}
+.lines{border-top:1.5px dashed #D9CDB0;border-bottom:1.5px dashed #D9CDB0;padding:6px 0;min-height:56px}
+.ln{display:flex;justify-content:space-between;padding:3px 0;animation:print .5s ease-out}
+@keyframes print{from{opacity:0;transform:translateY(-6px)}}
+.tot{display:flex;justify-content:space-between;font-weight:600;padding:8px 0 2px}
+/* ===== sections below the hero ===== */
+.sec{max-width:1240px;margin:0 auto;padding:120px 40px}
+.sec h2{font:700 clamp(36px,3.8vw,56px)/1.02 Fraunces,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.03em;margin:0 0 14px;color:var(--deep)}
+.sec .sub{color:var(--mute);max-width:34em;margin:0 0 54px;font-size:18px}
+/* how it works: guided steps + stacked outputs */
+.how{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid #EADBB9}
+.steps li{padding:18px 0 18px 28px;margin-left:-2px;border-left:2px solid transparent;cursor:pointer;color:var(--mute);transition:all .3s}
+.steps li b{display:block;font:600 22px Fraunces,serif;color:var(--deep);opacity:.55;transition:opacity .3s}
+.steps li.on{border-color:var(--deep);color:var(--ink)}.steps li.on b{opacity:1}
+.steps li:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.stack{position:relative;height:440px}
+.opt{position:absolute;left:0;right:0;margin:auto;width:84%;background:var(--paper);border-radius:22px;box-shadow:0 30px 60px -30px rgba(58,42,18,.45);padding:22px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s;transform-origin:top center}
+.opt h4{margin:0 0 12px;font:600 15px "Schibsted Grotesk";color:var(--mute)}
+.opt .scene{aspect-ratio:288/152;background:url(/products/assets/room-bg.png) center/cover;image-rendering:pixelated;border-radius:10px;position:relative}
+.opt .scene img{position:absolute;width:16%;bottom:6%;image-rendering:pixelated}
+.tk{display:flex;justify-content:space-between;border-top:1px dashed #D9CDB0;padding:8px 0;font-size:15px}
+.ready{display:flex;align-items:center;gap:16px;font:700 34px Fraunces,serif;color:var(--deep)}
+.ready span{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--field);font-size:26px}
+
+.stage2{position:relative;border-radius:26px;background:var(--deep);padding:14px;box-shadow:0 40px 70px -35px rgba(58,42,18,.55)}
+.stage2 .room{position:relative;width:100%;aspect-ratio:288/152;background:url(/products/assets/room-bg.png) center/100% 100%;image-rendering:pixelated;border-radius:14px;overflow:hidden}
+.stage2 .spr{position:absolute;width:16.6%;image-rendering:pixelated}
+#hBar{left:52%;top:38%}
+#hGuest{left:-20%;top:63%;transition:left 1.8s steps(14)}
+#hGuest.in{left:30%}#hGuest.out{left:-20%;transition:left 1.4s steps(10)}
+.tabl{position:absolute;left:4%;bottom:6%;width:40%;background:var(--paper);border-radius:14px;padding:12px;box-shadow:0 20px 30px -15px rgba(0,0,0,.5);font-size:13px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.tabl.hide{transform:translateY(30px);opacity:0}
+.tabl .keys2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.tabl .keys2 span{background:#F3ECD9;border-radius:8px;padding:7px 8px;font-weight:600;transition:transform .15s,background .15s}
+.tabl .keys2 span.tap{transform:scale(.92);background:var(--field)}
+.tabl .line{display:flex;justify-content:space-between;border-top:1px dashed #D9CDB0;padding-top:6px;opacity:0;transform:translateY(-6px);transition:all .4s}
+.tabl .line.show{opacity:1;transform:none}
+.toast{position:absolute;right:4%;top:8%;background:#5E7F57;color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(-10px);transition:all .4s}
+.toast.show{opacity:1;transform:none}
+.htag{position:absolute;left:26%;top:52%;background:#fff;font:600 12px system-ui;padding:3px 8px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .4s}
+.htag.show{opacity:1}
+.bubble{position:absolute;left:47%;top:14%;background:var(--field);color:var(--deep);font:700 20px Fraunces,serif;padding:10px 16px;border-radius:16px 16px 16px 4px;opacity:0;transform:scale(.6);transform-origin:bottom left;transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.bubble.show{opacity:1;transform:none}
+#hBar.hop{animation:hop .5s steps(4) 2}
+@keyframes hop{50%{transform:translateY(-14%)}}
+.cup{position:absolute;left:46%;top:56%;font-size:26px;opacity:0;transition:all .9s steps(8)}
+.cup.give{opacity:1;left:36%}
+.progress{display:flex;gap:6px;margin-top:12px}.progress i{flex:1;height:4px;border-radius:2px;background:rgba(255,253,246,.25);overflow:hidden}
+.progress i b{display:block;height:100%;width:0;background:var(--field)}
+.progress i.run b{width:100%;transition:width 4.2s linear}.progress i.done b{width:100%}
+
+
+/* bundle: three apps on one counter */
+.bundle .tabs{display:flex;gap:8px;margin:0 0 26px;flex-wrap:wrap}
+.bundle .tabs button{all:unset;cursor:pointer;padding:12px 20px;border-radius:999px;font-weight:600;font-size:16px;background:var(--paper);box-shadow:inset 0 0 0 1.5px #EADBB9;color:var(--deep)}
+.bundle .tabs button.on{background:var(--deep);color:var(--cream);box-shadow:none}
+.bundle .tabs button:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.bwrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);gap:50px;align-items:center}
+.counter-top{position:relative;padding:40px 30px 0;border-radius:24px;background:linear-gradient(180deg,#FBF3E1 0 78%,#C99A6A 78% 100%);min-height:470px;display:grid;place-items:end center}
+.counter-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 90px);border-radius:0 0 24px 24px}
+.dev{display:none;position:relative;z-index:2;margin-bottom:9%;animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+.dev.on{display:block}
+/* tablet POS */
+.tab-dev{width:560px;max-width:100%;background:#2A231A;border-radius:26px;padding:14px;box-shadow:0 30px 40px -20px rgba(40,25,10,.6)}
+.pos-ui{background:#FFFDF6;border-radius:14px;display:grid;grid-template-columns:1.4fr 1fr;min-height:300px;font-size:13px;overflow:hidden}
+.pos-ui .menu{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.pos-ui .menu span{background:#F4EAD2;border-radius:10px;padding:12px 10px;font-weight:600}
+.pos-ui .menu span small{display:block;font-weight:400;color:var(--mute)}
+.pos-ui .menu span.hot{background:var(--field)}
+.pos-ui .order{background:#F7F1E1;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pos-ui .order h5{margin:0 0 4px;font:700 15px Fraunces,serif}
+.pos-ui .row{display:flex;justify-content:space-between}
+.pos-ui .row.add{color:var(--mute);padding-left:10px;font-size:12px}
+.pos-ui .pay{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pos-ui .pay span{text-align:center;border-radius:8px;padding:8px 0;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1px #E6DAB9}
+.pos-ui .pay span.sel{background:var(--deep);color:var(--cream);box-shadow:none}
+.pos-ui .chg{display:flex;justify-content:space-between;font-weight:700;border-top:1.5px dashed #D9CDB0;padding-top:6px}
+/* laptop admin */
+.lap{width:640px;max-width:100%}
+.lap .scr{background:#2A231A;border-radius:16px 16px 4px 4px;padding:12px}
+.lap .base{height:16px;background:#BBA986;border-radius:0 0 18px 18px;margin:0 -30px;box-shadow:0 20px 30px -15px rgba(40,25,10,.5)}
+.adm{background:#FFFDF6;border-radius:8px;display:grid;grid-template-columns:130px 1fr;min-height:300px;font-size:12.5px;overflow:hidden}
+.adm nav{background:#F4EAD2;padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.adm nav span{padding:6px 8px;border-radius:7px;color:var(--mute)}.adm nav span.on{background:#fff;color:var(--deep);font-weight:600}
+.adm main{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+.adm h5{grid-column:1/-1;margin:0;font:700 17px Fraunces,serif}
+.adm .k{background:#F7F1E1;border-radius:10px;padding:10px}.adm .k b{display:block;font:800 22px Fraunces,serif}.adm .k span{color:var(--mute)}
+.adm .look{grid-column:1/-1;background:#F8E6DB;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.adm .look b{font-weight:600}
+.adm .mini{grid-column:1/-1;display:flex;align-items:end;gap:6px;height:56px}.adm .mini i{flex:1;background:var(--deep);border-radius:4px 4px 1px 1px;opacity:.8}
+/* display */
+.tv{width:620px;max-width:100%;background:#2A231A;border-radius:14px;padding:12px;box-shadow:0 30px 40px -20px rgba(40,25,10,.6)}
+.tv .room{position:relative;aspect-ratio:288/152;background:url(/products/assets/room-bg.png) center/100% 100%;image-rendering:pixelated;border-radius:6px;overflow:hidden}
+.tv .room img{position:absolute;width:16.6%;image-rendering:pixelated}
+.tv .stand{width:120px;height:26px;margin:0 auto;background:#3A2E20;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.binfo h3{font:700 30px Fraunces,serif;margin:0 0 6px;color:var(--deep)}
+.binfo .who2{color:var(--mute);margin:0 0 16px}
+.binfo ul{margin:0;padding:0;list-style:none}
+.binfo li{padding:9px 0 9px 26px;border-top:1px solid #EFE4C8;position:relative}
+.binfo li::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;border-radius:3px;background:#5E7F57}
+@media (max-width:1000px){.bwrap{grid-template-columns:1fr}.counter-top{min-height:380px}}
+
+.trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;align-items:end;position:relative;padding:40px 30px 0;border-radius:24px 24px 0 0;background:#FBF3E1}
+.trio .dev{display:block;margin:0;animation:none}
+.wood{height:30px;background:#C99A6A;border-radius:0 0 24px 24px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 90px);margin-bottom:34px}
+.trio .tab-dev,.trio .lap,.trio .tv{width:100%}
+.trio .pos-ui{font-size:10.5px;min-height:220px;grid-template-columns:1.25fr 1fr}
+.trio .pos-ui .menu span{padding:8px 7px}
+.trio .adm{font-size:10.5px;grid-template-columns:92px 1fr;min-height:230px}
+.trio .adm .k b{font-size:17px}
+.trio .lap .base{margin:0 -16px}
+.infos{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;padding:0 30px}
+.infos .binfo h3{font-size:26px}
+.infos .binfo li{font-size:15px;padding:7px 0 7px 24px}
+.infos .binfo li::before{top:14px}
+@media (max-width:1000px){.trio,.infos{grid-template-columns:1fr}}
+
+/* tailored to your brand */
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.shop{border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 50px -35px rgba(58,42,18,.5)}
+.shop .sg{align-self:center;font:700 22px Fraunces,serif;padding:8px 22px;border-radius:10px;margin-top:-4px}
+.shop .scr{aspect-ratio:288/140;background:url(/products/assets/room-bg.png) center/cover;image-rendering:pixelated;border-radius:12px;border:8px solid}
+.shop .keys3{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shop .keys3 span{border-radius:9px;padding:8px 10px;font-size:13px;font-weight:600}
+.shop .cap{font-size:14px;margin:2px 0 0}
+.b1{background:#FBF0C9}.b1 .sg{background:#3A2A12;color:#F7EBCF}.b1 .scr{border-color:#3A2A12}.b1 .keys3 span{background:#fff;color:#3A2A12}.b1 .keys3 span:first-child{background:#5E7F57;color:#fff}.b1 .cap{color:#6E5D3F}
+.b2{background:#FBE3E6}.b2 .sg{background:#B84B6A;color:#fff;font-style:italic}.b2 .scr{border-color:#B84B6A;filter:hue-rotate(-25deg) saturate(1.1)}.b2 .keys3 span{background:#fff;color:#7A2F45}.b2 .keys3 span:first-child{background:#B84B6A;color:#fff}.b2 .cap{color:#8A4A5C}
+.b3{background:#DCEBE6}.b3 .sg{background:#1F4D4A;color:#E6F2EE;letter-spacing:.06em}.b3 .scr{border-color:#1F4D4A;filter:hue-rotate(110deg) saturate(.8)}.b3 .keys3 span{background:#fff;color:#1F4D4A}.b3 .keys3 span:first-child{background:#1F4D4A;color:#fff}.b3 .cap{color:#3F6460}
+.brandlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.brandlist span{background:var(--paper);border:1.5px solid #EFE4C8;border-radius:999px;padding:8px 16px;font-size:15px;color:var(--deep)}
+@media (max-width:1000px){.brands{grid-template-columns:1fr}}
+/* features: café menu board */
+.board{position:relative;background:#2F3A2C;border-radius:18px;padding:46px 50px 50px;box-shadow:inset 0 0 0 12px #8C6440,inset 0 0 0 15px #6E5338,0 40px 70px -35px rgba(58,42,18,.6);display:block;
+ background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%)}
+.board .bh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;color:#F4E2A1;border-bottom:1.5px dashed rgba(244,226,161,.35);padding-bottom:14px;margin-bottom:-14px}
+.board .bh b{font:700 30px Fraunces,serif;font-variation-settings:"SOFT" 100}.board .bh span{font-size:15px;color:rgba(255,253,246,.6)}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:12px;padding:13px 14px;border-radius:12px;cursor:pointer;color:#FFFDF6;transition:background .2s}
+.mlist button:hover{background:rgba(255,253,246,.06)}
+.mlist button:focus-visible{outline:2px solid #F4E2A1;outline-offset:2px}
+.mlist button.on{background:rgba(244,226,161,.14)}
+.mlist .nm{font:600 23px Fraunces,serif;white-space:nowrap}
+.mlist .dots{flex:1;border-bottom:2px dotted rgba(255,253,246,.3);transform:translateY(-5px)}
+.mlist .val{font-weight:600;color:#F4E2A1;white-space:nowrap;font-size:16px}
+.mlist button.on .nm::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F4E2A1;margin-right:10px;transform:translateY(-4px)}
+.pin{position:relative;background:var(--paper);padding:30px 26px 26px;transform:rotate(2deg);box-shadow:0 30px 40px -24px rgba(0,0,0,.6);min-height:300px;display:flex;flex-direction:column;gap:8px}
+.pin::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--paper) 6.5px) 0 0/12px 10px repeat-x}
+.pin .clip{position:absolute;top:-16px;left:50%;width:16px;height:28px;margin-left:-8px;border-radius:4px;background:#C9B48C;box-shadow:inset 0 0 0 3px #A8936B}
+.pin h4{margin:0;font:700 26px Fraunces,serif;color:var(--deep)}
+.pin p{margin:0;color:var(--mute);font-size:16px}
+.pin .demo{margin-top:auto;border-radius:14px;background:#FBF4E2;padding:16px;font-size:15px;min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:10px;animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pin .demo b{font-weight:600;color:var(--ink)}
+@media (max-width:1000px){.board{grid-template-columns:1fr;padding:34px 28px}}
+
+.board .bh{margin:0 0 30px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px}
+.mi .top{display:flex;align-items:baseline;gap:10px;color:#FFFDF6}
+.mi .nm{font:600 22px Fraunces,serif;white-space:nowrap}
+.mi .dots{flex:1;border-bottom:2px dotted rgba(255,253,246,.3);transform:translateY(-5px)}
+.mi .val{font-weight:600;color:#F4E2A1;white-space:nowrap;font-size:14px}
+.mi p{color:rgba(255,253,246,.7);font-size:15px;margin:6px 0 12px}
+.mi .demo{background:#FFFEFA;border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--deep);display:flex;flex-direction:column;gap:6px;min-height:84px;justify-content:center;transform:rotate(-.6deg);box-shadow:0 14px 20px -12px rgba(0,0,0,.5)}
+.mi:nth-child(even) .demo{transform:rotate(.8deg)}
+.mi .demo b{font-weight:600}
+.mi .bars{height:40px}
+@media (max-width:1000px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.mgrid{grid-template-columns:1fr}}
+/* features: value grid */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vc{background:var(--paper);border:1.5px solid #EFE4C8;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:6px;min-height:290px}
+.vc>b{font:600 22px Fraunces,serif;color:var(--deep)}.vc .demo b{font-weight:600;color:var(--ink)}.vc p{margin:0;color:var(--mute);font-size:16px}
+.vc .demo{margin-top:auto;border-radius:14px;background:#FBF4E2;padding:14px;font-size:14px;min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.wifi{display:flex;align-items:center;gap:10px}.wifi s{color:var(--mute)}.pill{display:inline-block;background:var(--deep);color:var(--cream);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.pill.g{background:#5E7F57}
+.bars{display:flex;align-items:end;gap:6px;height:70px}.bars i{flex:1;background:var(--deep);border-radius:4px 4px 1px 1px;opacity:.85}
+.menu2 div{display:flex;justify-content:space-between}.menu2 em{font-style:normal;color:#5E7F57;font-weight:600}
+/* point of view: NO list first */
+.pov{background:var(--field)}
+.pov .sec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:70px;align-items:center}
+.nos{list-style:none;margin:0;padding:0}
+.nos li{font:800 clamp(34px,3.6vw,54px)/1.12 Fraunces,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.03em;color:var(--deep)}
+.nos li span{color:#B5432F}
+.pov p{color:var(--mute);font-size:19px;margin:0 0 16px}
+/* proof: statement-first */
+.quotes{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.q{background:var(--paper);border-radius:22px;padding:30px;border:1.5px solid #EFE4C8;display:flex;flex-direction:column;gap:22px}
+.q blockquote{margin:0;font:500 clamp(22px,2vw,30px)/1.25 Fraunces,serif;color:var(--deep)}
+.q.big blockquote{font-size:clamp(28px,2.6vw,40px)}
+.who{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mute);margin-top:auto}
+.who i{width:36px;height:36px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--deep)}
+.who b{color:var(--ink);font-weight:600}
+.tag{align-self:flex-start;background:#E9EEDB;color:#3F5E36;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+.line-wrap{position:relative;padding-top:40px}
+.string{position:absolute;left:-40px;right:-40px;top:22px;height:40px;border-top:2px solid #B9A57E;border-radius:50%}
+.tickets{display:flex;justify-content:center;gap:34px;align-items:flex-start;flex-wrap:wrap}
+.ticket{position:relative;width:300px;background:var(--paper);padding:30px 24px 26px;box-shadow:0 26px 40px -24px rgba(58,42,18,.5);transform-origin:top center;animation:sway 5s ease-in-out infinite alternate}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--paper) 6.5px) 0 0/12px 10px repeat-x}
+.ticket .clip{position:absolute;top:-20px;left:50%;width:16px;height:30px;margin-left:-8px;border-radius:4px;background:#8C6440;box-shadow:inset 0 0 0 3px #6E5338}
+.ticket .no{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-bottom:1.5px dashed #D9CDB0;padding-bottom:10px;margin-bottom:14px}
+.ticket blockquote{margin:0 0 18px;font:500 22px/1.3 Fraunces,serif;color:var(--deep)}
+.ticket.t1{transform:rotate(-3deg);margin-top:20px}.ticket.t2{transform:rotate(2deg);width:340px}.ticket.t2 blockquote{font-size:27px}.ticket.t3{transform:rotate(-1.5deg);margin-top:40px}
+@keyframes sway{from{rotate:-1deg}to{rotate:1deg}}
+.ticket .who{margin:0}
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}
+.pc{border-radius:22px;padding:32px;background:var(--paper);border:1.5px solid #EFE4C8;display:flex;flex-direction:column;gap:10px}
+.pc h3{margin:0;font:600 24px Fraunces,serif}.pc .amt{font:800 54px/1 Fraunces,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.03em}.pc .amt small{font:500 16px "Schibsted Grotesk";color:var(--mute)}
+.pc ul{margin:8px 0 18px;padding-left:20px;color:var(--mute)}.pc li{margin:4px 0}
+.pc.rec{background:var(--field);border-color:var(--field);box-shadow:0 30px 60px -30px rgba(58,42,18,.45);position:relative}
+.pc.rec .flag{position:absolute;top:-14px;right:26px;background:#5E7F57;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.pc .btn{align-self:flex-start;margin-top:auto}
+/* closing */
+.close{position:relative;overflow:hidden;background:#2E2A24;padding:0;min-height:640px;display:grid;place-items:center}
+.close .tex{position:absolute;inset:0;background:url(/products/assets/room-bg.png) center 60%/cover;image-rendering:pixelated}
+.close .tex::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,42,36,.15),rgba(46,42,36,.35))}
+.close .walker{position:absolute;bottom:6%;width:9%;image-rendering:pixelated;animation:stroll 14s steps(40) infinite}
+.close .walker.w2{animation-delay:-7s;width:8%}
+@keyframes stroll{from{left:-10%}to{left:105%}}
+.close .cta{z-index:2;position:relative;max-width:640px;margin:0 auto;background:var(--cream);border-radius:26px;padding:48px;text-align:center;box-shadow:0 40px 80px -30px rgba(30,20,8,.6)}
+.close h2{font:800 clamp(40px,4vw,62px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.035em;margin:0 0 14px}
+.close p{color:var(--mute);margin:0 0 26px}
+footer{background:var(--cream);padding:60px 40px 0;overflow:hidden}
+footer .links{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;color:var(--mute);font-size:15px;flex-wrap:wrap;gap:20px}
+footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.05em;color:var(--deep);margin:50px 0 -0.12em;white-space:nowrap;text-align:center}
+@media (max-width:1000px){.how,.pov .sec,.quotes,.prices{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr 1fr}.stack{height:420px}}
+@media (max-width:640px){.vgrid{grid-template-columns:1fr}}
+@media (max-width:1000px){.wrap,section{grid-template-columns:1fr}.receipt{position:relative;right:auto;bottom:auto;margin:30px auto 0;transform:none}.bay{grid-template-columns:1fr}.door{display:none}}
+@media (prefers-reduced-motion:reduce){.ln,.ticket,.close .walker{animation:none}}
+</style></head><body>
+<header class="field">
+ <nav><div class="brand">PocketShop</div><a class="btn out" href="#">Book a walkthrough</a></nav>
+ <div class="wrap">
+  <div>
+   <h1>Ring it up. Watch it happen.</h1>
+   <p class="lede">A POS, an admin app and a storefront display, made in your shop's own brand. Every order walks into your window as a little scene.</p>
+   <div class="keys" id="menu">
+    <button class="key" data-item="Spanish Latte" data-price="150">Spanish Latte</button>
+    <button class="key" data-item="Matcha" data-price="165">Matcha</button>
+    <button class="key" data-item="Oat Caramel" data-price="160">Oat Caramel</button>
+    <button class="key" data-item="Choco" data-price="145">Choco</button>
+   </div>
+   <a class="btn" href="#">Book a walkthrough</a>
+  </div>
+  <div class="front" aria-label="An illustrated café front; its arched window is the live storefront display">
+   <div class="facade">
+    <div class="sign">Corner Café</div>
+    <svg class="canopy" viewBox="0 0 1000 100" aria-hidden="true"><defs><filter id="cs" x="-5%" y="-20%" width="110%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#3A2A12" flood-opacity=".28"/></filter></defs><g filter="url(#cs)"><rect x="20" y="4" width="960" height="10" rx="5" fill="#3A2A12"/><polygon points="34.0,14 100.6,14 71.4,74 0.0,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="67.3" y1="14" x2="35.7" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M0.0,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M3.0,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="100.6,14 167.1,14 142.9,74 71.4,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="133.9" y1="14" x2="107.1" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M71.4,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M74.4,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="167.1,14 233.7,14 214.3,74 142.9,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="200.4" y1="14" x2="178.6" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M142.9,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M145.9,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="233.7,14 300.3,14 285.7,74 214.3,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="267.0" y1="14" x2="250.0" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M214.3,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M217.3,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="300.3,14 366.9,14 357.1,74 285.7,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="333.6" y1="14" x2="321.4" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M285.7,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M288.7,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="366.9,14 433.4,14 428.6,74 357.1,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="400.1" y1="14" x2="392.9" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M357.1,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M360.1,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="433.4,14 500.0,14 500.0,74 428.6,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="466.7" y1="14" x2="464.3" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M428.6,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M431.6,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="500.0,14 566.6,14 571.4,74 500.0,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="533.3" y1="14" x2="535.7" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M500.0,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M503.0,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="566.6,14 633.1,14 642.9,74 571.4,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="599.9" y1="14" x2="607.1" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M571.4,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M574.4,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="633.1,14 699.7,14 714.3,74 642.9,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="666.4" y1="14" x2="678.6" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M642.9,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M645.9,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="699.7,14 766.3,14 785.7,74 714.3,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="733.0" y1="14" x2="750.0" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M714.3,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M717.3,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="766.3,14 832.9,14 857.1,74 785.7,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="799.6" y1="14" x2="821.4" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M785.7,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M788.7,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="832.9,14 899.4,14 928.6,74 857.1,74" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><line x1="866.1" y1="14" x2="892.9" y2="74" stroke="#4A6844" stroke-width="1.5" opacity=".35"/><path d="M857.1,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M860.1,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#4A6844" stroke-width="1.5" opacity=".5"/><polygon points="899.4,14 966.0,14 1000.0,74 928.6,74" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><line x1="932.7" y1="14" x2="964.3" y2="74" stroke="#D9C9A6" stroke-width="1.5" opacity=".35"/><path d="M928.6,74 h71.4 v4 a35.7,20 0 0 1 -71.4,0 z" fill="#FFF8EA" stroke="#C9B48C" stroke-width="1.2"/><path d="M931.6,80 a32.7,14 0 0 0 65.4,0" fill="none" stroke="#D9C9A6" stroke-width="1.5" opacity=".5"/><polygon points="34,14 966,14 971,23 29,23" fill="#000" opacity=".12"/><line x1="0" y1="74" x2="1000" y2="74" stroke="#000" stroke-width="2" opacity=".12"/></g></svg>
+    <div class="bay">
+     <div class="glass"><div class="room" id="room"></div></div>
+     <div class="door" aria-hidden="true"></div>
+    </div>
+    <svg class="plant" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 60 C10 40 6 20 16 8 C24 26 28 40 30 60Z" fill="#6F8B4A"/><path d="M30 60 C48 42 54 24 46 10 C38 28 33 42 30 60Z" fill="#5E7F57" stroke="#4A6844" stroke-width="1.2"/><path d="M30 60 C26 40 30 22 34 14 C36 32 34 46 30 60Z" fill="#84A060"/><path d="M14 60 h32 l-5 30 h-22z" fill="#B9774A"/></svg>
+   </div>
+   <div class="step" aria-hidden="true"></div>
+   <div class="receipt" aria-live="polite"><h2>Counter 1</h2><div class="lines" id="lines"></div><div class="tot"><span>Total</span><span id="tot">₱0</span></div></div>
+  </div>
+ </div>
+</header>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+ <h2 id="how-h">From the counter to the window in three steps.</h2>
+ <p class="sub">Your staff work the way they already do. The display takes care of itself.</p>
+ <div class="how">
+  <ol class="steps" id="steps">
+   <li class="on" tabindex="0"><b>Ring it up</b>Tap the drink on the counter tablet. It works offline, so a Wi-Fi drop never stops a sale.</li>
+   <li tabindex="0"><b>A guest walks in</b>The order appears on your storefront display as a character with their ticket.</li>
+   <li tabindex="0"><b>Call it ready</b>One tap marks it done. The character picks up the drink and the customer knows it's theirs.</li>
+  </ol>
+  <div class="stage2" aria-label="Animated demo of the three steps">
+   <div class="room" id="hRoom">
+    <img class="spr" id="hBar" src="/products/assets/barista.png" alt="">
+    <img class="spr" id="hGuest" src="/products/assets/guest-cat.png" alt="">
+    <span class="htag" id="hTag">#14 Spanish Latte</span>
+    <span class="cup" id="hCup">☕</span>
+    <span class="bubble" id="hBub">#14 is ready!</span>
+    <span class="toast" id="hToast">Sent to display</span>
+    <div class="tabl" id="hTab"><div class="keys2"><span id="hKey">Spanish Latte</span><span>Matcha</span><span>Oat Caramel</span><span>Choco</span></div><div class="line" id="hLine"><span>#14 Spanish Latte</span><b>₱150</b></div></div>
+   </div>
+   <div class="progress" id="hProg"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+ </div>
+</section>
+<section class="sec bundle" id="bundle" aria-labelledby="bundle-h" style="padding-top:40px">
+ <h2 id="bundle-h">Three apps, one counter.</h2>
+ <p class="sub">PocketShop is a full shop system: the till your staff use, the admin app you run the shop from, and the display your customers watch.</p>
+ <div class="trio">
+  <div class="dev"><div class="tab-dev"><div class="pos-ui">
+    <div class="menu"><span class="hot">Spanish Latte<small>₱150</small></span><span>Strawberry Matcha<small>₱165</small></span><span>Oat Caramel<small>₱160</small></span><span>Signature Choco<small>₱145</small></span></div>
+    <div class="order"><h5>Current order</h5><div class="row"><span>Spanish Latte</span><span>₱150</span></div><div class="row add"><span>+ Oat milk</span><span>₱20</span></div><div class="row"><span>Ube Pandesal</span><span>₱85</span></div><div class="row add"><span>Stamp card: 7 of 10</span><span></span></div>
+     <div class="pay"><span class="sel">Cash</span><span>GCash</span><span>Card</span></div>
+     <div class="row"><span>Tendered</span><span>₱300</span></div><div class="chg"><span>Change</span><span>₱45</span></div></div>
+   </div></div></div>
+  <div class="dev"><div class="lap"><div class="scr"><div class="adm">
+    <nav><span class="on">Overview</span><span>Orders</span><span>Menu</span><span>Reports</span><span>Staff</span><span>Customers</span><span>Vouchers</span><span>Tills</span></nav>
+    <main><h5>Overview</h5><div class="k"><b>₱8,420</b><span>Sales today</span></div><div class="k"><b>63</b><span>Orders</span></div><div class="k"><b>18</b><span>Stamps given</span></div>
+     <div class="mini"><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:40%"></i></div>
+     <div class="look"><b>Needs a look</b><span>1 flagged order · 2 stamps to check · Till 2 shift still open</span></div></main>
+   </div></div><div class="base"></div></div></div>
+  <div class="dev"><div class="tv"><div class="room"><img src="/products/assets/barista.png" alt="" style="left:52%;top:38%"><img src="/products/assets/guest-cat.png" alt="" style="left:28%;top:63%"><img src="/products/assets/guest-panda.png" alt="" style="left:40%;top:63%"></div></div><div class="stand"></div></div>
+ </div>
+ <div class="wood" aria-hidden="true"></div>
+ <div class="infos">
+  <div class="binfo"><h3>POS app</h3><p class="who2">For your staff, on any Android tablet.</p><ul><li>Cash, GCash or card, change worked out</li><li>Staff PINs and till shifts</li><li>Loyalty stamps at the counter</li><li>Keeps selling offline</li></ul></div>
+  <div class="binfo"><h3>Admin app</h3><p class="who2">For you, from your phone or laptop.</p><ul><li>Today's sales and orders at a glance</li><li>Menu, prices and daily reports</li><li>Staff, customers, vouchers, tills</li><li>A "needs a look" list for anything odd</li></ul></div>
+  <div class="binfo"><h3>Storefront display</h3><p class="who2">For your customers, on any screen in the window.</p><ul><li>Every order walks in as a character</li><li>Shows what's being made and ready</li><li>Your interior and staff, drawn</li></ul></div>
+ </div>
+</section>
+<section class="sec" aria-labelledby="feat-h" style="padding-top:40px">
+ <h2 id="feat-h">Everything a one-counter shop needs.</h2>
+ <p class="sub">Six things every counter gets, each one shown doing its job.</p>
+ <div class="board">
+  <div class="bh"><b>On the menu</b><span>Every counter gets all six</span></div>
+  <div class="mgrid"><div class="mi"><div class="top"><span class="nm">Offline counter</span><span class="dots"></span><span class="val">never stops a sale</span></div><p>Orders queue on the tablet and sync when you're back online.</p><div class="demo"><div class="wifi"><s>Wi-Fi</s><span class="pill">3 orders queued</span></div><div class="wifi"><span>Back online</span><span class="pill g">Synced</span></div></div></div><div class="mi"><div class="top"><span class="nm">Your own data</span><span class="dots"></span><span class="val">stays on your tablet</span></div><p>Sales records live on your device, not our servers.</p><div class="demo"><div>Stored on: <b>Counter 1 (this tablet)</b></div><div>Shared with jujulabs: <b>nothing</b></div></div></div><div class="mi"><div class="top"><span class="nm">Your shop, drawn</span><span class="dots"></span><span class="val">as the display scene</span></div><p>We draw your interior and staff as the scene.</p><div class="demo"><div style="aspect-ratio:288/90;background:url(/products/assets/room-bg.png) center/cover;image-rendering:pixelated;border-radius:6px;margin:-4px -6px"></div></div></div><div class="mi"><div class="top"><span class="nm">Online orders</span><span class="dots"></span><span class="val">from your own link</span></div><p>Customers order ahead from your shop's own page.</p><div class="demo"><div class="menu2"><div><span>order.cornercafe.ph</span><em>open</em></div><div><span>Waiting at the counter</span><span class="pill">3 orders</span></div></div></div></div></div><div class="mi"><div class="top"><span class="nm">Daily reports</span><span class="dots"></span><span class="val">in the admin app</span></div><p>Sales, best sellers and till records.</p><div class="demo"><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:72%"></i></div><div>Best seller: <b>Spanish Latte</b></div></div></div><div class="mi"><div class="top"><span class="nm">Loyalty stamps</span><span class="dots"></span><span class="val">regulars come back</span></div><p>Stamps at the counter, vouchers when they redeem.</p><div class="demo"><div class="menu2"><div><span>Stamp card</span><span>●●●●●●●○○○</span></div><div><span>Reward at 10</span><em>Free drink</em></div></div></div></div></div>
+ </div>
+</section>
+<section class="sec" aria-labelledby="brand-h" style="padding-top:40px">
+ <h2 id="brand-h">Made in your brand, not ours.</h2>
+ <p class="sub">Every PocketShop is tailored to the business: your colours, your logo and fonts on the till and receipts, and your actual shop drawn as the display scene.</p>
+ <div class="brands">
+  <div class="shop b1"><span class="sg">Corner Café</span><div class="scr" role="img" aria-label="Corner Café display scene"></div><div class="keys3"><span>Spanish Latte</span><span>Matcha</span><span>Oat Caramel</span><span>Choco</span></div><p class="cap">Neighbourhood café: butter and moss green</p></div>
+  <div class="shop b2"><span class="sg">Rosa Bakery</span><div class="scr" role="img" aria-label="Rosa Bakery display scene"></div><div class="keys3"><span>Ube Ensaymada</span><span>Pan de Sal</span><span>Strawberry Roll</span><span>Calamansi Tart</span></div><p class="cap">Bakery: rose pink and an italic serif</p></div>
+  <div class="shop b3"><span class="sg">TEA ROOM</span><div class="scr" role="img" aria-label="Tea Room display scene"></div><div class="keys3"><span>Jasmine Milk Tea</span><span>Hojicha</span><span>Taro Latte</span><span>Brown Sugar</span></div><p class="cap">Tea house: deep teal and spaced capitals</p></div>
+ </div>
+ <div class="brandlist"><span>Your colours and logo</span><span>Your fonts on the till and receipts</span><span>Your menu and photos</span><span>Your interior and staff as the scene</span><span>Your own ordering link</span></div>
+ <p class="note">Sample shops for this preview.</p>
+</section>
+
+<div class="pov"><section class="sec" aria-labelledby="pov-h">
+ <ul class="nos" id="pov-h"><li><span>No</span> selling your data.</li><li><span>No</span> lost sales when the Wi-Fi drops.</li><li><span>No</span> cookie-cutter look.</li></ul>
+ <div><p>Your sales records belong to your shop, the counter keeps working offline, and every screen is designed around your brand instead of ours.</p><a class="btn" href="#">Book a walkthrough</a></div>
+</section></div>
+
+<section class="sec" aria-labelledby="proof-h">
+ <h2 id="proof-h">What the pilot shop says.</h2>
+ <p class="sub">Kennko Coffee in Butuan has run PocketShop since the pilot.</p>
+ <div class="line-wrap"><div class="string" aria-hidden="true"></div>
+ <div class="tickets">
+  <div class="ticket t1"><span class="clip"></span><div class="no"><span>Order #031</span><span>Offline counter</span></div><blockquote>"The Wi-Fi dropped on a Saturday rush and we didn't lose a single order."</blockquote><div class="who"><i>B</i><span><b>Barista</b>, Kennko Coffee</span></div></div>
+  <div class="ticket t2"><span class="clip"></span><div class="no"><span>Order #014</span><span>Storefront display</span></div><blockquote>"People wait outside to see their cat pick up the drink. The window does our marketing now."</blockquote><div class="who"><i>K</i><span><b>Owner</b>, Kennko Coffee</span></div></div>
+  <div class="ticket t3"><span class="clip"></span><div class="no"><span>Order #052</span><span>Online orders</span></div><blockquote>"Our regulars order ahead from our own link, and it actually looks like our shop."</blockquote><div class="who"><i>K</i><span><b>Owner</b>, Kennko Coffee</span></div></div>
+ </div></div>
+ <p class="note">Sample quotes for this preview. Replace with real pilot feedback before publishing.</p>
+</section>
+
+<section class="sec" aria-labelledby="price-h" style="padding-top:40px">
+ <h2 id="price-h">Simple monthly plans.</h2>
+ <p class="sub">Start with one counter. Add branches when you're ready.</p>
+ <div class="prices">
+  <div class="pc"><h3>Counter</h3><div class="amt">₱1,500<small> / month</small></div><ul><li>POS app on 1 tablet</li><li>Admin app</li><li>Your colours and logo across all three apps</li><li>Storefront display, standard scene</li></ul><a class="btn out" href="#">Start with Counter</a></div>
+  <div class="pc rec"><span class="flag">Most shops pick this</span><h3>Shop</h3><div class="amt">₱2,900<small> / month</small></div><ul><li>Everything in Counter</li><li>Your actual shop and staff drawn as the scene</li><li>Loyalty stamps and vouchers</li><li>Online ordering from your own link</li></ul><a class="btn" href="#">Start with Shop</a></div>
+ </div>
+ <p class="note">Sample prices for this preview.</p>
+</section>
+
+<div class="close"><div class="tex" aria-hidden="true"></div><img class="walker" src="/products/assets/guest-cat.png" alt="" aria-hidden="true"><img class="walker w2" src="/products/assets/guest-panda.png" alt="" aria-hidden="true">
+ <div class="cta"><h2>Let's draw your shop.</h2><p>A 20-minute walkthrough, then we sketch your interior as your first scene.</p><a class="btn" href="#">Book a walkthrough</a></div>
+</div>
+<footer><div class="links"><a href="/" style="color:inherit;text-decoration:none">PocketShop by <b style="font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.04em">jujulabs</b></a><span>Walkthrough</span><span>Pricing</span><span>Privacy</span><span>Contact</span></div><div class="giant" aria-hidden="true">PocketShop</div></footer>
+<script src="/products/assets/pos.js"></script>
+<script>
+let total=0;const lines=document.getElementById('lines'),tot=document.getElementById('tot');
+const shop=PocketShop({room:document.getElementById('room'),menu:document.getElementById('menu'),onOrder:o=>{
+ const l=document.createElement('div');l.className='ln';l.innerHTML=`<span>#${o.n} ${o.name}</span><span>₱${o.price}</span>`;lines.appendChild(l);
+ if(lines.children.length>3)lines.firstElementChild.remove();total+=+o.price;tot.textContent='₱'+total}});
+const r=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(()=>shop.order('Spanish Latte',150),r?0:800);setTimeout(()=>shop.order('Oat Caramel',160),r?0:2400);
+</script>
+
+<script>
+(()=>{const $=id=>document.getElementById(id),st=[...document.querySelectorAll('#steps li')],pr=[...document.querySelectorAll('#hProg i')];
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,timers=[],loop;
+const T=(f,ms)=>timers.push(setTimeout(f,R?0:ms));
+function reset(){timers.forEach(clearTimeout);timers=[];['hLine','hToast','hTag','hBub'].forEach(i=>$(i).classList.remove('show'));$('hKey').classList.remove('tap');$('hCup').classList.remove('give');$('hBar').classList.remove('hop');$('hTab').classList.remove('hide')}
+const acts=[
+ ()=>{$('hGuest').className='spr';T(()=>$('hKey').classList.add('tap'),500);T(()=>$('hKey').classList.remove('tap'),750);T(()=>$('hLine').classList.add('show'),900);T(()=>$('hToast').classList.add('show'),1500)},
+ ()=>{$('hTab').classList.add('hide');$('hGuest').className='spr';T(()=>$('hGuest').classList.add('in'),200);T(()=>$('hTag').classList.add('show'),2100)},
+ ()=>{$('hTab').classList.add('hide');$('hGuest').className='spr in';$('hTag').classList.add('show');T(()=>$('hBar').classList.add('hop'),200);T(()=>$('hBub').classList.add('show'),600);T(()=>$('hCup').classList.add('give'),1100);T(()=>{$('hTag').classList.remove('show');$('hCup').classList.remove('give');$('hGuest').className='spr out'},2700)}];
+function show(n,auto){k=n;reset();st.forEach((s,i)=>s.classList.toggle('on',i===n));
+ pr.forEach((p,i)=>{p.className=i<n?'done':'';});requestAnimationFrame(()=>requestAnimationFrame(()=>pr[n].className='run'));acts[n]();
+ clearTimeout(loop);loop=setTimeout(()=>show((n+1)%3,true),R?6000:4400)}
+st.forEach((s,i)=>{s.onclick=()=>show(i);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}}});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){show(0);o.disconnect()}},{threshold:.4}).observe($('hRoom'));})();
+</script>
+
+
+
+
+</body></html>
