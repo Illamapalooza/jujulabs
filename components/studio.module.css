@@ -248,13 +248,15 @@
   .actions .btnGhost { display: none; }
   .wrap { padding: 0 20px; }
   .btn { white-space: nowrap; }
-  .hero { padding-top: 48px; padding-bottom: 64px; }
+  .hero { padding-top: 28px; padding-bottom: 64px; }
   .town, .contactBlock { padding: 32px; }
-  .cubeStage { max-width: 380px; width: 100%; margin: 24px auto 0; aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .cubeStage::before { inset: 0 10% auto; aspect-ratio: 1; }
-  .cubeStage::after { display: none; }
-  .cubeSvg { width: 72%; margin: 24px 0 18px; }
-  .note { position: static; max-width: none; width: 100%; }
+  /* phones and tablets: the cube leads the hero, so the intro cube lands on screen and flows into the page */
+  .hero { gap: 20px; }
+  .cubeStage { display: contents; }
+  .cubeStage::before, .cubeStage::after { display: none; }
+  .hero { background: radial-gradient(circle at 50% calc(28px + min(26vw, 120px) + 10px), var(--butter) 0, rgba(244, 226, 161, 0.4) min(22vw, 110px), transparent min(36vw, 175px)) no-repeat; }
+  .cubeSvg { order: -1; justify-self: center; width: min(52vw, 240px); margin: 10px auto 18px; }
+  .note { order: 2; position: static; max-width: none; width: 100%; box-sizing: border-box; }
   .leaders { display: none; }
   .meanings > div { grid-template-columns: 1fr; gap: 4px; }
 }

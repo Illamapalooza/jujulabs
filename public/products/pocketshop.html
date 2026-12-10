@@ -327,6 +327,37 @@ footer .giant{font:800 clamp(90px,17vw,280px)/.8 Fraunces,serif;font-variation-s
 @keyframes hdbob{50%{scale:1 1.03}}
 img[src*="-hd.png"]{image-rendering:auto!important}
 @media (prefers-reduced-motion:reduce){.sprite{animation:none!important}}
+
+/* ===== phones (390px class) ===== */
+@media (max-width:640px){
+ nav{padding:18px 20px;gap:12px}
+ nav a.btn,nav .btn,nav button{white-space:nowrap;padding:10px 16px;font-size:14px}
+ .trio{padding:24px 14px 0;gap:22px}
+ .trio .dev{max-width:100%;min-width:0}
+ .board{padding:28px 16px 30px;box-shadow:inset 0 0 0 8px #8C6440,inset 0 0 0 10px #6E5338,0 30px 50px -30px rgba(58,42,18,.6)}
+ .mgrid{grid-template-columns:minmax(0,1fr)}
+ .mi,.mi *{min-width:0}
+ .mi .top{flex-wrap:wrap}
+ .mlist .nm{font-size:19px;white-space:normal}
+ .board .bh{flex-wrap:wrap;gap:6px}
+ .board .bh b{font-size:24px}
+ footer{padding:44px 20px 0}
+ footer .giant{font-size:13.5vw;margin-top:36px}
+ .trio .pos-ui{grid-template-columns:1fr 1fr;font-size:9px;min-height:0}
+ .trio .pos-ui .menu span{padding:6px 5px}
+ .trio .adm{grid-template-columns:64px 1fr;font-size:9px;min-height:0}
+ .trio .adm .k b{font-size:14px}
+ .shopx{padding:18px}
+ .receipt{max-width:300px}
+ .stage2{padding:8px;border-radius:18px}
+ .tabl{width:46%;padding:6px;border-radius:9px;font-size:9px;bottom:5%}
+ .tabl .keys2{gap:3px;margin-bottom:4px}
+ .tabl .keys2 span{padding:3px 5px;border-radius:5px}
+ .tabl .line{padding-top:3px}
+ .toast{font-size:10px;padding:4px 9px}
+ .htag{font-size:9px;padding:2px 5px}
+ .bubble{font-size:13px;padding:5px 9px}
+}
 </style></head><body>
 <header class="field">
  <nav><a class="brand" href="/pocketshop" style="display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="/products/icons/pocketshop-icon.svg" width="34" height="34" alt="" style="image-rendering:pixelated;border-radius:7px">PocketShop</a><a class="btn out" href="#">Book a walkthrough</a></nav>
