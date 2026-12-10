@@ -85,6 +85,9 @@
 .product h3 { font-family: var(--font-bricolage), sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
 .product p { margin: 0; font-size: 16px; }
 .product .go { margin-top: auto; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.pIcon { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 10px 20px -12px rgba(58, 42, 18, 0.5); }
+.pixel { image-rendering: pixelated; }
+.pOsIcon { object-fit: cover; object-position: 50% 40%; border: 2px solid #f4e2a1; }
 .pDex { background: #e6eedf; }
 .pShop { background: var(--butter); }
 .pOs { background: var(--deep); color: var(--cream); }
