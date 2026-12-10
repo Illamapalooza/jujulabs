@@ -154,6 +154,15 @@ body{overflow-x:hidden}
  nav.top .by{display:none}
  nav.top .btn{flex:none}
 }
+
+/* ===== the Focus: room for the AI character ===== */
+section,footer,.close{position:relative}
+.fstop{position:absolute;right:max(24px,calc((100vw - 1200px) / 2));top:0;width:280px;height:280px;pointer-events:none}
+.hero-stop{right:calc(6% + min(560px,46vw) * .31);bottom:0;top:auto;width:calc(min(560px,46vw) * .51);height:calc(min(560px,46vw) * .51);z-index:3}
+.close-stop{right:-40px;top:auto;bottom:40px;width:300px;height:300px}
+footer .fstop{top:-30px;width:170px;height:170px}
+@media (min-width:981px){section .wrap>h2,section .wrap>.sub{max-width:calc(100% - 300px)}.stance .wrap,.inc{padding-right:300px;box-sizing:border-box}[data-focus-stop=approve],[data-focus-stop=clipboard]{top:50%;margin-top:-140px}}
+@media (max-width:980px){.fstop{inset:0;width:100%;height:100%}.hero-stop{position:relative;inset:auto;display:block;width:230px;height:230px;margin:10px auto 0}}
 </style></head><body>
 
 <header class="scene">
@@ -175,20 +184,9 @@ body{overflow-x:hidden}
   <p class="lede">DexAI is the platform for creating your own AI employee. Name it, train it on your business and brand, and put it to work in your WhatsApp, Telegram, Slack or Discord. It drafts, sorts and prepares. You approve with one tap.</p>
   <div class="ctas"><a class="btn" href="#book">Book a free setup call</a><a class="btn light" href="#work">See it work</a></div>
  </div>
- <svg class="desk" viewBox="0 0 560 330" aria-hidden="true">
+ <span class="fstop hero-stop" data-focus-stop="desk" aria-hidden="true"></span><svg class="desk" viewBox="0 0 560 330" aria-hidden="true">
   <rect x="40" y="170" width="480" height="18" rx="4" fill="#8A6A48"/><rect x="70" y="188" width="14" height="142" fill="#6E5338"/><rect x="476" y="188" width="14" height="142" fill="#6E5338"/>
-  <g aria-label="Mira, an illustrated AI employee, working at the desk">
-   <rect x="196" y="150" width="58" height="10" rx="4" fill="#6E5338"/><rect x="221" y="160" width="8" height="40" fill="#6E5338"/>
-   <path d="M206 170V112a20 20 0 0 1 40 0V170Z" fill="#2F4A34"/>
-   <path d="M226 96v12" stroke="#C98B5E" stroke-width="9" stroke-linecap="round"/>
-   <circle cx="226" cy="76" r="17" fill="#C98B5E"/>
-   <path d="M209 74a17 17 0 0 1 34-2c-6-6-15-7-21-4-5 3-10 4-13 6z" fill="#2A1E12"/>
-   <path d="M241 70c4 6 4 16 0 22" stroke="#2A1E12" stroke-width="6" stroke-linecap="round"/>
-   <circle cx="232" cy="79" r="1.8" fill="#2A1E12"/>
-   <path d="M240 118c18 8 34 22 58 38" stroke="#2F4A34" stroke-width="13" stroke-linecap="round"/>
-   <path d="M286 150l18 8" stroke="#C98B5E" stroke-width="8" stroke-linecap="round"/>
-   <g fill="#F1C27B"><path d="M262 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="279" cy="58" r="3"/></g>
-  </g>
+  
   <rect x="300" y="70" width="190" height="100" rx="8" fill="#2A332C"/><rect x="308" y="78" width="174" height="84" rx="4" fill="#F4F1E6"/>
   <rect x="320" y="92" width="90" height="8" rx="4" fill="#9FB494"/><rect x="320" y="108" width="140" height="6" rx="3" fill="#D5D9CB"/><rect x="320" y="120" width="120" height="6" rx="3" fill="#D5D9CB"/><rect x="320" y="138" width="60" height="14" rx="7" fill="#2F4A34"/>
   <path d="M280 170 h230 l-12 -8 h-206z" fill="#1E2520"/>
@@ -204,7 +202,7 @@ body{overflow-x:hidden}
  </div>
 </header>
 
-<section id="work"><div class="pop r" style="top:150px"><svg viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg" class="pop-fig" aria-hidden="true"><ellipse cx="130" cy="470" rx="78" ry="10" fill="rgba(31,42,36,.12)"/><path d="M106 270L100 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><path d="M154 270L160 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><ellipse cx="94" cy="458" rx="28" ry="13" fill="#F1C27B"/><ellipse cx="166" cy="458" rx="28" ry="13" fill="#F1C27B"/><path d="M90 124Q130 108 170 124L182 276Q130 290 78 276Z" fill="#2F4A34"/><path d="M122 102v26" stroke="#C98B5E" stroke-width="18" stroke-linecap="round"/><circle cx="130" cy="74" r="34" fill="#C98B5E"/><path d="M95 72a35 35 0 0 1 70-6c-12-12-30-14-42-7-10 6-19 8-28 13z" fill="#2A1E12"/><path d="M160 64c8 12 8 30 0 44" stroke="#2A1E12" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="142" cy="76" r="3.4" fill="#1E1610"/><path d="M134 92q8 6 16 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-8 140 210)"><rect x="104" y="160" width="78" height="100" rx="10" fill="#2A332C"/><rect x="111" y="168" width="64" height="84" rx="5" fill="#FBE7CF"/><rect x="118" y="178" width="36" height="6" rx="3" fill="#6F8B66"/><rect x="118" y="192" width="48" height="5" rx="2.5" fill="#C9D6BE"/><rect x="118" y="203" width="42" height="5" rx="2.5" fill="#C9D6BE"/><rect x="118" y="220" width="26" height="12" rx="6" fill="#2F4A34"/></g><path d="M94 138C80 170 92 200 112 214" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="114" cy="216" r="12" fill="#C98B5E"/><path d="M168 138C182 172 176 206 160 222" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="158" cy="224" r="12" fill="#C98B5E"/><g fill="#F1C27B"><path d="M196 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="222" cy="134" r="5"/></g></svg></div><div class="wrap">
+<section id="work"><span class="fstop" data-focus-stop="phone" aria-hidden="true"></span><div class="wrap">
  <h2>Message it like a teammate.</h2>
  <p class="sub">Six everyday jobs, played out the way they happen in your chat. In this demo the AI employee is called Mira; yours gets whatever name you give it.</p>
  <div class="work">
@@ -213,7 +211,7 @@ body{overflow-x:hidden}
  </div>
 </div></section>
 
-<section id="job" style="padding-top:20px"><div class="pop l" style="top:60px"><svg viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg" class="pop-fig" aria-hidden="true"><ellipse cx="130" cy="470" rx="78" ry="10" fill="rgba(31,42,36,.12)"/><path d="M106 270L100 448" stroke="#2F4A34" stroke-width="36" stroke-linecap="round"/><path d="M154 270L160 448" stroke="#2F4A34" stroke-width="36" stroke-linecap="round"/><ellipse cx="94" cy="458" rx="28" ry="13" fill="#6F8B66"/><ellipse cx="166" cy="458" rx="28" ry="13" fill="#6F8B66"/><path d="M96 138C86 180 84 220 86 250" stroke="#F1C27B" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="86" cy="256" r="12" fill="#8D5A3B"/><path d="M90 124Q130 108 170 124L182 276Q130 290 78 276Z" fill="#F1C27B"/><path d="M122 102v26" stroke="#8D5A3B" stroke-width="18" stroke-linecap="round"/><circle cx="130" cy="74" r="34" fill="#8D5A3B"/><path d="M96 70c0-22 16-34 34-34s34 12 34 30c-14-9-32-11-48-6-9 3-15 6-20 10z" fill="#1E1610"/><path d="M136 76q6-5 12 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M132 92q9 7 18 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 138C186 170 184 196 160 200" stroke="#F1C27B" stroke-width="26" stroke-linecap="round" fill="none"/><rect x="138" y="178" width="30" height="34" rx="6" fill="#FCFCF8"/><path d="M168 186q14 0 14 10t-14 10" stroke="#FCFCF8" stroke-width="6" fill="none"/><path d="M146 168q4-10 0-18M158 168q4-10 0-18" stroke="#9FB494" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="152" cy="200" r="12" fill="#8D5A3B"/></svg></div><div class="wrap">
+<section id="job" style="padding-top:20px"><span class="fstop" data-focus-stop="tablet" aria-hidden="true"></span><div class="wrap">
  <h2>What your AI employee can do.</h2>
  <p class="sub">Comes ready for everyday work on day one, with an optional focus on executive admin or sales.</p>
  <div class="jd">
@@ -233,12 +231,12 @@ body{overflow-x:hidden}
  </div>
 </div></section>
 
-<section class="stance"><div class="wrap">
+<section class="stance"><span class="fstop" data-focus-stop="approve" aria-hidden="true"></span><div class="wrap">
  <ul class="nos"><li><span>No</span> guessing prices.</li><li><span>No</span> emails sent without your OK.</li><li><span>No</span> surprise bills.</li></ul>
  <div><p>Hard rules stop it from guessing prices or sending anything you haven't approved, sensitive actions need the owner's OK, and a strict monthly AI budget cap means the bill never surprises you. There's a Pause button whenever you want it.</p><a class="btn light" href="#book">Book a free setup call</a></div>
 </div></section>
 
-<section id="setup"><div class="wrap">
+<section id="setup"><span class="fstop" data-focus-stop="gear" aria-hidden="true"></span><div class="wrap">
  <h2>Set up in three steps.</h2>
  <p class="sub">Hands-on with Julius from the kickoff call to the handover.</p>
  <div class="path" style="margin-top:70px">
@@ -248,7 +246,7 @@ body{overflow-x:hidden}
  </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap inc">
+<section style="padding-top:0"><span class="fstop" data-focus-stop="clipboard" aria-hidden="true"></span><div class="wrap inc">
  <div><h2>What your setup includes.</h2><p class="sub" style="margin-bottom:0">Your own dedicated teammate, trained on your brand, tested before it starts.</p></div>
  <ul>
   <li>Accesses only the folders and tools you approve</li><li>Works in WhatsApp, Telegram, Slack, Discord or Messenger</li>
@@ -259,7 +257,7 @@ body{overflow-x:hidden}
  </ul>
 </div></section>
 
-<section id="stories" style="padding-top:20px"><div class="wrap">
+<section id="stories" style="padding-top:20px"><span class="fstop" data-focus-stop="heart" aria-hidden="true"></span><div class="wrap">
  <h2>From the people it works for.</h2>
  <p class="sub">A business owner, and the studio that built it.</p>
  <div class="proof">
@@ -268,7 +266,7 @@ body{overflow-x:hidden}
  </div>
 </div></section>
 
-<div class="close" id="book"><div class="pop r" style="bottom:120px;width:320px"><svg viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg" class="pop-fig" aria-hidden="true"><ellipse cx="130" cy="470" rx="78" ry="10" fill="rgba(31,42,36,.12)"/><path d="M106 270L100 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><path d="M154 270L160 448" stroke="#3B4A3E" stroke-width="36" stroke-linecap="round"/><ellipse cx="94" cy="458" rx="28" ry="13" fill="#F1C27B"/><ellipse cx="166" cy="458" rx="28" ry="13" fill="#F1C27B"/><path d="M96 138C86 180 84 220 88 252" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="88" cy="258" r="12" fill="#C98B5E"/><path d="M90 124Q130 108 170 124L182 276Q130 290 78 276Z" fill="#2F4A34"/><path d="M122 102v26" stroke="#C98B5E" stroke-width="18" stroke-linecap="round"/><circle cx="130" cy="74" r="34" fill="#C98B5E"/><path d="M95 72a35 35 0 0 1 70-6c-12-12-30-14-42-7-10 6-19 8-28 13z" fill="#2A1E12"/><path d="M160 64c8 12 8 30 0 44" stroke="#2A1E12" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="142" cy="76" r="3.4" fill="#1E1610"/><path d="M134 92q8 6 16 0" stroke="#1E1610" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 136C190 110 200 80 196 50" stroke="#2F4A34" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="196" cy="40" r="13" fill="#C98B5E"/><path d="M214 26q8 6 6 16M222 18q12 10 8 26" stroke="#F1C27B" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#F1C27B"><path d="M196 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="222" cy="134" r="5"/></g></svg></div>
+<div class="close" id="book"><span class="fstop close-stop" data-focus-stop="wave" aria-hidden="true"></span>
  <form class="form" id="bookForm">
   <h2 aria-label="Create your own AI employee, teammate, partner or assistant.">Create your own AI <span class="rot" aria-hidden="true"><span id="rotWord">employee.</span></span></h2>
   <p>Tell us what you want off your plate and where your team chats. We'll map out your setup together.</p>
@@ -283,7 +281,7 @@ body{overflow-x:hidden}
  </form>
  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C260 70 420 120 640 80 S1000 40 1200 90 1380 70 1440 80 V220 H0Z" fill="#9FB494"/><path d="M0 170 C300 130 520 180 760 140 S1150 110 1440 140 V220 H0Z" fill="#6F8B66"/></svg>
 </div>
-<footer><div class="wrap"><span style="display:inline-flex;align-items:center;gap:8px"><img src="/products/icons/dexai-icon.svg" width="22" height="22" alt="" style="border-radius:5px">DexAI by <a href="/">jujulabs</a>. Cagayan de Oro, Philippines.</span><span><a href="mailto:juliusbaliling25@gmail.com">juliusbaliling25@gmail.com</a></span></div></footer>
+<footer><span class="fstop" data-focus-stop="bye" aria-hidden="true"></span><div class="wrap"><span style="display:inline-flex;align-items:center;gap:8px"><img src="/products/icons/dexai-icon.svg" width="22" height="22" alt="" style="border-radius:5px">DexAI by <a href="/">jujulabs</a>. Cagayan de Oro, Philippines.</span><span><a href="mailto:juliusbaliling25@gmail.com">juliusbaliling25@gmail.com</a></span></div></footer>
 
 <script>
 (()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -320,4 +318,6 @@ document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const f=new 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 setInterval(()=>{w.classList.add('out');setTimeout(()=>{i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('out');w.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove('in')))},350)},2200);})();
 </script>
+<script src="/products/assets/focus.js"></script>
+<script src="/products/assets/focus-dexai.js"></script>
 </body></html>
