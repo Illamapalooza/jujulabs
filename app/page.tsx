@@ -144,20 +144,20 @@ export default function StudioHome() {
                 <span>the box</span>
               </div>
               <div className={s.products}>
-                <Link href="/dexai" className={`${s.product} ${s.pDex}`}>
+                <a href="/dexai" className={`${s.product} ${s.pDex}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/products/icons/dexai-icon.svg" alt="DexAI icon" width={56} height={56} className={s.pIcon} />
                   <h3>DexAI</h3>
                   <p>The platform for creating your own AI employee: name it, train it on your business and put it to work in WhatsApp, Telegram, Slack or Discord.</p>
                   <span className={s.go}>See DexAI</span>
-                </Link>
-                <Link href="/pocketshop" className={`${s.product} ${s.pShop}`}>
+                </a>
+                <a href="/pocketshop" className={`${s.product} ${s.pShop}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/products/icons/pocketshop-icon.svg" alt="PocketShop icon" width={56} height={56} className={`${s.pIcon} ${s.pixel}`} />
                   <h3>PocketShop</h3>
                   <p>A POS, an admin app and a storefront display for small cafés and shops, made in the shop&apos;s own brand.</p>
                   <span className={s.go}>See PocketShop</span>
-                </Link>
+                </a>
                 <a href="#raftel" data-open-raftel className={`${s.product} ${s.pOs}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/raftel-town-preview.png" alt="" width={56} height={56} className={`${s.pIcon} ${s.pixel} ${s.pOsIcon}`} />

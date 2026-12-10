@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type TaskItem = {
@@ -167,13 +166,13 @@ export function DexAIPlaybookClient() {
       <header className="sticky top-0 z-30 border-b border-[#E7E5E0] bg-[#FAF9F6]/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-3.5">
           <div className="flex items-baseline gap-2">
-            <Link
+            <a
               href="/dexai"
               className="text-2xl tracking-tight text-[#18181B]"
               style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
             >
               DexAI
-            </Link>
+            </a>
             <span className="text-xs text-[#8A8A8E]">Operating Playbook · Internal</span>
           </div>
           <nav className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#52525B]">
@@ -183,12 +182,12 @@ export function DexAIPlaybookClient() {
             <a href="#ops" className="hover:text-[#18181B]">Weekly Ops</a>
             <a href="#backlog" className="hover:text-[#18181B]">Improvements</a>
             <a href="#pitch" className="hover:text-[#18181B]">Pitch Script</a>
-            <Link
+            <a
               href="/dexai"
               className="rounded-full border border-[#E7E5E0] bg-white px-3 py-1 text-[#18181B] hover:bg-[#F4F2EE]"
             >
               Public Page →
-            </Link>
+            </a>
           </nav>
         </div>
       </header>
