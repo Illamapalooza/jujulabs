@@ -6,6 +6,7 @@ import { RaftelConsole } from "@/components/raftel-console";
 import { IntroCurtain } from "@/components/intro-curtain";
 import { ServicesCube, TwoJs } from "@/components/home-blocks";
 import { HeroCube } from "@/components/hero-cube";
+import { JJ } from "@/components/jj";
 
 const mail = `mailto:${socials.email}?subject=Project%20inquiry`;
 
@@ -24,10 +25,15 @@ function DotGlyph({ lit }: { lit: "in" | "out" }) {
 
 const roleText = (role: string) => role.split(" · ").join(", ");
 
+/** Which form the travelling cube takes beside each client. */
+const cubeForm = (name: string) =>
+  /tiger/i.test(name) ? "parcel" : /nurture/i.test(name) ? "sprout" : /zeta/i.test(name) ? "tower" : /kennko/i.test(name) ? "cafe" : "brand";
+
 export default function StudioHome() {
   return (
     <div className={s.page} id="top">
       <IntroCurtain />
+      <JJ />
       <header className={s.header}>
         <div className={`${s.wrap} ${s.headerInner}`}>
           <Link href="/" className={s.brandLink} aria-label="jujulabs home">
@@ -94,6 +100,7 @@ export default function StudioHome() {
             <div className={s.blocks}>
               {clients.map((c, i) => (
                 <article key={c.name} className={s.block}>
+                  <span className={s.cubeSpot} data-cube-stop={cubeForm(c.name)} data-cube-bias={i % 2 ? 0.62 : 0.38} aria-hidden="true" />
                   <div className={s.blockTop}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={c.logo} alt={c.logoAlt} />
@@ -129,6 +136,7 @@ export default function StudioHome() {
         <section id="lab" className={`${s.section} ${s.lab}`}>
           <div className={s.wrap}>
             <p className={s.tag}><DotGlyph lit="out" />Outside the box</p>
+            <span className={s.labSpot} data-cube-stop="openbox" aria-hidden="true" />
             <h2 className={s.h2}>Products from the lab.</h2>
             <p className={s.sub}>Things I run myself, built on the same stack I use for clients. Each one started as an experiment.</p>
             <div className={s.labField}>
@@ -164,6 +172,7 @@ export default function StudioHome() {
 
         <section id="raftel" className={s.wrap} style={{ paddingBottom: 112 }}>
           <div className={s.town}>
+            <span className={s.townSpot} data-cube-stop="voxel" aria-hidden="true" />
             <div>
               <h2 className={s.h2}>Prefer to explore?</h2>
               <p>
@@ -207,6 +216,7 @@ export default function StudioHome() {
         <section id="contact" className={s.section}>
           <div className={s.wrap}>
             <div className={s.contactBlock}>
+              <span className={s.contactSpot} data-cube-stop="mail" aria-hidden="true" />
               <div>
                 <h2 className={s.h2}>Have something to build?</h2>
                 <p>
@@ -227,6 +237,7 @@ export default function StudioHome() {
 
       <footer className={s.footer}>
         <div className={s.wrap}>
+          <span className={s.footSpot} data-cube-stop="brand" aria-hidden="true" />
           <div className={s.bigMark}>
             <Wordmark />
           </div>

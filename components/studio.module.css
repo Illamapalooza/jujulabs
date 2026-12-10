@@ -248,6 +248,51 @@
 @keyframes buildName { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .building b { animation: none; } }
 
+
+/* ===== JJ: room for the travelling cube in every section ===== */
+.jjSlot { width: 100%; aspect-ratio: 1; }
+.cubeSpot, .labSpot, .townSpot, .contactSpot { position: absolute; pointer-events: none; }
+/* the hero notes and threads belong to the hero: they leave when JJ does */
+.note, .leaders { transition: opacity 0.5s ease, border-color 0.15s, transform 0.15s; }
+:global(html[data-cube-away="on"]) .note, :global(html[data-cube-away="on"]) .leaders { opacity: 0; pointer-events: none; }
+@media (min-width: 980px) {
+  /* client work zigzags: one card per row, JJ floats in the open half beside it */
+  .blocks { grid-template-columns: 1fr; gap: 72px; }
+  .block { width: 60%; }
+  .block:nth-child(even) { margin-left: auto; }
+  /* big JJ from the hero through the lab */
+  .cubeSpot { top: 50%; width: min(440px, 64%); aspect-ratio: 1; transform: translateY(-50%); }
+  .block:nth-child(odd) .cubeSpot { left: calc(100% + (66.6% - min(440px, 64%)) / 2); }
+  .block:nth-child(even) .cubeSpot { right: calc(100% + (66.6% - min(440px, 64%)) / 2); }
+  .facesCube { max-width: 440px; }
+  :global(#lab) .wrap { position: relative; }
+  :global(#lab) .sub { max-width: 54%; }
+  /* the smaller JJ starts at the lab */
+  .labSpot { right: 40px; top: -40px; width: 230px; height: 230px; }
+  .labField { margin-top: 90px; }
+  .town { position: relative; margin-top: 140px; }
+  .townSpot { right: -30px; top: -180px; width: 220px; height: 220px; }
+  .contactBlock { margin-top: 150px; }
+  /* big again for the name (the two j's slot), small for the closing and the footer */
+  .twoJs { max-width: 520px; }
+  .contactSpot { right: 40px; top: -220px; width: 210px; height: 210px; }
+  .footer .wrap { position: relative; }
+  .footSpot { position: absolute; right: 40px; top: -168px; width: 170px; height: 170px; pointer-events: none; }
+  .footer { padding-top: 170px; }
+  .jjTwoSpot { position: absolute; left: 50%; top: 33%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  :global(html[data-travel="on"]) .facesCube svg, :global(html[data-travel="on"]) .twoJs svg { visibility: hidden; }
+}
+@media (max-width: 979px) {
+  .cubeSpot { top: 0; bottom: 0; right: 0; width: 100%; }
+  .labSpot { inset: 0; }
+  .townSpot, .contactSpot { inset: 0; }
+  .footSpot { position: absolute; inset: 0; pointer-events: none; }
+  .jjTwoSpot { position: absolute; inset: 0; pointer-events: none; }
+  .footer .wrap { position: relative; }
+  .town, .contactBlock { position: relative; }
+  :global(#lab) .wrap { position: relative; }
+}
+
 @media (max-width: 980px) {
   .hero, .town, .faces, .storyInner, .contactBlock { grid-template-columns: 1fr; }
   .blocks, .products { grid-template-columns: 1fr; }
@@ -265,11 +310,9 @@
   .cubeStage { display: contents; }
   .cubeStage::before, .cubeStage::after { display: none; }
   .hero { background: radial-gradient(circle at 50% calc(28px + min(26vw, 120px) + 10px), var(--butter) 0, rgba(244, 226, 161, 0.4) min(22vw, 110px), transparent min(36vw, 175px)) no-repeat; }
-  .cubeSvg { order: -1; justify-self: center; width: min(52vw, 240px); margin: 10px auto 18px; }
+  .jjSlot { order: -1; grid-column: 1 / -1; justify-self: center; width: min(66vw, 300px); margin: 0 auto 34px; }
   .hero { grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 12px; }
   .heroCopy { grid-column: 1 / -1; margin-top: 18px; }
-  .cubeSvg, .building { grid-column: 1 / -1; }
-  .building { order: -1; position: static; margin: -8px 0 4px; }
   .note { order: -1; position: static; max-width: none; width: 100%; box-sizing: border-box; font-size: 13px; padding: 9px 11px; }
   .note strong { font-size: 14.5px; }
   .leaders { display: none; }

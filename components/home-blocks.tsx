@@ -30,7 +30,7 @@ export function ServicesCube({ services }: { services: Service[] }) {
 
   return (
     <div className={s.faces}>
-      <div className={s.facesCube}>
+      <div className={s.facesCube} data-cube-stop="faces" data-active={active}>
         <svg viewBox="8 8 48 52" aria-hidden="true">
           {FACES.map((f, i) => (
             <g key={f.key} className={`${s.face} ${s[`face_${f.key}`]} ${active === i ? s.faceOn : ""}`} onMouseEnter={() => pick(i)} onClick={() => pick(i)}>
@@ -91,6 +91,7 @@ export function TwoJs() {
 
   return (
     <div ref={ref} className={`${s.twoJs} ${joined ? s.joined : ""}`}>
+      <span className={s.jjTwoSpot} data-cube-stop="twojs" aria-hidden="true" />
       <svg viewBox="-6 6 76 58" aria-hidden="true">
         <g className={s.jsEdges}>
           <path d="M32 13 49 23 32 33 15 23Z" fill="#F4E2A1" />
