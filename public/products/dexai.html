@@ -109,6 +109,7 @@ h1{font:400 clamp(58px,8vw,124px)/.92 "Instrument Serif",serif;letter-spacing:-.
 .form h2{text-align:center;margin:0 auto 10px}
 .form p{text-align:center;color:var(--stone);margin:0 0 24px}
 .form .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form{--dd-bg:#fff;--dd-ink:var(--ink);--dd-mute:var(--stone);--dd-line:var(--line);--dd-accent:var(--moss);--dd-tint:var(--mist);--dd-r:10px;--dd-h:50px}
 .form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 .form input,.form select,.form textarea{font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
 .form textarea{grid-column:1/-1;min-height:90px}
@@ -274,7 +275,7 @@ footer .fstop{top:-30px;width:170px;height:170px}
    <label>Your name<input name="name" required autocomplete="name"></label>
    <label>Work email<input name="email" type="email" required autocomplete="email"></label>
    <label>Business<input name="business"></label>
-   <label>Preferred chat app<select name="app"><option>WhatsApp</option><option>Telegram</option><option>Slack</option><option>Discord</option><option>Messenger</option></select></label>
+   <label>Preferred chat app<select name="app"><option data-icon="M5 5h14v10h-8l-4 4v-4H5Z">WhatsApp</option><option data-icon="M21 4 3 11l6 2.500L12 20ZM9 13.500 21 4">Telegram</option><option data-icon="M9 4 7 20M17 4l-2 16M4 9h16M3.500 15h16">Slack</option><option data-icon="M5 14v-2a7 7 0 0 1 14 0v2M5 14h3v5H5ZM16 14h3v5h-3Z">Discord</option><option data-icon="M13 3 5 14h6l-1 7 8-11h-6Z">Messenger</option></select></label>
    <label class="full">What should it handle first?<textarea name="tasks" placeholder="Inbox and calendar, leads, decks, reports…"></textarea></label>
   </div>
   <button class="btn" type="submit">Book my free setup call</button>
@@ -318,6 +319,7 @@ document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const f=new 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 setInterval(()=>{w.classList.add('out');setTimeout(()=>{i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('out');w.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove('in')))},350)},2200);})();
 </script>
+<script src="/products/assets/dropdown.js"></script>
 <script src="/products/assets/focus.js"></script>
 <script src="/products/assets/focus-dexai.js"></script>
 </body></html>

@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/pocketshop", destination: "/products/pocketshop.html" },
         { source: "/dexai", destination: "/products/dexai.html" },
+        // Consumer concepts (working names, noindex until naming checks are done).
+        { source: "/fitroll", destination: "/products/fitroll.html" },
+        { source: "/focus-cafe", destination: "/products/focus-cafe.html" },
+        { source: "/couple-space", destination: "/products/couple-space.html" },
       ],
       afterFiles: [],
       fallback: [],

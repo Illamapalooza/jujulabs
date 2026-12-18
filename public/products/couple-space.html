@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Couple Space: a little room for two time zones</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Leave something small for your partner to find when they wake up. A private shared room for couples on different schedules. An early concept by jujulabs.">
+<link rel="canonical" href="https://jujulabs.co/couple-space"><link rel="icon" href="/products/icons/couple-space-icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Couple Space: a little room for two time zones"><meta property="og:description" content="Leave something small for your partner to find when they wake up."><meta property="og:url" content="https://jujulabs.co/couple-space"><meta property="og:image" content="https://jujulabs.co/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600&family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--field:#F6C3CC;--blush:#FCE7EA;--ink:#4A1526;--mute:#7A4152;--teal:#1C6A62;--sun:#FFDD8A;--white:#FFFBFA}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--field);color:var(--ink);font:17px/1.6 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}h1,h2,h3,p,ul{margin:0}
+h1,h2,.serif{font-family:"Brygada 1918",Georgia,serif;font-weight:500;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(44px,5.2vw,76px);line-height:1}
+h2{font-size:clamp(38px,4.8vw,70px);line-height:1.02;margin-bottom:18px;max-width:12em}
+h3{font-size:19px;line-height:1.35}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px;position:relative}
+section{padding:112px 0;position:relative}
+.sub{font-size:19px;color:var(--mute);max-width:32em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:600 16px "Albert Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+nav{display:flex;align-items:center;gap:13px;padding:24px 0}
+nav img{display:block;border-radius:9px;box-shadow:0 0 0 2px var(--ink)}nav b{font:600 25px/1 "Brygada 1918",serif}
+nav .by{font-size:14px;color:var(--mute);text-decoration:none;margin-right:auto}
+.jw{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.045em;color:#3A2A12}
+
+/* hero: the mug waits on a bedside table that runs across the page */
+.hero{min-height:min(880px,100svh);padding-bottom:150px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:118px;background:var(--ink)}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;padding-top:44px}
+.hero .sub{margin:24px 0 26px;color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.state{font-size:15px;color:var(--mute);margin-top:16px;max-width:30em}
+.hero .g{position:static}.hero .wrap{position:static}
+.cup{position:absolute;bottom:72px;right:max(30px,calc((100vw - 1200px)/2));width:min(500px,40vw);aspect-ratio:1;z-index:2}
+
+/* the room */
+.room{background:var(--blush)}
+.stage{position:relative;margin-top:36px;border-radius:26px;overflow:hidden;aspect-ratio:800/440;--wall:#5B2A48;--wall2:#4B1F3B;--floor:#371429;--sky:#1E2547;--bed:#8A4B66;--quilt:#B5657B;--wood:#6B3340;transition:none}
+.stage.day{--wall:#FFD9C2;--wall2:#FBC7AC;--floor:#C98667;--sky:#A9DDE8;--bed:#E9A58D;--quilt:#E4677A;--wood:#A85A45}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}.stage svg *{transition:fill 1.4s ease,opacity 1s ease,transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.w{fill:var(--wall)}.w2{fill:var(--wall2)}.f{fill:var(--floor)}.s{fill:var(--sky)}.b{fill:var(--bed)}.q{fill:var(--quilt)}.o{fill:var(--wood)}
+.moon{opacity:1}.sunb{opacity:0;transform:translateY(60px)}.day .moon{opacity:0;transform:translateY(-40px)}.day .sunb{opacity:1;transform:none}
+.up{opacity:0}.day .up{opacity:1}.day .down{opacity:0}
+.deco{opacity:0}.deco.got{opacity:1}
+.spot{position:absolute;left:50%;top:43.6%;height:37%;aspect-ratio:1;transform:translateX(-50%)}
+.play{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:36px}.play .stage{margin:0}.ctrl .say{min-height:5em}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.clk{background:var(--white);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.clk b{font:600 27px/1.1 "Brygada 1918",serif;font-variant-numeric:lining-nums tabular-nums}
+.say{font:500 clamp(24px,2.6vw,34px)/1.25 "Brygada 1918",serif;margin:30px 0 18px;min-height:2.5em;max-width:26em}
+.gift{border:0;font:600 16px "Albert Sans";color:var(--ink);background:var(--white);min-height:50px;padding:0 22px;border-radius:14px;cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
+.gift[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--teal);background:#DDF0EC}
+
+/* shelf of things in the first version */
+.shelf .top{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center}.shelf .side{width:260px;height:260px}
+.things{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;gap:0 28px}
+.things svg{display:block;height:132px;width:auto;margin:0 auto}
+.things li>div{border-top:12px solid var(--ink);padding-top:18px}
+.things li{position:relative}.things li:not(:last-child)>div::after{content:"";position:absolute;left:100%;top:132px;width:28px;height:12px;background:var(--ink)}
+.things p{font-size:16px;color:var(--mute);margin-top:4px}
+
+.invite{background:var(--white)}
+.invite .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:70px;align-items:center}
+.letter{background:var(--sun);border-radius:8px;padding:38px 38px 34px;transform:rotate(1.2deg)}
+.letter .serif{font-size:32px;line-height:1.15;margin-bottom:22px}
+.sees{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:2px solid var(--ink);padding-top:18px}
+.sees ul{padding-left:18px;margin-top:6px;font-size:16px}.sees li{margin:3px 0}
+.env{width:210px;height:210px;margin-top:20px}
+
+.leave{background:var(--ink);color:#FFEFF1}
+.leave .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:60px;align-items:center}
+.leave h2{font-size:clamp(44px,6.6vw,98px)}
+.leave dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin:34px 0 0}.leave dt{font-weight:700;font-size:18px}.leave dd{margin:2px 0 0;color:#EBC3CC}
+.side{width:100%;aspect-ratio:1;max-width:400px}
+
+.two{display:grid;grid-template-columns:1fr 1.2fr;margin-top:38px;max-width:900px}
+.two>div{padding:36px}.two>div:first-child{background:var(--blush);border-radius:24px 0 0 24px}.two>div:last-child{background:var(--teal);color:#fff;border-radius:0 24px 24px 0}
+.two .serif{font-size:46px;line-height:1.1;margin:4px 0 12px}
+
+.join{background:var(--sun)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
+form{--dd-bg:var(--white);--dd-ink:var(--ink);--dd-mute:var(--mute);--dd-line:var(--ink);--dd-bw:2px;--dd-accent:var(--teal);--dd-tint:var(--blush);--dd-r:12px;--dd-h:50px;display:grid;gap:16px;max-width:480px;margin-top:28px}form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:inherit;color:inherit;width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:var(--white)}
+.hp{position:absolute;left:-9999px}.beta-msg{min-height:1.6em;font-weight:500}.beta-msg:empty{min-height:0;margin-top:-16px}.beta-done{font:500 27px/1.3 "Brygada 1918",serif;margin-top:28px;max-width:20em}.fine{font-size:14.5px;line-height:1.5}
+footer{background:var(--ink);color:#F3CDD5;font-size:15px;position:relative}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;min-height:170px;padding-right:220px}
+footer .jw{color:#F4E2A1}.bye{position:absolute;right:40px;top:6px;width:150px;height:150px}
+@media(min-width:980px){.ctrl .clocks{grid-template-columns:1fr;margin-top:0}}
+@media(max-width:979px){
+ .play{grid-template-columns:minmax(0,1fr);gap:0}.ctrl .say{min-height:2.5em}
+ .wrap{padding:0 20px}section{padding:76px 0}
+ nav .by{display:none}nav b{margin-right:auto}nav b,nav .btn{white-space:nowrap}nav b{font-size:22px}nav .btn{padding:0 16px;min-height:46px}
+ .hero{min-height:0;padding-bottom:60px}.hero::after{display:none}
+ .hero .g,.invite .wrap,.leave .wrap,.join .wrap,.shelf .top{grid-template-columns:minmax(0,1fr);gap:28px}
+ .hero .g{padding-top:0}
+ .cup{position:relative;order:-1;right:auto;bottom:auto;width:min(72vw,360px);margin:0 auto;display:block}
+ .shelf .side,.join .side,.env{display:none}.leave .side{max-width:260px}
+ .things{grid-template-columns:1fr 1fr;row-gap:38px}.things li:nth-child(2)>div::after{display:none}
+ footer .wrap{padding-right:116px}.bye{right:0;width:84px;height:84px}
+}
+@media(max-width:640px){
+ .stage{aspect-ratio:1/.9;border-radius:18px}.stage>svg{width:auto;max-width:none;aspect-ratio:800/440}.spot{left:81.8%}.clk{display:block;padding:12px 14px;font-size:15px}.clk b{display:block}
+ .letter{padding:26px 22px;transform:none}.sees,.leave dl,.two{grid-template-columns:1fr}
+ .two>div:first-child{border-radius:20px 20px 0 0}.two>div:last-child{border-radius:0 0 20px 20px}.two>div{padding:28px 24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage svg *{transition:none}}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+ <nav><img src="/products/icons/couple-space-icon.svg" width="40" height="40" alt=""><b>Couple Space</b><a class="by" href="/">by <span class="jw">jujulabs</span></a><a class="btn" href="#join">Join the beta</a></nav>
+ <div class="g"><div>
+  <h1>Leave something small for your partner to find when they wake up</h1>
+  <p class="sub">A private little room for two people on different schedules. Leave a coffee, a flower or a note. They'll find it when their day starts.</p>
+  <div class="row"><a class="btn" href="#room">Leave a coffee</a><a class="btn alt" href="#invite">See the invitation</a></div>
+  <p class="state">This is an early concept, and the room below is a demo with a made-up couple.</p>
+ </div><div class="cup" data-figure="hero"></div></div>
+</div></header>
+
+<main>
+<section class="room" id="room"><div class="wrap">
+ <h2>You're up late. Mika is asleep.</h2>
+ <p class="sub">Andrei works in Dubai. Mika is home in Cagayan de Oro, four hours ahead. Be Andrei for a minute.</p>
+ <div class="play"><div class="stage" id="stage">
+  <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <rect class="w" width="800" height="440"/><path class="w2" d="M0 250h800v80H0Z"/><rect class="f" y="326" width="800" height="114"/>
+   <rect class="o" x="306" y="36" width="188" height="140" rx="10"/><rect class="s" x="318" y="48" width="164" height="116" rx="4"/>
+   <g class="moon"><circle cx="440" cy="84" r="17" fill="#FFF0C9"/><circle cx="352" cy="76" r="2.4" fill="#fff"/><circle cx="384" cy="106" r="2" fill="#fff"/><circle cx="366" cy="136" r="2.4" fill="#fff"/><circle cx="458" cy="132" r="2" fill="#fff"/></g>
+   <g class="sunb"><circle cx="354" cy="122" r="24" fill="#FFDD8A"/><path d="M400 100q6-15 21-9 13-14 25 2 15 0 13 13h-60q-7-3 1-6Z" fill="#fff"/></g>
+   <path class="o" d="M395 48h10v116h-10Z"/>
+   <!-- bed and Mika -->
+   <path class="o" d="M24 196q0-18 18-18h12v180H24Z"/><rect class="b" x="40" y="286" width="262" height="62" rx="12"/><rect class="o" x="40" y="340" width="262" height="14"/>
+   <rect x="58" y="250" width="84" height="44" rx="18" fill="#FFF1EC"/>
+   <g class="down"><circle cx="118" cy="250" r="25" fill="#C98B66"/><path d="M92 254q-4-34 28-31 28 3 22 28-14-14-28-12-13 2-22 15Z" fill="#2B1620"/><path d="M122 254q4 4 8 0" stroke="#2B1620" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+   <path class="q down" d="M140 300q-4-42 44-40 48-12 80 12 34 0 38 40v14H140Z"/>
+   <g class="up"><path d="M112 312q-2-70 40-70t42 70Z" fill="#FFF1EC"/><path d="M122 206q-8 46 6 66h52q12-22 2-66Z" fill="#2B1620"/><circle cx="154" cy="210" r="28" fill="#C98B66"/><path d="M125 212q-3-34 29-34t30 32q-16-4-26-17-11 15-33 19Z" fill="#2B1620"/><circle cx="148" cy="214" r="2.8" fill="#2B1620"/><circle cx="168" cy="214" r="2.8" fill="#2B1620"/><path d="M152 224q6 6 12 0" stroke="#2B1620" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M184 264q26 22 56 8" stroke="#FFF1EC" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="243" cy="270" r="9" fill="#C98B66"/><path class="q" d="M62 304q44-20 108-10 80-4 132 14v18H62Z"/></g>
+   <!-- table the gift sits on -->
+   <rect class="o" x="326" y="338" width="148" height="16" rx="6"/><path class="o" d="M344 350h14v76h-14ZM442 350h14v76h-14Z"/>
+   <!-- rug, chair, shared decoration -->
+   <ellipse class="q" cx="610" cy="404" rx="130" ry="20"/><path class="b" d="M560 250q0-28 30-28h62q30 0 30 28v118h-122Z"/><path class="q" d="M546 304q0-16 16-16h118q16 0 16 16v66H546Z"/><path class="o" d="M560 368h12v28h-12ZM670 368h12v28h-12Z"/>
+   <g class="deco" id="deco" transform="translate(-478 -14)"><path d="M546 84q74 44 168 0" stroke="#FFF1EC" stroke-width="3" fill="none"/><path d="M566 94l22 10-16 20ZM604 107l24 5-13 22ZM644 111l24-5-10 25ZM684 99l20-10-2 26Z" fill="#FFDD8A"/></g>
+  </svg>
+  <div class="spot" data-figure="table"></div>
+ </div>
+ <div class="ctrl"><div class="clocks"><div class="clk"><span>You in Dubai</span><b id="c1">10:10 PM</b></div><div class="clk"><span>Mika in Cagayan de Oro</span><b id="c2">2:10 AM</b></div></div>
+ <p class="say" id="say" aria-live="polite"></p><div class="row" id="acts"></div></div></div>
+</div></section>
+
+<section class="shelf"><div class="wrap">
+ <div class="top"><div><h2>One room, kept simple</h2><p class="sub">You never have to be online at the same time. That's the whole idea.</p></div><div class="side" data-figure="shared"></div></div>
+ <ul class="things">
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 44h60v76H30Z" fill="#FFFBFA"/><path d="M42 62h36M42 76h36M42 90h22" stroke="#4A1526" stroke-width="4" stroke-linecap="round"/><path d="M50 36h20v16H50Z" fill="#FFDD8A"/></svg><div><h3>Three small gestures</h3><p>A coffee, a flower or a short note. One tap to answer.</p></div></li>
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 80h32l-5 40H49Z" fill="#FFDD8A"/><path d="M60 82V44M60 70q-24 0-26-24 24 0 26 24ZM60 60q24-2 26-28-26 2-26 28Z" stroke="#1C6A62" stroke-width="4" fill="#1C6A62"/></svg><div><h3>A room that grows</h3><p>Decorations arrive when you both take part. Missed days remove nothing.</p></div></li>
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 112h76v8H22Z" fill="#1C6A62"/><circle cx="60" cy="74" r="38" fill="#FFFBFA" stroke="#1C6A62" stroke-width="7"/><path d="M60 52v24l15 9" stroke="#4A1526" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div><h3>Quiet hours on each side</h3><p>Reminders are optional, and they follow each phone's own night.</p></div></li>
+  <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 56h68v64H26Z" fill="#FFFBFA"/><path d="M42 56V40a18 18 0 0 1 36 0v16" stroke="#1C6A62" stroke-width="8" fill="none"/><circle cx="60" cy="82" r="8" fill="#4A1526"/><path d="M60 84v16" stroke="#4A1526" stroke-width="6" stroke-linecap="round"/></svg><div><h3>Only the two of you</h3><p>No public profiles, no feed, no third person in the room.</p></div></li>
+ </ul>
+</div></section>
+
+<section class="invite" id="invite"><div class="wrap">
+ <div><h2>What your partner sees first</h2><p class="sub">You send one private link. They can look before they join, and saying no tells you nothing about them.</p><div class="env" data-figure="note"></div></div>
+ <div class="letter"><p class="serif">Andrei made a little room for the two of you.</p>
+  <div class="sees"><div><h3>If you join, you share</h3><ul><li>Your nickname</li><li>Your avatar</li><li>What you leave in the room</li></ul></div><div><h3>You never share</h3><ul><li>Your location</li><li>Your contacts</li><li>When you were last online</li></ul></div></div></div>
+</div></section>
+
+<section class="leave"><div class="wrap">
+ <div><h2>Either of you can leave at any time</h2>
+ <dl><div><dt>Leaving is immediate</dt><dd>You don't need your partner's approval, whoever paid.</dd></div><div><dt>No read receipts</dt><dd>The room won't say when something was seen.</dd></div><div><dt>Take what's yours</dt><dd>Export or delete the things you left.</dd></div><div><dt>Blocking works</dt><dd>It stops repeat invitations, too.</dd></div></dl></div>
+ <div class="side" data-figure="dry"></div>
+</div></section>
+
+<section class="price"><div class="wrap">
+ <h2>Planned pricing</h2><p class="sub">These are the prices we want to test. Nothing is for sale yet.</p>
+ <div class="two"><div><h3>The first room</h3><p class="serif">Free</p><p>One room, every gesture, and all the privacy and exit controls.</p></div><div><h3>More rooms to decorate</h3><p class="serif">$4.99 a month</p><p>Or $29.99 a year. New themes and personal touches, and one plan covers you both.</p></div></div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap">
+ <div><h2>Try it together for two weeks</h2><p>We're looking for adult couples on different schedules. Sign up yourself first. You'll invite your partner when the beta opens.</p>
+ <form data-beta="couple-space" data-done="You're on the Couple Space list. We'll email you when there's a room to open.">
+  <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+  <label>What keeps you on different clocks?<select name="answer"><option data-icon="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16" data-note="Morning for one, night for the other">We live in different time zones</option><option data-icon="M19 14.500A8 8 0 1 1 9.500 5a6.500 6.500 0 0 0 9.500 9.500Z" data-note="Same home, different hours">One of us works nights or shifts</option><option data-icon="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 8v4.500l3 2" data-note="Early bird and night owl">We just keep different hours</option><option data-icon="M5 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0M11 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0M17 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0" data-note="Tell us when the beta opens">Something else</option></select></label>
+  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" type="submit">Join the beta</button><p class="beta-msg" role="alert"></p>
+  <p class="fine">We'll use your email for Couple Space beta news only. Please don't send your partner's details.</p>
+ </form></div>
+ <div class="side" data-figure="join"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Couple Space is a working name, by <a href="/" class="jw">jujulabs</a></span><span>Cagayan de Oro, Philippines</span><a href="mailto:juliusbaliling25@gmail.com">juliusbaliling25@gmail.com</a><div class="bye" data-figure="bye"></div></div></footer>
+
+<script src="/products/assets/figures.js"></script>
+<script src="/products/assets/dropdown.js"></script>
+<script src="/products/assets/beta.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const S={gift:'coffee',placed:true,awake:false};
+/* ---- one mug. It sleeps, wakes, holds flowers, carries notes and gets washed up. ---- */
+const C='#1C6A62',CD='#134E48',INK='#4A1526',P='#FFFBFA',SUN='#FFDD8A';
+const steam=`<g class="steam"><path d="M168 108q-18-20 0-40t0-40" stroke="${P}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M222 108q-18-20 0-40t0-40" stroke="${P}" stroke-width="11" fill="none" stroke-linecap="round"/></g>`;
+const flower=`<path d="M196 150Q190 92 176 64M204 150Q222 104 246 92" stroke="#3F8A57" stroke-width="8" fill="none"/><path d="M190 112q-30 2-38-20 30-6 38 20Z" fill="#3F8A57"/>${[[174,50,'#E4506A'],[252,84,P]].map(([x,y,c])=>[0,72,144,216,288].map(a=>`<circle cx="${x+18*Math.cos(a*Math.PI/180)}" cy="${y+18*Math.sin(a*Math.PI/180)}" r="13" fill="${c}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="10" fill="${SUN}"/>`).join('')}`;
+const note=(t1,t2)=>`<g transform="translate(26 14) rotate(7 268 284)"><rect x="206" y="232" width="142" height="110" rx="5" fill="${P}" stroke="${INK}" stroke-width="3"/><text x="277" y="280" text-anchor="middle" font-family="'Brygada 1918',serif" font-weight="600" font-size="23" fill="${INK}">${t1}</text><text x="277" y="308" text-anchor="middle" font-family="'Brygada 1918',serif" font-weight="600" font-size="23" fill="${INK}">${t2}</text></g>`;
+const mug=b=>{const t=200-b.tw,u=200+b.tw,l=200-b.bw,r=200+b.bw,y0=b.y0,y1=b.y1,e=b.live>.5?(S.awake?1:0):b.eye,up=b.rot>90;
+ const handle=(o,a)=>a<.03?'':`<path d="M${200+o*(b.tw-6)} ${y0+42}C${200+o*(b.tw+74*a)} ${y0+22} ${200+o*(b.tw+64*a)} ${y0+148} ${200+o*(b.bw-2)} ${y0+134}" stroke="${CD}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+ const fy=y0+(y1-y0)*.5,eye=x=>e>.5?`<circle cx="${x}" cy="${fy}" r="8" fill="${P}"/>`:`<path d="M${x-12} ${fy}q12 11 24 0" stroke="${P}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ const top=b.live>.5?(S.placed?(S.gift==='flower'?flower:S.gift==='coffee'?steam:''):''):'';
+ return `<ellipse cx="200" cy="${y1+8}" rx="${b.bw+34}" ry="9" fill="${INK}" opacity=".16"/><g transform="rotate(${b.rot} 200 ${(y0+y1)/2})">${handle(1,b.hr)}${handle(-1,b.hl)}${top}
+ <path d="M${t} ${y0}H${u}L${r} ${y1-26}Q${r-3} ${y1} ${r-28} ${y1}H${l+28}Q${l+3} ${y1} ${l} ${y1-26}Z" fill="${C}"/>
+ <ellipse cx="200" cy="${y0}" rx="${b.tw}" ry="17" fill="${CD}"/><ellipse cx="200" cy="${y0+2}" rx="${b.tw-11}" ry="11" fill="${up||(b.live>.5&&S.gift!=='coffee')?'#0E3B36':'#5A2E22'}"/>
+ ${up?'':`<g>${eye(172)}${eye(228)}${e>.5?`<path d="M190 ${fy+15}q10 10 20 0" stroke="${P}" stroke-width="5" fill="none" stroke-linecap="round"/>`:''}<circle cx="148" cy="${fy+16}" r="9" fill="#E4506A" opacity=".75"/><circle cx="252" cy="${fy+16}" r="9" fill="#E4506A" opacity=".75"/></g>`}</g>${b.live>.5&&S.placed&&S.gift==='note'?note('Kape na,','love.'):''}`};
+const B=o=>({tw:98,bw:80,y0:146,y1:352,rot:0,hr:1,hl:0,eye:0,live:0,...o});
+const F=Figures({viewBox:[0,0,400,400],
+ css:'.steam{animation:cs 3s ease-in-out infinite alternate}@keyframes cs{to{transform:translateY(-9px);opacity:.55}}@media(prefers-reduced-motion:reduce){.steam{animation:none}}',
+ forms:{
+  hero:{body:B(),base:mug,details:()=>steam+note('For when','you wake up')},
+  table:{body:B({live:1}),base:mug},
+  shared:{body:B({hl:1,tw:108,bw:88,eye:1}),base:mug,details:()=>steam},
+  note:{body:B({tw:84,bw:70,eye:1}),base:mug,details:()=>note('Come','on in')},
+  dry:{body:B({rot:180,y0:112,y1:318}),base:mug,details:()=>`<g><path d="M60 340h280M84 340v26M316 340v26" stroke="${SUN}" stroke-width="12" stroke-linecap="round"/><path d="M128 352q-8 13 0 17 8-4 0-17ZM262 356q-8 13 0 17 8-4 0-17Z" fill="#9FD6DC"/></g>`},
+  join:{body:B({hl:1,tw:108,bw:88,eye:1}),base:mug,details:()=>flower},
+  bye:{body:B({tw:92,bw:76}),base:mug,details:()=>`<g fill="${P}" font-family="'Brygada 1918',serif" font-weight="600"><text x="244" y="112" font-size="40">z</text><text x="280" y="72" font-size="58">z</text></g>`}}});
+document.fonts&&document.fonts.ready.then(()=>F.redraw());
+
+/* ---- the room demo ---- */
+const names={coffee:'coffee',flower:'flower',note:'note'};let step='pick',timer;
+const focusFirst=()=>{const b=$('acts').querySelector('button:not(:disabled)');b&&b.focus({preventScroll:true})};
+function button(t,fn,c){const b=document.createElement('button');b.type='button';b.className=c||'btn';b.textContent=t;b.onclick=fn;$('acts').append(b);return b}
+function render(refocus){
+ $('acts').innerHTML='';
+ const day=step!=='pick';$('stage').classList.toggle('day',day);$('deco').classList.toggle('got',step==='back');
+ $('c1').textContent=day?'2:40 AM':'10:10 PM';$('c2').textContent=day?'6:40 AM':'2:10 AM';
+ S.awake=day;
+ if(step==='pick'){S.placed=true;$('say').textContent='Pick something to leave on the table. No reply needed tonight.';
+  Object.keys(names).forEach(k=>button(k==='coffee'?'Coffee':k==='flower'?'Flower':'Note',()=>{S.gift=k;render();[...$('acts').children].find(b=>b.getAttribute('aria-pressed')==='true').focus({preventScroll:true})},'gift').setAttribute('aria-pressed',S.gift===k));
+  button('Leave it for Mika',()=>{step='found';render(true)})}
+ if(step==='found'){$('say').textContent=`It's morning at Mika's, and your ${names[S.gift]} is the first thing in the room. You're asleep now.`;
+  button('Leave one back, as Mika',()=>{S.gift=S.gift==='flower'?'coffee':'flower';step='back';render(true)});button('Start over',reset,'btn alt')}
+ if(step==='back'){$('say').textContent=`Mika left you a ${names[S.gift]} for your morning. You both took part, so the room got bunting.`;
+  button('Start over',reset)}
+ F.redraw();if(refocus)focusFirst()}
+function reset(){step='pick';S.gift='coffee';render(true)}
+render();
+})();
+</script></body></html>
