@@ -108,6 +108,16 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 #parts button{font-size:14px}#inventory{font-size:15px;max-width:56%}
 #selected{min-height:42px}
 @media(min-width:760px){.viewport{min-height:550px}}
+
+.context{gap:10px;margin-top:14px;min-height:46px;font-size:15px}
+#setting{font-size:15px;border:1px solid var(--moss);color:var(--moss);border-radius:30px;padding:10px 15px;flex-shrink:0;min-height:44px}
+#setting[aria-pressed=true]{background:var(--sage)}
+#changes{margin-bottom:6px;font-weight:600;color:var(--moss)}
+#material{margin:0}
+#download{font-size:16px;color:var(--moss)}
+#model{inset:0}
+.viewport small{background:#fffef9ed;width:auto;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:20px;pointer-events:none}
+@media(max-width:500px){.context{align-items:start;flex-direction:column}.viewport small{font-size:13px}}
 </style></head>
 <body><header class="wrap">
 <a class="brand" href="/" aria-label="jujulabs home"><img src="/products/forma/studio.svg" alt="" width="34" height="34"><strong><i>ȷ</i>u<i>ȷ</i>ulabs</strong></a>
@@ -116,7 +126,7 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <section class="wrap hero">
 <div class="intro"><div class="name">Forma by jujulabs</div>
 <h1>Turn a customer message into a quote.</h1>
-<p>We build quoting tools for fabrication shops. Your team gets an itemized draft with a product sketch, priced from your own rate sheet.</p>
+<p>We turn your shop’s rate sheet into a quoting tool. Change an order once and the customer price, product preview and parts list update together.</p>
 <div class="actions"><a class="pill" href="#quote">Try a sample quote</a><a class="under" href="#preview">Explore in 3D</a></div></div>
 <div class="scene"><div class="sheet">
 <div class="flex head"><b>Quotation</b><span>Sample 014</span></div>
@@ -129,7 +139,7 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <div class="wash"><section class="wrap workflow" id="quote">
 <div><h2>When the order changes, so does the quote.</h2>
 <div class="steps"><div class="step"><b>Start with the inquiry</b><p>Capture the size, finish and quantity. Flag missing details for your team to confirm.</p></div>
-<div class="step"><b>Apply your shop’s rates</b><p>Choose the glass and adjust the quantity. Installation stays fixed for this sample job.</p></div>
+<div class="step"><b>Apply your shop’s rates</b><p>Try four clear windows instead of three tinted ones. Compare the revised price and parts list. Installation stays fixed for this job.</p></div>
 <div class="step"><b>Review before sending</b><p>Your team checks the measurements and approves the customer’s PDF. Your costs and margins stay private.</p></div></div></div>
 <div class="demo">
 <small>Sample inquiry from Uptown CDO</small>
@@ -138,11 +148,14 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <div class="choice">Glass<div class="toggle" role="group" aria-label="Glass type"><button id="tint" aria-pressed="true">Tinted</button><button id="clearGlass" aria-pressed="false">Clear</button></div></div>
 <p id="math">3 × ₱5,400 + ₱1,500 installation</p>
 <div class="flex total">Draft total <output id="amount" aria-live="polite">₱17,700</output></div>
-<small>Illustrative prices only</small></div></section></div>
+<p id="changes" aria-live="polite">Original inquiry</p><p id="material">336 pieces including 6 panes and 24 wheels</p>
+<button class="under" id="download">Download sample parts list (CSV)</button><br>
+<small>Sample rates per complete window. Counts come from the design. Confirm supplier specifications before ordering.</small></div></section></div>
 <section class="wrap lab" id="preview">
 <h2>See how the pieces fit.</h2>
-<p>Rotate a sample design, pull the assembly apart and pick a component to inspect. The window has 112 pieces. Isolate one to see its approximate size. All three designs are for quotation previews only.</p>
+<p>Rotate a sample design, pull the assembly apart and pick a component to inspect. See each design in place or hide the background for a full rotation. All three designs are for quotation previews only.</p>
 <div id="models" aria-label="Sample design" role="group"><button>Window</button><button>Cabinet</button><button>Café sign</button></div>
+<div class="flex context"><span id="sceneNote"></span><button id="setting" aria-pressed="true">Hide background</button></div><span role="status" id="loading"></span>
 <div class="bench">
 <div class="viewport">
 <div id="model" tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate. Pinch to zoom."></div>
@@ -179,6 +192,10 @@ function update(){
   el('math').textContent=units+' × '+php(rate)+' + ₱1,500 installation'
   const bill=el('amount')
   bill.value=php(rate*units+1500)
+  const diff=rate*units+1500-17700
+  el('changes').textContent=diff===0?'Original inquiry':php(Math.abs(diff))+(diff<0?' less':' more')+' than the original ₱17,700'
+  el('material').textContent=(units*112)+' pieces including '+(units*2)+(tinted?' tinted':' clear')+' panes and '+(units*8)+' wheels'
+  window.dispatchEvent(new CustomEvent('glasschange',{detail:tinted}))
   bill.classList.remove('changed')
   requestAnimationFrame(()=>requestAnimationFrame(()=>bill.classList.add('changed')))
 }
@@ -186,4 +203,19 @@ el('less').onclick=()=>{units--;update()}
 el('more').onclick=()=>{units++;update()}
 el('tint').onclick=()=>{tinted=true;update()}
 el('clearGlass').onclick=()=>{tinted=false;update()}
+el('download').onclick=async function(){
+ this.disabled=true
+ try{
+ const parts=await (await fetch('/products/forma/window.json')).json()
+ const rows=[['Part','Per window','Windows','Total pieces'],...parts.map(([name,,,,instances])=>[name==='Tinted glass'&&!tinted?'Clear glass':name,instances.length,units,instances.length*units])]
+ const csv=rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+ link.download='forma-sample-'+units+'-'+(tinted?'tinted':'clear')+'-windows.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ this.textContent='Download sample parts list (CSV)'
+ }catch{this.textContent='Retry parts list download'}
+ finally{this.disabled=false}
+}
 </script></body></html>
