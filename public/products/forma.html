@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma by jujulabs — Custom quoting for fabrication shops</title>
+<meta name="robots" content="noindex"><meta name="description" content="We turn your shop’s price sheet and customer messages into itemized draft quotes. Try sample jobs for windows, cabinets and signage.">
+<link rel="canonical" href="https://jujulabs.co/forma">
+<link rel="icon" href="/products/forma/studio.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#22211d;--paper:#f3f1ea;--moss:#3f5e36;--sage:#dce3d2;--rule:#dedace;--mute:#59584e;--serif:'Newsreader',Georgia,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 'Hanken Grotesk',Arial,sans-serif}
+main,header,footer{overflow:clip}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #99670d;outline-offset:4px}
+.wrap{width:min(89%,1210px);margin:auto}
+.flex,header,.brand,nav,.actions,.choice,footer .wrap{display:flex;align-items:center;justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--rule)}
+.brand{gap:9px;min-height:44px;color:#3a2a12}
+.brand strong{font:800 25px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em}
+.brand i{font-style:normal;position:relative}
+.brand i:after{content:"";position:absolute;top:18%;left:56%;transform:translateX(-50%);width:.19em;height:.19em;background:#c99a1e;border-radius:50%}
+nav,.actions{gap:24px;font-weight:600}nav a:not(.pill){display:none}
+.pill{background:var(--moss);color:white;padding:14px 23px;display:inline-flex;justify-content:center;align-items:center;font-weight:600;border-radius:100px;min-height:46px;font-size:16px}
+nav .pill{font-size:15px;padding:10px 17px}
+.pill:hover{background:#2b4425}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{font:300 clamp(48px,12vw,89px)/1.02 var(--serif);letter-spacing:-.052em;text-wrap:balance}
+h2{font-size:clamp(39px,6vw,62px)}h3{font-size:34px;letter-spacing:-.04em}
+p{color:var(--mute);max-width:48ch;text-wrap:pretty}
+.hero,.workflow{display:grid;align-items:center;gap:50px;padding:48px 0 70px}
+.name{display:flex;align-items:center;gap:11px;margin-bottom:20px;color:var(--moss);font-size:16px;font-weight:600}
+.name:before{content:'';width:29px;border-top:1px solid}
+.intro p{margin:20px 0 28px;font-size:18px;max-width:42ch}
+.actions{justify-content:flex-start;gap:18px;flex-wrap:wrap;font-size:16px}
+.under{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#9e9c8b;display:inline-flex;align-items:center;min-height:44px}
+.under:hover{color:var(--moss)}
+.scene{width:95%;max-width:505px;margin:auto;position:relative;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:4% -1% -1% 0;background:#e3d7af;transform:rotate(-5deg);box-shadow:0 16px 32px #523a1614;z-index:-1}
+.sheet{background:#fffef9;padding:6% 7%;box-shadow:0 3px 5px #48351b12,0 18px 37px #48351b16;transform:rotate(3deg);font-size:clamp(14px,1.25vw,16px);font-variant-numeric:tabular-nums}
+.sheet:before{content:"";position:absolute;top:-10px;left:47%;width:18px;height:54px;border:2px solid #777667;border-radius:20px;box-shadow:2px 1px 2px #0002}
+.sheet .flex{gap:8px}.sheet .head{border-bottom:1px solid var(--rule);padding-bottom:12px;font-size:14px;color:var(--mute)}
+.head b{color:var(--moss);font:400 24px var(--serif);letter-spacing:-1px}
+.sheet img{width:100%;height:clamp(180px,23vw,284px);display:block;object-fit:contain}
+.sheet .sum{border-top:1px dashed #b5b09c;margin-top:12px;padding-top:10px;font-size:20px;color:var(--moss)}
+.sheet .sum b{background:linear-gradient(transparent 45%,#f4e2a1 45% 93%,transparent)}
+.sheet p{font-size:14px;margin-bottom:7px}
+.workflow{gap:30px}.wash{background:var(--sage)}
+.steps{margin-top:26px}.step{padding:15px 0;border-top:1px solid #b6c3aa}
+.step p{font-size:16px;margin-top:4px}.step b{font-size:19px}
+.demo{background:#fffef9;border-radius:6px;padding:clamp(20px,4vw,40px);box-shadow:0 10px 25px #35452d0e}
+blockquote{font:400 24px/1.23 var(--serif);letter-spacing:-.02em;margin:12px 0 22px}
+.choice{border-top:1px solid var(--rule);padding:14px 0;gap:8px;flex-wrap:wrap}
+.toggle{display:flex;background:var(--paper);border-radius:25px;align-items:center;padding:3px}
+.toggle button{height:44px;min-width:44px;border-radius:24px;padding:0 12px;font-size:16px}
+.toggle button:hover{background:#e4e1d5}.toggle button[aria-pressed=true]{background:var(--moss);color:white}
+.toggle output{min-width:31px;text-align:center}
+button:disabled{opacity:.4;cursor:default}
+.total{font-size:21px;font-weight:600;color:var(--moss);border-top:1px solid var(--rule);padding-top:15px}
+small{font-size:14px;color:var(--mute)}
+.demo p{margin:10px 0 18px;font-size:16px}
+.examples{padding:70px 0}.examples>p{margin-top:14px}
+.jobs{display:grid;gap:40px;margin-top:30px}
+figure img{width:100%;display:block;aspect-ratio:640/490;object-fit:contain}
+figcaption{border-top:1px solid #c9c6b8;padding-top:22px}
+figcaption p{margin:12px 0 18px;font-size:16px}
+figcaption b{color:var(--moss)}
+.end{background:#3a2a12;color:#fffdf6;padding:65px 0}
+.end p{color:#eee5d1;font-size:18px;margin:18px 0 24px}
+.end .pill{background:#f4e2a1;color:#3a2a12}.end .pill:hover{background:#fff3cd}
+footer .wrap{padding:28px 0;flex-wrap:wrap;gap:16px;font-size:15px}
+footer .brand strong{font-size:32px}
+@media(min-width:700px){
+nav a:not(.pill){display:flex;min-height:44px;align-items:center}
+nav a:hover{text-decoration:underline}
+.hero,.workflow{grid-template-columns:1fr 1fr;gap:5%;padding:82px 0}
+h1{font-size:clamp(52px,6.25vw,88px)}
+.jobs{grid-template-columns:repeat(3,1fr);gap:3.5%}
+.examples{padding:92px 0}.hero .scene{width:93%}
+.end .wrap{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:5%}
+.end p{margin-bottom:0}.end .pill{justify-self:end}
+}
+@media(min-width:1000px){.hero{padding:76px 0 95px}.intro p{font-size:21px}.workflow{gap:9%}.actions{gap:26px}.sheet img{height:290px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.changed{animation:ink .4s ease-out}@keyframes ink{from{background:#f4e2a1}}}
+</style></head>
+<body><header class="wrap">
+<a class="brand" href="/" aria-label="jujulabs home"><img src="/products/forma/studio.svg" alt="" width="34" height="34"><strong><i>ȷ</i>u<i>ȷ</i>ulabs</strong></a>
+<nav><a href="#quote">How it works</a><a href="#examples">Examples</a><a class="pill" href="#pilot">Start a pilot</a></nav></header>
+<main>
+<section class="wrap hero">
+<div class="intro"><div class="name">Forma by jujulabs</div>
+<h1>Turn a customer message into a quote.</h1>
+<p>We build quoting tools for fabrication shops. Your team gets an itemized draft with a product sketch, priced from your own rate sheet.</p>
+<div class="actions"><a class="pill" href="#quote">Try a sample quote</a><a class="under" href="#examples">See examples</a></div></div>
+<div class="scene"><div class="sheet">
+<div class="flex head"><b>Quotation</b><span>Sample 014</span></div>
+<img src="/products/forma/window.svg" alt="Exploded drawing of a two-panel sliding window with tinted glass">
+<strong>Aluminum sliding window</strong><p>1,200 × 1,500 mm, tinted glass</p>
+<div class="flex"><span>3 windows at ₱5,400</span><span>₱16,200</span></div>
+<div class="flex"><span>Installation</span><span>₱1,500</span></div>
+<div class="flex sum"><strong>Total</strong><b>₱17,700</b></div></div></div>
+</section>
+<div class="wash"><section class="wrap workflow" id="quote">
+<div><h2>When the order changes, so does the quote.</h2>
+<div class="steps"><div class="step"><b>Start with the inquiry</b><p>Capture the size, finish and quantity. Flag missing details for your team to confirm.</p></div>
+<div class="step"><b>Apply your shop’s rates</b><p>Choose the glass and adjust the quantity. Installation stays fixed for this sample job.</p></div>
+<div class="step"><b>Review before sending</b><p>Your team checks the measurements and approves the customer’s PDF. Your costs and margins stay private.</p></div></div></div>
+<div class="demo">
+<small>Sample inquiry from Uptown CDO</small>
+<blockquote lang="ceb">“Pa-quote ko ug 3 ka sliding windows, 120 × 150 cm, tinted glass, apil installation.”</blockquote>
+<div class="choice">Windows<div class="toggle"><button id="less" aria-label="Remove one window">−</button><output id="count">3</output><button id="more" aria-label="Add one window">+</button></div></div>
+<div class="choice">Glass<div class="toggle" role="group" aria-label="Glass type"><button id="tint" aria-pressed="true">Tinted</button><button id="clearGlass" aria-pressed="false">Clear</button></div></div>
+<p id="math">3 × ₱5,400 + ₱1,500 installation</p>
+<div class="flex total">Draft total <output id="amount" aria-live="polite">₱17,700</output></div>
+<small>Illustrative prices only</small></div></section></div>
+<section class="wrap examples" id="examples"><h2>What would your shop quote?</h2><p>Three sample orders with different pricing rules. Each includes installation.</p>
+<div class="jobs">
+<figure><img src="/products/forma/window.svg" alt="Aluminum frame and sliding panes"><figcaption><h3>Sliding windows</h3><p>Three 120 × 150 cm windows. Switching from tinted to clear glass saves ₱2,100 across the order.</p><b>₱15,600 with clear glass</b></figcaption></figure>
+<figure><img src="/products/forma/cabinet.svg" alt="Three drawers separated from a 90 cm base cabinet"><figcaption><h3>Custom cabinets</h3><p>Two 90 cm base cabinets with three drawers each. The runner upgrade applies to all six drawers.</p><b>₱31,200 with soft-close runners</b></figcaption></figure>
+<figure><img src="/products/forma/sign.svg" alt="Layered round lightbox with a coffee cup face"><figcaption><h3>Café signage</h3><p>One 120 cm round sign. Backlighting adds ₱4,700 to the unlit option. Electrical work is quoted separately.</p><b>₱14,300 with backlighting</b></figcaption></figure>
+</div></section>
+<section id="pilot" class="end"><div class="wrap"><div><h2>Let’s start with one product.</h2><p>Tell us what you make and how you quote it today. We’ll scope a paid pilot around one product line and agree on a fee before work begins.</p></div><a class="pill" href="mailto:juliusbaliling25@gmail.com?subject=Forma%20pilot%20inquiry&amp;body=Hi%20Julius%2C%0A%0AWe%20make%20...%0AWe%20currently%20quote%20using%20...%0AThe%20slowest%20part%20is%20...">Email JujuLabs about a pilot</a></div></section>
+</main>
+<footer><div class="wrap"><a href="/" class="brand" aria-label="jujulabs home"><strong><i>ȷ</i>u<i>ȷ</i>ulabs</strong></a><span>Cagayan de Oro, Philippines</span><a class="under" href="mailto:juliusbaliling25@gmail.com">juliusbaliling25@gmail.com</a></div></footer>
+<script>
+const el=id=>document.getElementById(id), php=n=>'₱'+n.toLocaleString('en-PH')
+let units=3,tinted=true
+function update(){
+  const rate=tinted?5400:4700
+  el('count').value=units
+  el('less').disabled=units===1
+  el('more').disabled=units===100
+  el('tint').setAttribute('aria-pressed',String(tinted))
+  el('clearGlass').setAttribute('aria-pressed',String(!tinted))
+  el('math').textContent=units+' × '+php(rate)+' + ₱1,500 installation'
+  const bill=el('amount')
+  bill.value=php(rate*units+1500)
+  bill.classList.remove('changed')
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bill.classList.add('changed')))
+}
+el('less').onclick=()=>{units--;update()}
+el('more').onclick=()=>{units++;update()}
+el('tint').onclick=()=>{tinted=true;update()}
+el('clearGlass').onclick=()=>{tinted=false;update()}
+</script></body></html>
