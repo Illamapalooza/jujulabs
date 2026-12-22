@@ -31,25 +31,37 @@ function shape(group,geometry,x,y,z,color,alpha=1){
 }
 function box(g,x,y,z,w,h,d,c,a){return shape(g,new T.BoxGeometry(w,h,d),x,y,z,c,a)}
 function disc(g,x,y,z,r,d,c){let m=shape(g,new T.CylinderGeometry(r,r,d,48),x,y,z,c);m.rotation.x=Math.PI/2;return m}
-function rim(g,x,y,z,w,h,d,t,c){
- for(const side of [-1,1]){
- box(g,x+side*(w-t)/2,y,z,t,h,d,c)
- box(g,x,y+side*(h-t)/2,z,w-2*t,t,d,c)
- }}
+import definitions from './window.json'
 function windowModel(){
- const frame=part('Outer frame',0,0,-510)
- rim(frame,0,0,0,1200,1500,128,48,ink)
- for(const side of [-1,1]){
- const label=side===-1?'Left':'Right',x=side*269,z=side*29
- const sash=part(label+' sash',side*190,0,side*100)
- rim(sash,x,0,z,566,1388,49,37,metal)
- box(part(label+' glass',side*300,0,side*120+380),x,0,z,492,1314,9,glass,.64)
- }
- const rail=part('Track rails',0,-185,0)
- for(let z of [-29,29])box(rail,0,-698,z,1104,8,14,metal)
- const lock=part('Pull handle',390,0,660)
- for(let y of [-90,90])box(lock,532,y,74,24,20,44,ink)
- box(lock,532,0,96,24,200,21,ink)
+ definitions.forEach(([name,color,vertices,indices,instances],index)=>{
+  const id=index+1, group=part(name,0,0,0)
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geo.setIndex(indices);geo.computeVertexNormals()
+  instances.forEach(t=>{
+   const mesh=shape(group,geo,0,0,0,color,id===13?.48:1)
+   mesh.material.flatShading=true
+   mesh.material.side=T.DoubleSide
+   const m=new T.Matrix4().set(t[0],t[3],t[6],t[9],t[2],t[5],t[8],t[11]-750,-t[1],-t[4],-t[7],-t[10],0,0,0,1)
+   mesh.applyMatrix4(m)
+   const bounds=new T.Box3().setFromObject(mesh),c=bounds.getCenter(new T.Vector3())
+   const x=Math.sign(c.x),y=Math.sign(c.y),z=Math.sign(c.z)
+   const shift=[
+    [0,-270,-570],[0,270,-570],[x*310,0,-570],[x*230,y*180,-440],
+    [0,-160,-320+z*85],[0,160,-320+z*85],
+    [-185,0,230],[185,0,-150],[-90,0,230],[90,0,-150],
+    [x*135,-90,z*220],[x*135,90,z*220],[x*160,0,z*245+550],[x*155,0,z*220+200],
+    [x*135,-235,z*250],[x*160,-320,z*250+85],[x*160,-365,z*250+135],
+    [x*140,210,z*240],[x*305,y*115,z*220],[x*170,0,z*235+90],
+    [0,y*190,-390],[ -290,0,510],[295,0,-85],[-345,y*35,600],
+    [40,0,300],[70,0,460],[125,0,30],[105,0,600],[-225,0,345],[0,0,240],
+    [x*80,275,-220+z*110],[x*80,350,-220+z*110],[x*40,y*360,-500+z*85]
+   ][index]
+   mesh.userData.home=mesh.position.clone()
+   mesh.userData.offset=new T.Vector3(...shift)
+   group.userData.size=bounds.getSize(new T.Vector3()).toArray().map(n=>+n.toFixed(1)).join(' × ')+' mm'
+  })
+ })
 }
 function cabinet(){
  const shell=part('Carcass',0,0,-250)
@@ -89,7 +101,7 @@ function layout(){
  const w=stage.clientWidth,h=stage.clientHeight
  if(!w||!h)return
  if(canvas.clientWidth!==w||canvas.clientHeight!==h)renderer.setSize(w,h)
- const size=isolated ? root.userData.radius : [1840,1260,1500][active]*(1+amount*.18)/2
+ const size=isolated ? root.userData.radius : [1840,1260,1500][active]*(1+amount*(active===0?.47:.18))/2
  camera.top=size*Math.max(1,h/w);camera.bottom=-camera.top;camera.right=size*Math.max(1,w/h);camera.left=-camera.right
  camera.updateProjectionMatrix();render()
 }
@@ -97,12 +109,16 @@ function pose(){
  root.children.forEach((g,j)=>{
  g.position.copy(g.userData.shift).multiplyScalar(amount)
  g.visible=!isolated||j===selected
- g.children.forEach(m=>m.material.emissive.setHex(j===selected?0x634207:0))
+ g.children.forEach((m,n)=>{
+   m.visible=active!==0||!isolated||n===0
+   if(m.userData.home)m.position.copy(m.userData.home).addScaledVector(m.userData.offset,amount)
+   m.material.emissive.setHex(j===selected?0x965000:0)
+  })
  })
  root.position.set(0,0,0)
  if(isolated){
   root.updateMatrixWorld(true)
-  const bounds=new T.Box3().setFromObject(root.children[selected])
+  const bounds=new T.Box3().setFromObject(active===0?root.children[selected].children[0]:root.children[selected])
   root.position.copy(bounds.getCenter(new T.Vector3())).negate()
   root.userData.radius=bounds.getBoundingSphere(new T.Sphere()).radius*1.12
  }
@@ -130,7 +146,11 @@ function select(j){
  Array.from($('parts').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
  $('solo').disabled=j<0
  $('solo').textContent=isolated?'Show assembly':'Isolate part'
- $('selected').textContent=j<0?'Select a part to inspect it':root.children[j].name
+ $('selected').textContent=j<0?'Select a part to inspect it':root.children[j].name+(active===0?' · '+root.children[j].userData.size:'')
+ if(j>=0){
+ const btn=$('parts').children[j]
+ if(btn.offsetTop<$('parts').scrollTop||btn.offsetTop+btn.offsetHeight>$('parts').scrollTop+$('parts').clientHeight)$('parts').scrollTop=btn.offsetTop
+ }
  pose()
 }
 function reset(){
@@ -140,8 +160,10 @@ function reset(){
 function load(index){
  active=index
  root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear();models[index]()
+ $('inventory').textContent=index===0?'112 pieces in 33 part types':'Parts'
+ $('parts').scrollTop=0
  $('parts').replaceChildren(...root.children.map((g,j)=>{
- const b=document.createElement('button');b.textContent=g.name;b.onclick=()=>select(j===selected?-1:j);return b
+ const b=document.createElement('button');b.textContent=g.name+(index===0?' × '+g.children.length:'');b.onclick=()=>select(j===selected?-1:j);return b
  }))
  Array.from($('models').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)))
  reset()
@@ -152,7 +174,7 @@ $('explode').oninput=e=>{cancelAnimationFrame(frame);amount=+e.target.value/100;
 $('whole').onclick=()=>{isolated=false;select(-1);move(0)}
 $('apart').onclick=()=>{isolated=false;select(-1);move(1)}
 $('homeView').onclick=reset
-$('solo').onclick=()=>{isolated=!isolated;select(selected)}
+$('solo').onclick=()=>{isolated=!isolated;camera.zoom=1;select(selected)}
 for(const [id,f] of [['closer',1.22],['farther',1/1.22]])$(id).onclick=()=>{
  camera.zoom=T.MathUtils.clamp(camera.zoom*f,.55,4);camera.updateProjectionMatrix();render()
 }
@@ -160,7 +182,7 @@ const ray=new T.Raycaster()
 let down
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]})
 canvas.addEventListener('pointerup',e=>{
- if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return
+ if(isolated||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return
  const b=canvas.getBoundingClientRect()
  ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),camera)
  const hit=ray.intersectObjects(root.children.filter(g=>g.visible),true).find(h=>h.object.isMesh)

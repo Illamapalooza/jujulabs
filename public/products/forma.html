@@ -104,6 +104,10 @@ h1{font-size:clamp(52px,6.25vw,88px)}
 figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 @media(min-width:760px){.bench{grid-template-columns:minmax(0,1fr) 330px}.viewport{min-height:510px}.inspector{padding:30px}}
 @media(max-width:390px){#models button{padding:0 10px}}
+#parts{position:relative;max-height:198px;overflow:auto;align-content:start;padding:4px;scrollbar-width:thin}
+#parts button{font-size:14px}#inventory{font-size:15px;max-width:56%}
+#selected{min-height:42px}
+@media(min-width:760px){.viewport{min-height:550px}}
 </style></head>
 <body><header class="wrap">
 <a class="brand" href="/" aria-label="jujulabs home"><img src="/products/forma/studio.svg" alt="" width="34" height="34"><strong><i>ȷ</i>u<i>ȷ</i>ulabs</strong></a>
@@ -137,7 +141,7 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <small>Illustrative prices only</small></div></section></div>
 <section class="wrap lab" id="preview">
 <h2>See how the pieces fit.</h2>
-<p>Rotate a sample design, pull the assembly apart and pick a component to inspect. These models are illustrations for a quote.</p>
+<p>Rotate a sample design, pull the assembly apart and pick a component to inspect. The window has 112 pieces. Isolate one to see its approximate size. All three designs are for quotation previews only.</p>
 <div id="models" aria-label="Sample design" role="group"><button>Window</button><button>Cabinet</button><button>Café sign</button></div>
 <div class="bench">
 <div class="viewport">
@@ -148,7 +152,7 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <h3>Assembly</h3>
 <div class="toggle"><button id="whole">Assembled</button><button id="apart">Exploded</button></div>
 <input id="explode" aria-label="Part separation" type="range" min="0" max="100" value="0">
-<div class="flex"><strong>Parts</strong><button id="solo" disabled>Isolate part</button></div>
+<div class="flex"><strong id="inventory">Parts</strong><button id="solo" disabled>Isolate part</button></div>
 <div id="parts"></div>
 <small id="selected" role="status"></small>
 </div></div></section>
