@@ -82,16 +82,42 @@ h1{font-size:clamp(52px,6.25vw,88px)}
 }
 @media(min-width:1000px){.hero{padding:76px 0 95px}.intro p{font-size:21px}.workflow{gap:9%}.actions{gap:26px}.sheet img{height:290px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.changed{animation:ink .4s ease-out}@keyframes ink{from{background:#f4e2a1}}}
+.lab{padding:72px 0 0}.lab>p{margin:12px 0 22px;max-width:65ch}
+.bench{display:grid;border:1px solid var(--rule);border-radius:15px;overflow:hidden;background:#fffef9;margin-top:18px}
+.viewport{position:relative;background:radial-gradient(#dcdacf 1px,transparent 1px) center / 21px 21px,#faf9f3;min-height:365px}
+#model{position:absolute;inset:41px 0 30px;outline-offset:-4px}
+#model canvas,#model svg{display:block;cursor:grab;touch-action:none}#model canvas:active{cursor:grabbing}
+.tools{display:flex;position:absolute;right:8px;top:7px;gap:5px}
+.tools button,#models button,#parts button{min-height:44px;min-width:44px;border-radius:24px;font-size:16px;background:#fffef9;border:1px solid #d4d2c7;padding:0 14px}
+.tools button:first-child,.tools button:nth-child(2){font-size:22px}
+.viewport small{position:absolute;bottom:9px;text-align:center;width:100%;pointer-events:none}
+.inspector{padding:22px}.inspector .toggle{margin-top:14px}.inspector .toggle button{flex:1}
+#models,#parts{display:flex;flex-wrap:wrap;gap:6px}
+#models button[aria-pressed=true],#parts button[aria-pressed=true]{background:var(--moss);color:white;border-color:var(--moss)}
+#parts button{font-size:15px;padding:0 11px}
+#solo{color:var(--moss);min-height:44px;text-decoration:underline;font-size:15px}
+#selected{display:block;margin-top:14px}
+#explode{appearance:none;width:100%;height:44px;margin:6px 0;cursor:pointer;background:linear-gradient(to right,var(--moss) var(--fill),var(--rule) var(--fill)) center / 100% 5px no-repeat}
+#explode::-webkit-slider-thumb{appearance:none;background:var(--moss);border:3px solid #fffef9;border-radius:50%;width:24px;height:24px;box-shadow:0 0 0 1px var(--moss)}
+#explode::-moz-range-thumb{background:var(--moss);border-radius:50%;width:21px;height:21px}
+.lab button:hover{box-shadow:inset 0 0 0 1px var(--moss)}
+figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
+@media(min-width:760px){.bench{grid-template-columns:minmax(0,1fr) 330px}.viewport{min-height:510px}.inspector{padding:30px}}
+@media(max-width:390px){#models button{padding:0 10px}}
+#parts{position:relative;max-height:198px;overflow:auto;align-content:start;padding:4px;scrollbar-width:thin}
+#parts button{font-size:14px}#inventory{font-size:15px;max-width:56%}
+#selected{min-height:42px}
+@media(min-width:760px){.viewport{min-height:550px}}
 </style></head>
 <body><header class="wrap">
 <a class="brand" href="/" aria-label="jujulabs home"><img src="/products/forma/studio.svg" alt="" width="34" height="34"><strong><i>ȷ</i>u<i>ȷ</i>ulabs</strong></a>
-<nav><a href="#quote">How it works</a><a href="#examples">Examples</a><a class="pill" href="#pilot">Start a pilot</a></nav></header>
+<nav><a href="#preview">3D preview</a><a href="#quote">How it works</a><a href="#examples">Examples</a><a class="pill" href="#pilot">Start a pilot</a></nav></header>
 <main>
 <section class="wrap hero">
 <div class="intro"><div class="name">Forma by jujulabs</div>
 <h1>Turn a customer message into a quote.</h1>
 <p>We build quoting tools for fabrication shops. Your team gets an itemized draft with a product sketch, priced from your own rate sheet.</p>
-<div class="actions"><a class="pill" href="#quote">Try a sample quote</a><a class="under" href="#examples">See examples</a></div></div>
+<div class="actions"><a class="pill" href="#quote">Try a sample quote</a><a class="under" href="#preview">Explore in 3D</a></div></div>
 <div class="scene"><div class="sheet">
 <div class="flex head"><b>Quotation</b><span>Sample 014</span></div>
 <img src="/products/forma/window.svg" alt="Exploded drawing of a two-panel sliding window with tinted glass">
@@ -113,11 +139,29 @@ h1{font-size:clamp(52px,6.25vw,88px)}
 <p id="math">3 × ₱5,400 + ₱1,500 installation</p>
 <div class="flex total">Draft total <output id="amount" aria-live="polite">₱17,700</output></div>
 <small>Illustrative prices only</small></div></section></div>
+<section class="wrap lab" id="preview">
+<h2>See how the pieces fit.</h2>
+<p>Rotate a sample design, pull the assembly apart and pick a component to inspect. The window has 112 pieces. Isolate one to see its approximate size. All three designs are for quotation previews only.</p>
+<div id="models" aria-label="Sample design" role="group"><button>Window</button><button>Cabinet</button><button>Café sign</button></div>
+<div class="bench">
+<div class="viewport">
+<div id="model" tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate. Pinch to zoom."></div>
+<div class="tools"><button id="farther" aria-label="Zoom out">−</button><button id="closer" aria-label="Zoom in">+</button><button id="homeView">Reset view</button></div>
+<small>Drag to rotate or use the arrow keys</small></div>
+<div class="inspector">
+<h3>Assembly</h3>
+<div class="toggle"><button id="whole">Assembled</button><button id="apart">Exploded</button></div>
+<input id="explode" aria-label="Part separation" type="range" min="0" max="100" value="0">
+<div class="flex"><strong id="inventory">Parts</strong><button id="solo" disabled>Isolate part</button></div>
+<div id="parts"></div>
+<small id="selected" role="status"></small>
+</div></div></section>
+<script defer src="/products/forma/viewer.js"></script>
 <section class="wrap examples" id="examples"><h2>What would your shop quote?</h2><p>Three sample orders with different pricing rules. Each includes installation.</p>
 <div class="jobs">
-<figure><img src="/products/forma/window.svg" alt="Aluminum frame and sliding panes"><figcaption><h3>Sliding windows</h3><p>Three 120 × 150 cm windows. Switching from tinted to clear glass saves ₱2,100 across the order.</p><b>₱15,600 with clear glass</b></figcaption></figure>
-<figure><img src="/products/forma/cabinet.svg" alt="Three drawers separated from a 90 cm base cabinet"><figcaption><h3>Custom cabinets</h3><p>Two 90 cm base cabinets with three drawers each. The runner upgrade applies to all six drawers.</p><b>₱31,200 with soft-close runners</b></figcaption></figure>
-<figure><img src="/products/forma/sign.svg" alt="Layered round lightbox with a coffee cup face"><figcaption><h3>Café signage</h3><p>One 120 cm round sign. Backlighting adds ₱4,700 to the unlit option. Electrical work is quoted separately.</p><b>₱14,300 with backlighting</b></figcaption></figure>
+<figure><img src="/products/forma/window.svg" alt="Aluminum frame and sliding panes"><figcaption><h3>Sliding windows</h3><p>Three 120 × 150 cm windows. Switching from tinted to clear glass saves ₱2,100 across the order.</p><b>₱15,600 with clear glass</b><a class="under" href="#preview" data-preview="0">Inspect in 3D</a></figcaption></figure>
+<figure><img src="/products/forma/cabinet.svg" alt="Three drawers separated from a 90 cm base cabinet"><figcaption><h3>Custom cabinets</h3><p>Two 90 cm base cabinets with three drawers each. The runner upgrade applies to all six drawers.</p><b>₱31,200 with soft-close runners</b><a class="under" href="#preview" data-preview="1">Inspect in 3D</a></figcaption></figure>
+<figure><img src="/products/forma/sign.svg" alt="Layered round lightbox with a coffee cup face"><figcaption><h3>Café signage</h3><p>One 120 cm round sign. Backlighting adds ₱4,700 to the unlit option. Electrical work is quoted separately.</p><b>₱14,300 with backlighting</b><a class="under" href="#preview" data-preview="2">Inspect in 3D</a></figcaption></figure>
 </div></section>
 <section id="pilot" class="end"><div class="wrap"><div><h2>Let’s start with one product.</h2><p>Tell us what you make and how you quote it today. We’ll scope a paid pilot around one product line and agree on a fee before work begins.</p></div><a class="pill" href="mailto:juliusbaliling25@gmail.com?subject=Forma%20pilot%20inquiry&amp;body=Hi%20Julius%2C%0A%0AWe%20make%20...%0AWe%20currently%20quote%20using%20...%0AThe%20slowest%20part%20is%20...">Email JujuLabs about a pilot</a></div></section>
 </main>
