@@ -166,3 +166,7 @@ body>header,main{display:none!important}#paper,#paper:not([open]){display:block!
 #paperTotal{white-space:pre-line;text-align:right;font-weight:bold;break-inside:avoid}
 th,td{padding:8px 5px}tr{break-inside:avoid}
 }
+
+.exports{display:flex;gap:16px;align-items:center}
+#csv:not([href]){opacity:.45}
+#copied{margin-top:6px}

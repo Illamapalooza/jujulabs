@@ -32,7 +32,10 @@ function selectRow(index,scroll=false){
 function render(){
  const bad=inputIds.find(id=>!$(id).validity.valid)
  $('print').disabled=!!bad
- $('csv').disabled=!!bad||!parts
+ $('copy').disabled=!!bad||!parts
+ $('csv').removeAttribute('href')
+ text('copied','')
+ $('manualCopy').hidden=true
  $('add').disabled=!!bad||rows.length>=12
  for(const b of document.querySelectorAll('#tabs button,#lines button'))b.disabled=!!bad
  text('error',bad?'Check '+$(bad).parentNode.textContent+'. '+$(bad).validationMessage:'')
@@ -79,6 +82,7 @@ function render(){
  text('grand',money(subtotal+labor))
  text('partsSummary',count+(count===1?' window · ':' windows · ')+(parts?parts.reduce((n,p)=>n+p[1],0)*count+' pieces':'reference assembly'))
  text('area',sqm.toFixed(3)+' m² total opening area')
+ if(parts)prepareExport()
 }
 function parseInquiry(message){
  const dims=[...message.matchAll(/(\d+(?:\.\d+)?)\s*(mm|cm|m)?\s*[x×]\s*(\d+(?:\.\d+)?)\s*(mm|cm|m)\b/gi)]
@@ -136,13 +140,22 @@ function csvRows(){
  rows.forEach((r,i)=>parts.forEach(([name,n])=>data.push([mark(i),r.width,r.height,glass(r),name==='Tinted glass'?glass(r)+' glass':name,n,r.qty,n*r.qty])))
  return data
 }
-$('csv').onclick=()=>{
+function prepareExport(){
  const csv=csvRows().map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}))
- a.download='forma-reference-parts.csv'
- a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ $('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv)
+}
+$('copy').onclick=async()=>{
+ const data=csvRows().map(row=>row.join('\t')).join('\n')
+ try{
+  await navigator.clipboard.writeText(data)
+  text('copied','Parts copied. Paste into Excel or Google Sheets.')
+ }catch{
+  const field=$('manualCopy')
+  field.value=data
+  field.hidden=false
+  field.select()
+  text('copied','Copy the selected rows and paste into your spreadsheet.')
+ }
 }
 selectRow(0)
 fetch('/products/forma/window.json').then(r=>r.json()).then(data=>{

@@ -62,7 +62,8 @@
 <small id="selected" role="status"></small>
 </details><small>Illustrative 3D proportions. Hardware and travel are approximate.</small></div></section></div>
 <section class="panel schedule" id="schedule">
-<div class="flex"><h2>Window schedule</h2><button class="soft" id="csv" disabled>Parts list (CSV)</button></div>
+<div class="flex"><h2>Window schedule</h2><div class="exports"><button id="copy" class="under" disabled>Copy parts</button><a class="soft" id="csv" download="forma-reference-parts.csv">Parts list (CSV)</a></div></div>
+<small role="status" id="copied"></small><textarea id="manualCopy" hidden readonly aria-label="Select and copy the parts list"></textarea>
 <div class="tableWrap"><table><thead><tr><th>Mark</th><th>Size (mm)</th><th>Glass</th><th>Qty</th><th>Unit price</th><th>Amount</th><th class="edit">Edit</th></tr></thead><tbody id="lines"></tbody></table></div>
 <div class="summary"><div><b id="partsSummary"></b><p id="area"></p><small>Counts use the reference assembly for each window. Use these counts for planning only. Verify all cuts separately.</small></div>
 <div><div class="flex">Windows <span id="sub"></span></div><div class="flex">Installation <span id="labor"></span></div><div class="flex total">Total <b id="grand"></b></div></div></div>
