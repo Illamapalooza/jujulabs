@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/forma/demo", destination: "/products/forma/demo.html" },
         { source: "/forma", destination: "/products/forma.html" },
         { source: "/pocketshop", destination: "/products/pocketshop.html" },
         { source: "/dexai", destination: "/products/dexai.html" },

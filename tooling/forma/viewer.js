@@ -14,6 +14,7 @@ controls.enablePan=false;controls.minZoom=.55;controls.maxZoom=4
 controls.mouseButtons.RIGHT=null
 const sky=new T.HemisphereLight(0xfffef4,0xe0d9c8,1.75),key=new T.DirectionalLight(0xfffcf4,2.1)
 key.position.set(4,6,5);scene.add(sky,key)
+const estimator=stage.hasAttribute('data-estimator')
 const root=new T.Group()
 scene.add(root)
 let active=0,selected=-1,isolated=false,amount=0,frame=0
@@ -94,7 +95,7 @@ function layout(){
  const w=stage.clientWidth,h=stage.clientHeight
  if(!w||!h)return
  if(canvas.clientWidth!==w||canvas.clientHeight!==h)renderer.setSize(w,h)
- const size=isolated ? root.userData.radius : (rooms[active].visible?[2230,1650,1980][active]:[1840,1370,1500][active]*(1+amount*[.47,.57,.66][active]))/2
+ const size=estimator&&!isolated ? Math.max(1200*root.scale.x,1500*root.scale.y)*.72*(1+amount*.7) : isolated ? root.userData.radius : (rooms[active].visible?[2230,1650,1980][active]:[1840,1370,1500][active]*(1+amount*[.47,.57,.66][active]))/2
  camera.top=size*Math.max(1,h/w);camera.bottom=-camera.top;camera.right=size*Math.max(1,w/h);camera.left=-camera.right
  camera.updateProjectionMatrix();render()
 }
@@ -109,6 +110,9 @@ function pose(){
   })
  })
  motionPose()
+ if(estimator){
+  root.scale.set(isolated?1:Number(stage.dataset.width)/1200,isolated?1:Number(stage.dataset.height)/1500,1)
+ }
  root.position.set(0,0,0)
  if(isolated){
   root.updateMatrixWorld(true)
@@ -144,7 +148,7 @@ function select(j){
  Array.from($('parts').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
  $('solo').disabled=j<0
  $('solo').textContent=isolated?'Show assembly':'Isolate part'
- $('selected').textContent=j<0?'Select a part to inspect it':root.children[j].name+' · '+root.children[j].userData.size
+ $('selected').textContent=j<0?'Select a part to inspect it':root.children[j].name+(estimator?' · reference part':' · '+root.children[j].userData.size)
  if(j>=0){
  const btn=$('parts').children[j]
  if(btn.offsetTop<$('parts').scrollTop||btn.offsetTop+btn.offsetHeight>$('parts').scrollTop+$('parts').clientHeight)$('parts').scrollTop=btn.offsetTop
@@ -168,7 +172,7 @@ async function load(index){
  if(nonce!==request)return
  $('loading').textContent=''
  const defs=data.get(key)
- context=true
+ context=!estimator
 
  release();active=index;prepare()
  root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear();assemble(defs)
@@ -351,7 +355,7 @@ canvas.addEventListener('pointermove',e=>{
  if(active===0){
   const opposite=d.k==='left'?'right':'left'
   const facing=camera.position.z<0?-1:1
-  change=dx*facing*(d.k==='left'?1:-1)*(camera.right-camera.left)/(rect.width*camera.zoom*516)
+  change=dx*facing*(d.k==='left'?1:-1)*(camera.right-camera.left)/(rect.width*camera.zoom*516*root.scale.x)
   state[d.k]=T.MathUtils.clamp(d.start+change,0,1-state[opposite])
  }else{
   change=dy/Math.max(95,rect.height*.32)
@@ -388,7 +392,16 @@ stage.onkeydown=e=>{
 Array.from($('models').children).forEach((b,i)=>b.onclick=()=>load(i))
 document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>load(+b.dataset.preview))
 window.addEventListener('glasschange',e=>{
+ if(estimator&&root.children.length){
+  const glass=root.children[12]
+  glass.name=e.detail?'Tinted glass':'Clear glass'
+  $('parts').children[12].textContent=glass.name+' × '+glass.children.length
+  if(selected===12)select(12)
+ }
  if(active===0&&root.children.length)root.children[12].children.forEach(m=>{m.material.color.set(e.detail?'#5aa9dc':'#dae9ee');m.material.opacity=e.detail?.46:.13})
  render()
+})
+if(estimator)window.addEventListener('resizewindow',()=>{
+ if(root.children.length)reset()
 })
 load(0)
