@@ -118,6 +118,10 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 #model{inset:0}
 .viewport small{background:#fffef9ed;width:auto;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:20px;pointer-events:none}
 @media(max-width:500px){.context{align-items:start;flex-direction:column}.viewport small{font-size:13px}}
+#dragMode{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#fffef9;border:1px solid var(--rule);border-radius:28px;white-space:nowrap;padding:3px;box-shadow:0 2px 8px #282b201a}
+#dragMode button{font-size:14px;min-height:44px;padding:0 14px;border-radius:24px}
+#dragMode button[aria-pressed=true]{background:var(--moss);color:white}
+#model[data-drag]>*{cursor:var(--drag-cursor)}
 #motion{border-bottom:1px solid var(--rule);margin-bottom:16px;padding-bottom:12px}
 #actions:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
 #actions button{min-height:44px;padding:0 10px;background:var(--sage);border-radius:24px;color:var(--moss);font-size:14px;font-weight:600}
@@ -160,14 +164,15 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <small>Sample rates per complete window. Counts come from the design. Confirm supplier specifications before ordering.</small></div></section></div>
 <section class="wrap lab" id="preview">
 <h2>See how the pieces fit.</h2>
-<p>Unlock the window and slide a pane, open a drawer or light up the café sign. Switch to exploded view to inspect the parts. Motion is illustrative.</p>
+<p>Drag a window pane, open a drawer or light up the café sign. Switch to exploded view to inspect the parts. Motion is illustrative.</p>
 <div id="models" aria-label="Sample design" role="group"><button>Window</button><button>Cabinet</button><button>Café sign</button></div>
 <div class="flex context"><span id="sceneNote"></span><button id="setting" aria-pressed="true">Hide background</button></div><span role="status" id="loading"></span>
 <div class="bench">
 <div class="viewport">
-<div id="model" tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate. Pinch to zoom."></div>
+<div id="model" tabindex="0" aria-label="3D model. Drag parts in Move parts mode. Use Rotate view or arrow keys to rotate."></div>
 <div class="tools"><button id="farther" aria-label="Zoom out">−</button><button id="closer" aria-label="Zoom in">+</button><button id="homeView">Reset view</button></div>
-<small>Drag the background to rotate</small></div>
+<div id="dragMode" role="group" aria-label="Drag behavior"><button id="operate" aria-pressed="true">Move parts</button><button id="orbit" aria-pressed="false">Rotate view</button></div>
+<small id="rotateHint" hidden>Drag to rotate</small></div>
 <div class="inspector">
 <div id="motion"><div id="actions" role="group" aria-label="Try the moving parts"></div>
 <small id="helpMove" role="status"></small></div>
@@ -178,7 +183,7 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <div id="parts"></div>
 <small id="selected" role="status"></small>
 </div></div></section>
-<script defer src="/products/forma/viewer.js"></script>
+<script defer src="/products/forma/viewer.js?v=drag2"></script>
 <section class="wrap examples" id="examples"><h2>What would your shop quote?</h2><p>Three sample orders with different pricing rules. Each includes installation.</p>
 <div class="jobs">
 <figure><img src="/products/forma/window.svg" alt="Aluminum frame and sliding panes"><figcaption><h3>Sliding windows</h3><p>Three 120 × 150 cm windows. Switching from tinted to clear glass saves ₱2,100 across the order.</p><b>₱15,600 with clear glass</b><a class="under" href="#preview" data-preview="0">Inspect in 3D</a></figcaption></figure>
