@@ -198,7 +198,7 @@ for(const [id,f] of [['closer',1.22],['farther',1/1.22]])$(id).onclick=()=>{
 const ray=new T.Raycaster()
 let down
 import {bindMotion,transform} from './motion.js'
-const initial=()=>({left:0,right:0,lock:0,top:0,middle:0,bottom:0,light:0})
+const initial=()=>({left:0,right:0,lock:1,top:0,middle:0,bottom:0,light:0})
 let state=initial(),anim=0,gesture=null,pending=null
 const actions=[
  {lock:'lock',left:'left',right:'right'},
@@ -210,10 +210,24 @@ const words={
  top:['Open top','Close top'],middle:['Open middle','Close middle'],bottom:['Open bottom','Close bottom'],
  light:['Lights on','Lights off']
 }
+let rotate=false
+function setRotate(value){
+ release();down=null;rotate=value;sync()
+}
+$('operate').onclick=()=>setRotate(false)
+$('orbit').onclick=()=>setRotate(true)
 function sync(){
  const busy=amount>0||isolated
+ const viewOnly=busy||active===2
+ controls.enableRotate=viewOnly||rotate
+ $('dragMode').hidden=viewOnly
+ $('rotateHint').hidden=!viewOnly
+ $('operate').setAttribute('aria-pressed',String(!rotate))
+ $('orbit').setAttribute('aria-pressed',String(rotate))
+ stage.toggleAttribute('data-drag',!controls.enableRotate)
+ stage.style.setProperty('--drag-cursor',active===1?'ns-resize':state.lock===1?'ew-resize':'default')
  $('actions').hidden=busy
- const hint=busy?'Select a part to inspect it.':[
+ const hint=busy?'Select a part to inspect it.':rotate&&active!==2?'Choose Move parts to drag the product.':[
   state.lock<1?'Unlock to slide a pane.':state.left+state.right>0?'Close both panes to lock.':'Drag either pane to slide it.',
   'Tap a drawer or drag its front down to open.',
   'Tap the sign to switch the light.'
@@ -227,7 +241,7 @@ function sync(){
  }
 }
 function prepare(){
- finishMotion();release();state=initial()
+ finishMotion();release();rotate=false;state=initial()
  $('actions').replaceChildren(...Object.keys(actions[active]).map(key=>{
   const button=document.createElement('button')
   button.dataset.key=key
@@ -287,18 +301,39 @@ function act(k){
 function pick(e){
  const b=canvas.getBoundingClientRect()
  ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),camera)
- return ray.intersectObjects(root.children.filter(g=>g.visible),true).find(h=>h.object.isMesh)?.object
+ const hits=ray.intersectObjects(root.children.filter(g=>g.visible),true)
+ const front=hits.find(h=>h.object.isMesh)?.object
+ if(active===0&&front?.userData.handle!=='lock'){
+  // When panes overlap, let the visitor pull the open one back into place.
+  const open=state.left>0?'left':state.right>0?'right':null
+  if(open){
+   const sash=hits.find(h=>h.object.isMesh&&h.object.userData.key===open)
+   if(sash)return sash.object
+  }
+ }
+ return front
 }
 function release(){
  gesture=null;controls.enabled=true
 }
 canvas.addEventListener('pointerdown',e=>{
  if(gesture){release();down=null;return}
- if(isolated||amount||e.button!==0)return
- const m=pick(e),k=m?.userData.handle
+ if(isolated||amount||e.button!==0||rotate)return
+ const m=pick(e)
+ // Keep narrow trim, seals and fasteners draggable with the moving panel.
+ let k=m?.userData.handle||m?.userData.key
+ if(active===0&&m&&!k){
+  const point=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),0),new T.Vector3())
+  if(point&&Math.abs(point.x)<580&&Math.abs(point.y)<710){
+   if(Math.abs(point.x+277.5-516*state.left)<290)k='left'
+   else if(Math.abs(point.x-277.5+516*state.right)<290)k='right'
+  }
+ }
  if(!k)return
  if(pending){finishMotion();motionPose();render()}
  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,k,start:state[k],drag:false}
+ e.stopImmediatePropagation()
+ down=null
  controls.enabled=false
  canvas.setPointerCapture(e.pointerId)
 },true)
@@ -325,6 +360,9 @@ canvas.addEventListener('pointermove',e=>{
  motionPose();render()
 })
 canvas.addEventListener('pointercancel',()=>{release();down=null})
+canvas.addEventListener('lostpointercapture',e=>{
+ if(gesture?.id===e.pointerId)release()
+})
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]})
 canvas.addEventListener('pointerup',e=>{
  if(gesture&&gesture.id===e.pointerId){
