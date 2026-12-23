@@ -118,6 +118,13 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 #model{inset:0}
 .viewport small{background:#fffef9ed;width:auto;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:20px;pointer-events:none}
 @media(max-width:500px){.context{align-items:start;flex-direction:column}.viewport small{font-size:13px}}
+#motion{border-bottom:1px solid var(--rule);margin-bottom:16px;padding-bottom:12px}
+#actions:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+#actions button{min-height:44px;padding:0 10px;background:var(--sage);border-radius:24px;color:var(--moss);font-size:14px;font-weight:600}
+#actions button:first-child{background:var(--moss);color:white}
+#actions button:disabled{opacity:.66;cursor:not-allowed}
+#helpMove{display:block;margin-top:6px}
+@media(min-width:760px){#parts{max-height:142px}.inspector{padding:22px}.viewport{min-height:585px}}
 </style></head>
 <body><header class="wrap">
 <a class="brand" href="/" aria-label="jujulabs home"><img src="/products/forma/studio.svg" alt="" width="34" height="34"><strong><i>ȷ</i>u<i>ȷ</i>ulabs</strong></a>
@@ -153,15 +160,17 @@ figcaption .under{display:flex;width:fit-content;font-weight:600;margin-top:6px}
 <small>Sample rates per complete window. Counts come from the design. Confirm supplier specifications before ordering.</small></div></section></div>
 <section class="wrap lab" id="preview">
 <h2>See how the pieces fit.</h2>
-<p>Rotate a sample design, pull the assembly apart and pick a component to inspect. See each design in place or hide the background for a full rotation. All three designs are for quotation previews only.</p>
+<p>Unlock the window and slide a pane, open a drawer or light up the café sign. Switch to exploded view to inspect the parts. Motion is illustrative.</p>
 <div id="models" aria-label="Sample design" role="group"><button>Window</button><button>Cabinet</button><button>Café sign</button></div>
 <div class="flex context"><span id="sceneNote"></span><button id="setting" aria-pressed="true">Hide background</button></div><span role="status" id="loading"></span>
 <div class="bench">
 <div class="viewport">
 <div id="model" tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate. Pinch to zoom."></div>
 <div class="tools"><button id="farther" aria-label="Zoom out">−</button><button id="closer" aria-label="Zoom in">+</button><button id="homeView">Reset view</button></div>
-<small>Drag to rotate or use the arrow keys</small></div>
+<small>Drag the background to rotate</small></div>
 <div class="inspector">
+<div id="motion"><div id="actions" role="group" aria-label="Try the moving parts"></div>
+<small id="helpMove" role="status"></small></div>
 <h3>Assembly</h3>
 <div class="toggle"><button id="whole">Assembled</button><button id="apart">Exploded</button></div>
 <input id="explode" aria-label="Part separation" type="range" min="0" max="100" value="0">

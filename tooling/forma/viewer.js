@@ -71,6 +71,7 @@ function assemble(definitions){
     mesh.position.add(delta)
     shift=[-delta.x,-delta.y,-delta.z-460]
    }
+   bindMotion(mesh,active,id,c)
    mesh.userData.home=mesh.position.clone()
    mesh.userData.offset=new T.Vector3(...shift)
    group.userData.size=bounds.getSize(new T.Vector3()).toArray().map(n=>+n.toFixed(1)).join(' × ')+' mm'
@@ -104,10 +105,10 @@ function pose(){
  g.visible=!isolated||j===selected
  g.children.forEach((m,n)=>{
    m.visible=!isolated||n===0
-   if(m.userData.home)m.position.copy(m.userData.home).addScaledVector(m.userData.offset,amount)
-   m.material.emissive.setHex(j===selected?0x965000:0)
+
   })
  })
+ motionPose()
  root.position.set(0,0,0)
  if(isolated){
   root.updateMatrixWorld(true)
@@ -124,6 +125,7 @@ function pose(){
  layout()
 }
 function move(target){
+ finishMotion();release()
  if(target===1 && context){
  context=false;contextual();camera.position.set(4600,2100,7200);camera.zoom=1;controls.update()
  }
@@ -151,7 +153,7 @@ function select(j){
 }
 function reset(){
  cancelAnimationFrame(frame);amount=0;isolated=false
- contextual();camera.position.set(...(context?[1200,active===1?1330:450,8300]:[4100,2350,7200]));camera.zoom=1;controls.target.set(0,0,0);controls.update();select(-1)
+ contextual();camera.position.set(...(context?[active===1?2500:1200,active===1?3090:450,8300]:[4100,2350,7200]));camera.zoom=1;controls.target.set(0,0,0);controls.update();select(-1)
 }
 async function load(index){
  const nonce=++request
@@ -168,7 +170,7 @@ async function load(index){
  const defs=data.get(key)
  context=true
 
- active=index
+ release();active=index;prepare()
  root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear();assemble(defs)
  $('inventory').textContent=defs.reduce((sum,d)=>sum+d[4].length,0)+' pieces in '+defs.length+' part types'
  $('parts').scrollTop=0
@@ -188,15 +190,148 @@ $('explode').oninput=e=>{cancelAnimationFrame(frame);if(context&&+e.target.value
  amount=+e.target.value/100;pose()}
 $('whole').onclick=()=>{isolated=false;select(-1);move(0)}
 $('apart').onclick=()=>{isolated=false;select(-1);move(1)}
-$('homeView').onclick=reset
+$('homeView').onclick=()=>{prepare();reset()}
 $('solo').onclick=()=>{isolated=!isolated;camera.zoom=1;contextual();controls.update();select(selected)}
 for(const [id,f] of [['closer',1.22],['farther',1/1.22]])$(id).onclick=()=>{
  camera.zoom=T.MathUtils.clamp(camera.zoom*f,.55,4);camera.updateProjectionMatrix();render()
 }
 const ray=new T.Raycaster()
 let down
+import {bindMotion,transform} from './motion.js'
+const initial=()=>({left:0,right:0,lock:0,top:0,middle:0,bottom:0,light:0})
+let state=initial(),anim=0,gesture=null,pending=null
+const actions=[
+ {lock:'lock',left:'left',right:'right'},
+ {top:'top',middle:'middle',bottom:'bottom'},
+ {light:'light'}
+]
+const words={
+ lock:['Unlock','Lock'],left:['Open left','Close left'],right:['Open right','Close right'],
+ top:['Open top','Close top'],middle:['Open middle','Close middle'],bottom:['Open bottom','Close bottom'],
+ light:['Lights on','Lights off']
+}
+function sync(){
+ const busy=amount>0||isolated
+ $('actions').hidden=busy
+ const hint=busy?'Select a part to inspect it.':[
+  state.lock<1?'Unlock to slide a pane.':state.left+state.right>0?'Close both panes to lock.':'Drag either pane to slide it.',
+  'Tap a drawer or drag its front down to open.',
+  'Tap the sign to switch the light.'
+ ][active]
+ if($('helpMove').textContent!==hint)$('helpMove').textContent=hint
+ for(const button of $('actions').children){
+  const key=button.dataset.key
+  const text=words[key][Number(state[key]>0)]
+  if(button.textContent!==text)button.textContent=text
+  button.disabled=active===0&&(key==='lock'?state.left+state.right>0:state.lock<1)
+ }
+}
+function prepare(){
+ finishMotion();release();state=initial()
+ $('actions').replaceChildren(...Object.keys(actions[active]).map(key=>{
+  const button=document.createElement('button')
+  button.dataset.key=key
+  button.onclick=()=>act(key)
+  return button
+ }))
+ sync()
+}
+function motionPose(){
+ const values=amount>0||isolated?initial():state
+ root.children.forEach((g,j)=>g.children.forEach(m=>{
+  m.position.copy(m.userData.home).addScaledVector(m.userData.offset,amount)
+  m.material.emissive.setHex(j===selected?0x965000:0)
+  transform(m,active,values)
+ }))
+ if(active===2){
+  const intensity=values.light
+  sky.intensity=1.75-intensity*1.46
+  key.intensity=2.1-intensity*1.73
+ }else{sky.intensity=1.75;key.intensity=2.1}
+ sync()
+}
+function finishMotion(){
+ if(!pending)return
+ cancelAnimationFrame(anim)
+ Object.assign(state,pending)
+ pending=null
+}
+function tween(to,duration=530){
+ pending=to
+ const from={...state},start=performance.now()
+ const tick=t=>{
+  const p=Math.max(0,Math.min(1,(t-start)/duration)),ease=1-(1-p)**3
+  for(const k in to)state[k]=p===1?to[k]:from[k]+(to[k]-from[k])*ease
+  motionPose();render()
+  if(p<1)anim=requestAnimationFrame(tick)
+  else pending=null
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)tick(start+duration)
+ else anim=requestAnimationFrame(tick)
+}
+function act(k){
+ if(isolated||amount||!k)return
+ if(pending){finishMotion();motionPose();render()}
+ if(k==='lock'&&state.left+state.right)return
+ if((k==='left'||k==='right')&&state.lock<1){
+  $('helpMove').textContent='The window is locked. Choose Unlock first.'
+  $('actions').firstElementChild.focus({preventScroll:true})
+  return
+ }
+ const to={[k]:state[k]>0?0:1}
+ if(k==='left'||k==='right')to[k==='left'?'right':'left']=0
+ if(k==='lock')select(25)
+ else if(selected!==-1)select(-1)
+ tween(to)
+}
+function pick(e){
+ const b=canvas.getBoundingClientRect()
+ ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),camera)
+ return ray.intersectObjects(root.children.filter(g=>g.visible),true).find(h=>h.object.isMesh)?.object
+}
+function release(){
+ gesture=null;controls.enabled=true
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(gesture){release();down=null;return}
+ if(isolated||amount||e.button!==0)return
+ const m=pick(e),k=m?.userData.handle
+ if(!k)return
+ if(pending){finishMotion();motionPose();render()}
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY,k,start:state[k],drag:false}
+ controls.enabled=false
+ canvas.setPointerCapture(e.pointerId)
+},true)
+canvas.addEventListener('pointermove',e=>{
+ const d=gesture
+ if(!d||d.id!==e.pointerId)return
+ const dx=e.clientX-d.x,dy=e.clientY-d.y
+ if(!d.drag&&Math.hypot(dx,dy)<5)return
+ d.drag=true
+ if(d.k==='lock'||d.k==='light')return
+ if(active===0&&state.lock!==1){$('helpMove').textContent='Choose Unlock before sliding a pane.';return}
+ if(selected>=0)select(-1)
+ const rect=canvas.getBoundingClientRect()
+ let change
+ if(active===0){
+  const opposite=d.k==='left'?'right':'left'
+  const facing=camera.position.z<0?-1:1
+  change=dx*facing*(d.k==='left'?1:-1)*(camera.right-camera.left)/(rect.width*camera.zoom*516)
+  state[d.k]=T.MathUtils.clamp(d.start+change,0,1-state[opposite])
+ }else{
+  change=dy/Math.max(95,rect.height*.32)
+  state[d.k]=T.MathUtils.clamp(d.start+change,0,1)
+ }
+ motionPose();render()
+})
+canvas.addEventListener('pointercancel',()=>{release();down=null})
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]})
 canvas.addEventListener('pointerup',e=>{
+ if(gesture&&gesture.id===e.pointerId){
+  const d=gesture;release();down=null
+  if(!d.drag)act(d.k)
+  return
+ }
  if(isolated||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return
  const b=canvas.getBoundingClientRect()
  ray.setFromCamera(new T.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),camera)
