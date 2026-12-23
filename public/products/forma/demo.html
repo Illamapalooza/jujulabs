@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma — Sliding window estimator by jujulabs</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Try a working aluminum window estimate. Change sizes, inspect the 3D assembly and export a sample quotation and bill of materials.">
+<link rel="icon" href="/products/forma/studio.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/products/forma/demo.css">
+<script defer src="/products/forma/demo.js"></script>
+<script defer src="/products/forma/viewer.js?v=est1"></script>
+</head><body>
+<header class="wrap">
+<a class="brand" href="/forma"><img src="/products/forma/studio.svg" width="31" height="31" alt="">Forma <small>by jujulabs</small></a>
+<nav><button id="reset">Reset sample</button><a class="pill" href="mailto:juliusbaliling25@gmail.com?subject=Forma%20for%20our%20shop">Request a pilot</a></nav></header>
+<main class="wrap">
+<section class="title flex"><div><h1>Sliding window estimate</h1><p>Two-panel aluminum windows · Sample rates in Philippine pesos</p></div>
+<div class="price"><small>Project total</small><output id="total" aria-live="polite"></output></div></section>
+<div class="workspace">
+<section class="panel controls">
+<label for="brief">Customer inquiry</label>
+<textarea id="brief" rows="3" maxlength="450">Pa-quote ko ug 3 ka sliding windows, 120 × 150 cm, tinted glass, apil installation.</textarea>
+<div class="flex"><button class="under" id="example">Try another example</button><button class="soft" id="apply">Apply inquiry</button></div>
+<small id="feedback" role="status">Use one size per message, or edit the fields below.</small>
+<hr>
+<div class="flex"><h2 id="opening">Window W01</h2><button id="add" class="under">+ Add size</button></div>
+<div id="tabs" aria-label="Window schedule" role="group"></div>
+<form id="spec">
+<div class="fields">
+<label>Width (mm)<input id="width" type="number" min="600" max="3000" required></label>
+<label>Height (mm)<input id="height" type="number" min="600" max="2400" required></label>
+<label>Quantity<input id="qty" type="number" min="1" max="100" required></label>
+</div>
+<div class="flex"><b>Glass</b><div class="toggle" role="group" aria-label="Glass type"><button type="button" id="tint">Tinted</button><button type="button" id="clear">Clear</button></div></div>
+<p id="linePrice"></p>
+<label class="check"><input type="checkbox" id="install" checked>Include installation for the project</label>
+<details id="rates"><summary>Adjust sample rates</summary>
+<small>Complete window per m², plus a flat installation charge. These settings apply to all sizes.</small>
+<div class="fields"><label>Clear (₱)<input type="number" id="base" min="1" max="100000" required value="2611.11" step=".01"></label><label>Tinted (₱)<input type="number" id="dark" min="1" max="100000" required value="3000" step=".01"></label><label>Install (₱)<input id="fee" type="number" min="0" max="1000000" required value="1500" step=".01"></label></div>
+</details></form>
+<p id="error" role="alert"></p>
+<div class="jump"><a class="pill" href="#schedule" id="review">Review quotation ↓</a><a class="under" href="#drawing">View in 3D</a></div>
+</section>
+<section class="panel drawing" id="drawing" aria-label="Interactive drawing">
+<div class="flex drawingHead"><div><b id="drawingTitle">W01</b><small id="dimensions"></small></div>
+<div class="toggle"><button id="whole">Assembled</button><button id="apart">Exploded</button></div></div>
+<div hidden><div id="models"></div><button id="setting"></button><span id="sceneNote"></span></div>
+<div role="status" id="loading"></div>
+<div class="viewport">
+<div id="model" data-estimator data-width="1200" data-height="1500" tabindex="0" aria-label="3D model. Drag parts in Move parts mode. Use Rotate view or arrow keys to rotate."></div>
+<div class="tools"><button id="farther" aria-label="Zoom out">−</button><button id="closer" aria-label="Zoom in">+</button><button id="homeView">Reset view</button></div>
+<div id="dragMode" role="group" aria-label="Drag behavior"><button id="operate" aria-pressed="true">Move parts</button><button id="orbit" aria-pressed="false">Rotate view</button></div>
+<small id="rotateHint" hidden>Drag to rotate</small></div>
+<div class="inspector">
+<div id="motion"><div id="actions" role="group" aria-label="Try the moving parts"></div>
+<small id="helpMove" role="status"></small></div>
+<details><summary>Inspect individual parts</summary>
+
+<input id="explode" aria-label="Part separation" type="range" min="0" max="100" value="0">
+<div class="flex"><strong id="inventory">Parts</strong><button id="solo" disabled>Isolate part</button></div>
+<div id="parts"></div>
+<small id="selected" role="status"></small>
+</details><small>Illustrative 3D proportions. Hardware and travel are approximate.</small></div></section></div>
+<section class="panel schedule" id="schedule">
+<div class="flex"><h2>Window schedule</h2><button class="soft" id="csv" disabled>Parts list (CSV)</button></div>
+<div class="tableWrap"><table><thead><tr><th>Mark</th><th>Size (mm)</th><th>Glass</th><th>Qty</th><th>Unit price</th><th>Amount</th><th class="edit">Edit</th></tr></thead><tbody id="lines"></tbody></table></div>
+<div class="summary"><div><b id="partsSummary"></b><p id="area"></p><small>Counts use the reference assembly for each window. Use these counts for planning only. Verify all cuts separately.</small></div>
+<div><div class="flex">Windows <span id="sub"></span></div><div class="flex">Installation <span id="labor"></span></div><div class="flex total">Total <b id="grand"></b></div></div></div>
+<hr>
+<div class="flex export"><label>Project or customer (optional)<input type="text" id="customer" placeholder="e.g. Uptown residence" maxlength="70"></label><button class="pill" id="print">Preview &amp; print quote</button></div>
+<small id="exportNote" role="status">Your entries stay in this tab. Reloading resets the sample. The print view excludes your inquiry and rate settings.</small>
+</section>
+<footer><p>Demo estimates only. Confirm measurements, glass specifications, hardware, taxes and installation scope before issuing a firm quote.</p><a class="under" href="/forma">About Forma ↗</a></footer>
+</main>
+<dialog id="paper" aria-label="Customer quotation"><div class="flex printTools"><button class="under" id="closePaper">Back to estimate</button><button class="pill" id="save">Print / Save PDF</button></div><div class="flex"><h2>Forma</h2><span id="date"></span></div><h1>Preliminary quotation</h1><p id="recipient"></p><p>Two-panel aluminum sliding windows · Dimensions in millimeters</p><div id="paperTable"></div><p id="paperTotal"></p><hr><p>Sample estimate in PHP for review only. Subject to site measurement and supplier confirmation. Delivery, taxes and other work are excluded. This document is not an approved fabrication specification.</p></dialog>
+</body></html>
